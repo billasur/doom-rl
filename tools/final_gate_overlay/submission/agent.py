@@ -8,6 +8,8 @@ from models.cross_gate import HOME_HISTORY, UNION, add_pixels
 from models.final_gate import FinalGate
 from models.v1_spatial_net import pack_policy
 
+ROUTE_TEMPERATURE_KEY = "_route_temperature"
+
 V2_WEIGHTS_PATH = Path(__file__).with_name("v2_weights.pt")
 
 
@@ -29,6 +31,7 @@ class DoomAgent:
     def load_checkpoint(self, path):
         weights = torch.load(path, map_location=self.device, weights_only=True)
         self.temperature = float(weights[TEMPERATURE_KEY])
+        self.route_temperature = float(weights.pop(ROUTE_TEMPERATURE_KEY, 1.0))
         self.model = FinalGate.from_checkpoint(self.spaces, weights).to(self.device).eval()
         self.reset()
 
@@ -44,7 +47,7 @@ class DoomAgent:
         experts, self.state = self.model.expert_log_probabilities(packed, self.state)
         routes, _, self.context = self.model.gate_outputs(packed, self.context)
         if self.model.mode == "hard":
-            choice = routes.argmax(-1) if self.temperature == 0 else torch.multinomial(routes.softmax(-1), 1).flatten()
+            choice = routes.argmax(-1) if self.temperature == 0 else torch.multinomial((routes / self.route_temperature).softmax(-1), 1).flatten()
             probabilities = experts[torch.arange(len(experts), device=self.device), choice]
         else:
             probabilities = ((routes / self.model.tau).softmax(-1)[..., None] * experts).sum(-2)

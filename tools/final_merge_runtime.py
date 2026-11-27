@@ -74,6 +74,14 @@ def run(row):
 def gate_args(row, assets):
     args = ["--sanskar", str(assets/"sanskar.pt"), "--sanskar-temperature", ".8",
             "--keycard", str(assets/"keycard.pt"), "--keycard-temperature", ".5"]
+    if row.get("polish"):
+        args[:4] = ["--real-expert", str(assets/"real.pt"), "--real-expert-temperature", ".85"]
+        p = row["polish"]
+        args += ["--resume", str(assets/"parent_state.pt"), "--reset-learning-rate",
+                 "--keycard-share", str(p["keycard_share"]), "--anchor-weight", str(p["anchor_weight"]),
+                 "--aux-floor", str(p["aux_floor"]), "--lock-reward", str(p["lock_reward"])]
+        if "real_share" in p:
+            args += ["--real-share", str(p["real_share"])]
     if row["cohort"] == "3-expert":
         args += ["--combat", str(assets/"combat.pt"), "--combat-temperature", ".5"]
     if row.get("recover"):

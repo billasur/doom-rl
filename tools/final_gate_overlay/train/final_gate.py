@@ -59,11 +59,18 @@ def collectors(args, model):
     obsidian = obsidian_maps(args.obsidian_train.resolve(), "train", compact_count=args.obsidian_count)
     sources = ([maps[-1], freedoom, obsidian], [1/3] * 3)
     mix = dict.fromkeys(("freedoom", "obsidian", "combat", "procedural", "tier3", "tier4"), 1/6)
-    rewards = dict(key_pickup=10., locked_open=15., exit=20., damage_dealt=.03, kill=2.5)
+    if args.keycard_share is not None:
+        for domain in mix:
+            mix[domain] = args.keycard_share if domain == "tier3" else (1 - args.keycard_share) / 5
+    if args.real_share is not None:
+        rest = (1 - args.keycard_share - args.real_share) / 3
+        mix.update(freedoom=.65 * args.real_share, obsidian=.35 * args.real_share,
+                   combat=rest, procedural=rest, tier4=rest, tier3=args.keycard_share)
+    rewards = dict(key_pickup=10., locked_open=args.lock_reward, exit=20., damage_dealt=.03, kill=2.5)
     worker = partial(CrossCurriculum, maps, (0, 1, 0, 0), args.episode_ticks, reward_settings=rewards,
                      tier4_sources=sources, generalist_sources=sources, reward_mode="v2_generalist",
                      source_names=("procedural", "freedoom", "obsidian"), fusion_episode_mix=mix,
-                     balanced_episode_mix=True, freedoom_random_start=True, categorical=True,
+                     balanced_episode_mix=args.keycard_share is None, freedoom_random_start=True, categorical=True,
                      depth=True, visits=model.visits, label_teacher_domains=True)
     return gym.vector.AsyncVectorEnv([worker] * args.workers, context="spawn", worker=isolated_vizdoom_worker,
                                     autoreset_mode=gym.vector.AutoresetMode.SAME_STEP)
@@ -145,9 +152,13 @@ def collect(env, model, state, length):
     return batch, (observation, info, experts, context, starts)
 
 
-def update(model, optimizer, batch, aux_weight):
+def update(model, optimizer, batch, aux_weight, anchor=None, anchor_weight=0.):
     size = len(batch["choice"])
     device = model.head.weight.device
+    if anchor is not None:
+        with torch.no_grad():
+            anchor_scores = anchor.gate_outputs(batch["packed"], batch["context"])[0]
+            anchor_probs = (anchor_scores / anchor.routing_temperature).softmax(-1)
     for _ in range(3):
         for indices in torch.randperm(size, device=device).split(128):
             row = {key: value[indices] for key, value in batch.items()}
@@ -159,6 +170,11 @@ def update(model, optimizer, batch, aux_weight):
             aux = F.cross_entropy(scores, row["labels"], ignore_index=-1, reduction="sum")
             aux = aux / (row["labels"] >= 0).sum().clamp_min(1)
             loss = policy + critic + .002 * routes.entropy().mean() - .002 * actions.entropy().mean() + aux_weight * aux
+            if anchor is not None:
+                # Preserve the prior router on training steps without a keycard-specific label.
+                protected = row["labels"] != model.home_count - 1 - int(not model.rgb_expert)
+                kl = F.kl_div(routes.logits, anchor_probs[indices], reduction="none").sum(-1)
+                loss = loss + anchor_weight * (kl * protected).sum() / protected.sum().clamp_min(1)
             optimizer.zero_grad(set_to_none=True)
             loss.backward()
             torch.nn.utils.clip_grad_norm_(optimizer.param_groups[0]["params"], .5)
@@ -181,8 +197,15 @@ def train(args):
         checkpoint = torch.load(args.resume, map_location="cpu", weights_only=True)
         model.load_state_dict({name: checkpoint["model"][name] for name in model.state_dict()})
         optimizer.load_state_dict(checkpoint["optimizer"])
+        if args.reset_learning_rate:
+            for group in optimizer.param_groups:
+                group["lr"] = args.learning_rate
         steps, updates = checkpoint["global_step"], checkpoint["updates"]
         torch.manual_seed(args.seed + updates)
+    anchor = None
+    if args.anchor_weight:
+        import copy
+        anchor = copy.deepcopy(model).requires_grad_(False).eval()
     segment_start_step = steps
     started = time.monotonic()
     duration = args.seconds - args.save_reserve
@@ -204,7 +227,8 @@ def train(args):
                 break
             batch, state = collect(env, model, state, args.rollout_steps)
             coefficient = args.aux_weight * max(0.0, 1.0 - (args.elapsed_before + elapsed) / (.60 * (args.elapsed_before + args.seconds)))
-            update(model, optimizer, batch, coefficient)
+            coefficient = max(coefficient, args.aux_floor)
+            update(model, optimizer, batch, coefficient, anchor, args.anchor_weight)
             steps += len(batch["choice"])
             updates += 1
             now = time.monotonic()
@@ -249,6 +273,12 @@ def main():
     parser.add_argument("--init-only", action="store_true")
     parser.add_argument("--resume", type=Path)
     parser.add_argument("--elapsed-before", type=float, default=0.)
+    parser.add_argument("--reset-learning-rate", action="store_true")
+    parser.add_argument("--anchor-weight", type=float, default=0.)
+    parser.add_argument("--aux-floor", type=float, default=0.)
+    parser.add_argument("--keycard-share", type=float)
+    parser.add_argument("--real-share", type=float)
+    parser.add_argument("--lock-reward", type=float, default=15.)
     parser.add_argument("--maps", type=Path)
     parser.add_argument("--obsidian-train", type=Path)
     parser.add_argument("--obsidian-count", type=int, default=100)
@@ -271,6 +301,11 @@ def main():
         parser.error("Training requires both WAD pools, positive dimensions, and time above the save reserve")
     if not (0 < args.learning_rate < float("inf") and 0 <= args.aux_weight <= 1):
         parser.error("Invalid learning rate or routing supervision weight")
+    if not (0 <= args.aux_floor <= args.aux_weight and args.anchor_weight >= 0
+            and (args.keycard_share is None or 0 < args.keycard_share < 1)):
+        parser.error("Invalid polish mix or anchor coefficients")
+    if args.real_share is not None and (args.keycard_share is None or not 0 < args.real_share < 1 - args.keycard_share):
+        parser.error("--real-share requires a positive keycard share and room for other domains")
     train(args)
 
 
