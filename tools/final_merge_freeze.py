@@ -5,11 +5,50 @@ import sys
 import time
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from cloud_common import fetch, load_environment
+from cloud_common import fetch, load_environment, publish
 from final_merge_eval_inputs import BASE, CACHE, OUT, load, manifest, sha
 from final_merge_eval_metrics import write
 from final_merge_eval_fleet import inventory
 from v2_night import marker
+
+
+def recover(row, weights, summary_file):
+    """After shutdown, restore the last durable PPO update if the final upload failed."""
+    import torch
+
+    name = row["run_id"]
+    prefix = row["weights_path"].split("/training/")[0]
+    if any(box.metadata.get("run_id") == name for group in inventory() for box in group):
+        raise RuntimeError("A writer is still active for " + name)
+    directory = BASE / "restored" / name
+    directory.mkdir(parents=True, exist_ok=True)
+    state_path = directory / "state.pt"
+    marker_file = directory / "checkpoint.json"
+    fetch(prefix + "/recovery/state.pt", state_path)
+    fetch(prefix + "/recovery/checkpoint.json", marker_file)
+    if sha(state_path) != load(marker_file)["sha256"]:
+        raise ValueError("Recovery checkpoint digest mismatch for " + name)
+    state = torch.load(state_path, map_location="cpu", weights_only=True)
+    if state["global_step"] < 1 or state["updates"] < 1:
+        raise ValueError("Empty recovery checkpoint for " + name)
+    model = state["model"]
+    roles = (["combat"] if row["cohort"] == "3-expert" else []) + ["keycard", "sanskar"]
+    for i, role in enumerate(roles):
+        reference = torch.load(BASE / "assets" / (role + ".pt"), map_location="cpu", weights_only=True)
+        prefix_key = f"experts.{i}."
+        saved = {k[len(prefix_key):]: v for k, v in model.items() if k.startswith(prefix_key)}
+        if not saved or any(k not in reference or not torch.equal(reference[k], v) for k,v in saved.items()):
+            raise ValueError("Frozen expert mismatch in recovery for " + name)
+    if weights.exists():
+        raise FileExistsError("Refusing to overwrite an existing export for " + name)
+    torch.save(model, weights)
+    publish(weights, row["weights_path"])
+    publish(state_path, row["state_path"])
+    summary = dict(run_id=name, global_step=state["global_step"], updates=state["updates"],
+                   frozen_experts_equal=True, source="last verified recovery checkpoint")
+    write(summary_file, summary)
+    print("Recovered", name, "at", state["global_step"], flush=True)
+    return name, sha(weights), summary
 
 
 def collect(row):
@@ -33,7 +72,11 @@ def collect(row):
         except Exception as error:
             last_error = error
             time.sleep(attempt + .5)
-    raise RuntimeError("Unavailable final export: " + name) from last_error
+    if time.time() < marker("09:00:00"):
+        time.sleep(max(0, marker("09:00:00") - time.time()))
+    if weights.is_file():
+        raise RuntimeError("Existing export could not be certified for " + name) from last_error
+    return recover(row, weights, summary_file)
 
 
 def main():
