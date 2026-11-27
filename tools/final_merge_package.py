@@ -351,9 +351,24 @@ def publish(folder):
         raise
 
 
+def write_ready_receipt(result, decision):
+    receipt = dict(run_id=result["run_id"], weights_sha256=result["weights_sha256"],
+                   zip_sha256=result["zip_sha256"], validation_sha256=sha(STAGING / "validation.json"))
+    if decision is not None:
+        receipt.update(decision_sha256=sha(decision), championship_complete=read(decision)["complete"])
+    else:
+        receipt.update(decision_sha256=None, championship_complete=False)
+    target = STAGING / "package_ready.json"
+    temporary = target.with_suffix(".json.tmp")
+    temporary.write_text(json.dumps(receipt, indent=2) + "\n")
+    temporary.replace(target)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--decision", type=Path, help="Championship promotion JSON with a winner")
+    finalization = parser.add_mutually_exclusive_group()
+    finalization.add_argument("--decision", type=Path, help="Championship promotion JSON with a winner")
+    finalization.add_argument("--mark-fallback", action="store_true", help="Mark the verified B04 fallback ready")
     args = parser.parse_args()
     row = select_row(args.decision)
     result = cached_receipt(row)
@@ -367,6 +382,8 @@ def main():
         temporary = target.with_suffix(".json.tmp")
         temporary.write_text(json.dumps(result, indent=2) + "\n")
         temporary.replace(target)
+    if args.decision is not None or args.mark_fallback:
+        write_ready_receipt(result, args.decision)
     print(json.dumps(result, indent=2))
 
 

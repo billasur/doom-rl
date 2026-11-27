@@ -1,0 +1,5441 @@
+{
+  "winner": "Commute_B08",
+  "decision": {
+    "winner": "Commute_B08",
+    "reason": "No gate qualified and Commute B08 had the higher fresh-panel point composite.",
+    "candidates": {
+      "sprint2_15": {
+        "paired_composite_deltas": [
+          -117.36000000000006,
+          113.37999999999997
+        ],
+        "lower_ci95": [
+          -291.0201875000001,
+          -13.26500000000001
+        ],
+        "ordered_unlocks": [
+          0.0,
+          0.0
+        ],
+        "primary_unlocks_out_of": 30,
+        "fresh_unlocks_out_of": 15,
+        "fresh_unlocks_at_least_five": false,
+        "point_rule_pass": false
+      },
+      "sprint2_07": {
+        "paired_composite_deltas": [
+          -194.17250000000004,
+          187.92999999999998
+        ],
+        "lower_ci95": [
+          -331.67318749999987,
+          22.06500000000001
+        ],
+        "ordered_unlocks": [
+          0.0,
+          0.0
+        ],
+        "primary_unlocks_out_of": 30,
+        "fresh_unlocks_out_of": 15,
+        "fresh_unlocks_at_least_five": false,
+        "point_rule_pass": false
+      },
+      "sprint3_09": {
+        "paired_composite_deltas": [
+          -97.725,
+          29.450000000000045
+        ],
+        "lower_ci95": [
+          -291.6875000000001,
+          -144.6599999999999
+        ],
+        "ordered_unlocks": [
+          11.0,
+          6.0
+        ],
+        "primary_unlocks_out_of": 30,
+        "fresh_unlocks_out_of": 15,
+        "fresh_unlocks_at_least_five": true,
+        "point_rule_pass": false
+      },
+      "sprint3_06": {
+        "paired_composite_deltas": [
+          -134.50750000000005,
+          28.019999999999982
+        ],
+        "lower_ci95": [
+          -298.7080625,
+          -59.559999999999945
+        ],
+        "ordered_unlocks": [
+          11.0,
+          6.0
+        ],
+        "primary_unlocks_out_of": 30,
+        "fresh_unlocks_out_of": 15,
+        "fresh_unlocks_at_least_five": true,
+        "point_rule_pass": false
+      }
+    },
+    "b08_unseen_vs_b04": {
+      "estimate": 172.65,
+      "ci95": [
+        -155.125,
+        528.7300000000001
+      ]
+    },
+    "measured_at": 1795750299.4519098,
+    "complete": true,
+    "control_replay_mismatches": {},
+    "episodes": 3885,
+    "expected_episodes": 3885,
+    "screen_episodes": 960,
+    "expected_screen_episodes": 960,
+    "screen_complete": true,
+    "missing": {},
+    "shard_failures": [],
+    "original_b04_panel1": 1852.03
+  },
+  "gameplay": {
+    "panel1": {
+      "sprint2_15": {
+        "absolute": {
+          "composite": {
+            "estimate": 1734.67,
+            "ci95": [
+              1630.0365,
+              1833.5803125
+            ]
+          },
+          "real_sum": {
+            "estimate": 484.51500000000004,
+            "ci95": [
+              438.98,
+              531.5459999999999
+            ]
+          },
+          "freedoom2_sum": {
+            "estimate": 355.1,
+            "ci95": [
+              323.1147500000001,
+              384.6855
+            ]
+          },
+          "tier2_exits": {
+            "estimate": 13.0,
+            "ci95": [
+              10.0,
+              16.0
+            ]
+          },
+          "tier3_ordered_unlocks": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "tier3_unlock_then_exits": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "obsidian_sum": {
+            "estimate": 449.46000000000004,
+            "ci95": [
+              392.3,
+              509.7562499999999
+            ]
+          },
+          "obsidian_mean": {
+            "estimate": 37.455,
+            "ci95": [
+              32.69166666666667,
+              42.4796875
+            ]
+          },
+          "real_deaths": {
+            "estimate": 75.0,
+            "ci95": [
+              68.0,
+              83.0
+            ]
+          },
+          "all_map_deaths": {
+            "estimate": 181.0,
+            "ci95": [
+              169.0,
+              192.0
+            ]
+          },
+          "real_kills": {
+            "estimate": 311.0,
+            "ci95": [
+              290.0,
+              341.0
+            ]
+          },
+          "tier3_raw_unlocks": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "paired": {
+          "B04": {
+            "composite": {
+              "estimate": -117.36000000000006,
+              "ci95": [
+                -291.0201875000001,
+                42.01518749999989
+              ]
+            },
+            "real_sum": {
+              "estimate": 34.02499999999999,
+              "ci95": [
+                -46.04125000000003,
+                114.38199999999999
+              ]
+            },
+            "freedoom2_sum": {
+              "estimate": 68.715,
+              "ci95": [
+                28.884500000000028,
+                105.28512500000001
+              ]
+            },
+            "tier2_exits": {
+              "estimate": -1.0,
+              "ci95": [
+                -5.0,
+                3.0
+              ]
+            },
+            "tier3_ordered_unlocks": {
+              "estimate": -10.0,
+              "ci95": [
+                -10.0,
+                -10.0
+              ]
+            },
+            "tier3_unlock_then_exits": {
+              "estimate": -6.0,
+              "ci95": [
+                -9.0,
+                -3.0
+              ]
+            },
+            "obsidian_sum": {
+              "estimate": -12.750000000000028,
+              "ci95": [
+                -72.34499999999998,
+                55.435124999999964
+              ]
+            },
+            "obsidian_mean": {
+              "estimate": -1.0625000000000013,
+              "ci95": [
+                -6.028749999999995,
+                4.619593749999997
+              ]
+            },
+            "real_deaths": {
+              "estimate": -1.0,
+              "ci95": [
+                -12.0,
+                10.0
+              ]
+            },
+            "all_map_deaths": {
+              "estimate": -1.0,
+              "ci95": [
+                -21.0,
+                17.0
+              ]
+            },
+            "real_kills": {
+              "estimate": 49.0,
+              "ci95": [
+                15.0,
+                84.0
+              ]
+            },
+            "tier3_raw_unlocks": {
+              "estimate": -10.0,
+              "ci95": [
+                -10.0,
+                -10.0
+              ]
+            }
+          },
+          "Commute_B08": {
+            "composite": {
+              "estimate": -108.32750000000003,
+              "ci95": [
+                -214.07031250000003,
+                -3.5528750000000726
+              ]
+            },
+            "real_sum": {
+              "estimate": 37.664999999999985,
+              "ci95": [
+                -7.092625000000012,
+                80.48712499999995
+              ]
+            },
+            "freedoom2_sum": {
+              "estimate": 73.095,
+              "ci95": [
+                45.84987500000001,
+                96.27037500000002
+              ]
+            },
+            "tier2_exits": {
+              "estimate": -1.0,
+              "ci95": [
+                -6.0,
+                4.0
+              ]
+            },
+            "tier3_ordered_unlocks": {
+              "estimate": -14.0,
+              "ci95": [
+                -18.0,
+                -10.0
+              ]
+            },
+            "tier3_unlock_then_exits": {
+              "estimate": -8.0,
+              "ci95": [
+                -12.0,
+                -4.0
+              ]
+            },
+            "obsidian_sum": {
+              "estimate": 23.3,
+              "ci95": [
+                -31.925999999999974,
+                78.07649999999998
+              ]
+            },
+            "obsidian_mean": {
+              "estimate": 1.9416666666666664,
+              "ci95": [
+                -2.6604999999999963,
+                6.506374999999995
+              ]
+            },
+            "real_deaths": {
+              "estimate": -7.0,
+              "ci95": [
+                -19.0,
+                4.0
+              ]
+            },
+            "all_map_deaths": {
+              "estimate": -15.0,
+              "ci95": [
+                -31.0,
+                2.0
+              ]
+            },
+            "real_kills": {
+              "estimate": 80.0,
+              "ci95": [
+                38.0,
+                122.0
+              ]
+            },
+            "tier3_raw_unlocks": {
+              "estimate": -14.0,
+              "ci95": [
+                -18.0,
+                -10.0
+              ]
+            }
+          },
+          "Sanskar": {
+            "composite": {
+              "estimate": -90.2825,
+              "ci95": [
+                -186.70968749999997,
+                4.786499999999946
+              ]
+            },
+            "real_sum": {
+              "estimate": 22.410000000000007,
+              "ci95": [
+                -82.24512499999997,
+                117.09600000000002
+              ]
+            },
+            "freedoom2_sum": {
+              "estimate": -12.189999999999998,
+              "ci95": [
+                -76.17074999999997,
+                42.66012499999998
+              ]
+            },
+            "tier2_exits": {
+              "estimate": -7.0,
+              "ci95": [
+                -10.0,
+                -4.0
+              ]
+            },
+            "tier3_ordered_unlocks": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "tier3_unlock_then_exits": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "obsidian_sum": {
+              "estimate": -69.52000000000001,
+              "ci95": [
+                -124.21012499999995,
+                -15.639875000000027
+              ]
+            },
+            "obsidian_mean": {
+              "estimate": -5.793333333333333,
+              "ci95": [
+                -10.350843749999997,
+                -1.3033229166666702
+              ]
+            },
+            "real_deaths": {
+              "estimate": 2.0,
+              "ci95": [
+                -10.0,
+                15.0
+              ]
+            },
+            "all_map_deaths": {
+              "estimate": 2.0,
+              "ci95": [
+                -11.0,
+                13.0
+              ]
+            },
+            "real_kills": {
+              "estimate": 10.0,
+              "ci95": [
+                -32.0,
+                47.0
+              ]
+            },
+            "tier3_raw_unlocks": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        }
+      },
+      "sprint2_07": {
+        "absolute": {
+          "composite": {
+            "estimate": 1657.8575,
+            "ci95": [
+              1597.0318125,
+              1724.2485000000001
+            ]
+          },
+          "real_sum": {
+            "estimate": 457.21500000000003,
+            "ci95": [
+              426.549625,
+              491.3656249999999
+            ]
+          },
+          "freedoom2_sum": {
+            "estimate": 351.91,
+            "ci95": [
+              326.65950000000004,
+              379.32087500000006
+            ]
+          },
+          "tier2_exits": {
+            "estimate": 13.0,
+            "ci95": [
+              10.0,
+              16.0
+            ]
+          },
+          "tier3_ordered_unlocks": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "tier3_unlock_then_exits": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "obsidian_sum": {
+            "estimate": 405.72999999999996,
+            "ci95": [
+              367.454875,
+              444.02549999999997
+            ]
+          },
+          "obsidian_mean": {
+            "estimate": 33.810833333333335,
+            "ci95": [
+              30.62123958333333,
+              37.002125
+            ]
+          },
+          "real_deaths": {
+            "estimate": 75.0,
+            "ci95": [
+              69.0,
+              81.0
+            ]
+          },
+          "all_map_deaths": {
+            "estimate": 175.0,
+            "ci95": [
+              164.0,
+              185.0
+            ]
+          },
+          "real_kills": {
+            "estimate": 300.0,
+            "ci95": [
+              265.0,
+              342.0
+            ]
+          },
+          "tier3_raw_unlocks": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "paired": {
+          "B04": {
+            "composite": {
+              "estimate": -194.17250000000004,
+              "ci95": [
+                -331.67318749999987,
+                -55.20481250000007
+              ]
+            },
+            "real_sum": {
+              "estimate": 6.724999999999977,
+              "ci95": [
+                -67.81537500000006,
+                79.28187499999994
+              ]
+            },
+            "freedoom2_sum": {
+              "estimate": 65.52500000000002,
+              "ci95": [
+                20.42825000000002,
+                107.72050000000002
+              ]
+            },
+            "tier2_exits": {
+              "estimate": -1.0,
+              "ci95": [
+                -5.0,
+                3.0
+              ]
+            },
+            "tier3_ordered_unlocks": {
+              "estimate": -10.0,
+              "ci95": [
+                -10.0,
+                -10.0
+              ]
+            },
+            "tier3_unlock_then_exits": {
+              "estimate": -6.0,
+              "ci95": [
+                -9.0,
+                -3.0
+              ]
+            },
+            "obsidian_sum": {
+              "estimate": -56.48000000000002,
+              "ci95": [
+                -113.91625,
+                -1.0792500000000473
+              ]
+            },
+            "obsidian_mean": {
+              "estimate": -4.706666666666669,
+              "ci95": [
+                -9.493020833333334,
+                -0.08993750000000263
+              ]
+            },
+            "real_deaths": {
+              "estimate": -1.0,
+              "ci95": [
+                -11.0,
+                8.0
+              ]
+            },
+            "all_map_deaths": {
+              "estimate": -7.0,
+              "ci95": [
+                -20.0,
+                5.0
+              ]
+            },
+            "real_kills": {
+              "estimate": 38.0,
+              "ci95": [
+                -15.0,
+                89.0
+              ]
+            },
+            "tier3_raw_unlocks": {
+              "estimate": -10.0,
+              "ci95": [
+                -10.0,
+                -10.0
+              ]
+            }
+          },
+          "Commute_B08": {
+            "composite": {
+              "estimate": -185.14000000000001,
+              "ci95": [
+                -332.06518750000004,
+                -25.641187500000015
+              ]
+            },
+            "real_sum": {
+              "estimate": 10.36499999999997,
+              "ci95": [
+                -41.14687500000002,
+                55.51124999999997
+              ]
+            },
+            "freedoom2_sum": {
+              "estimate": 69.905,
+              "ci95": [
+                24.849375000000006,
+                108.76099999999995
+              ]
+            },
+            "tier2_exits": {
+              "estimate": -1.0,
+              "ci95": [
+                -5.0,
+                3.0
+              ]
+            },
+            "tier3_ordered_unlocks": {
+              "estimate": -14.0,
+              "ci95": [
+                -18.0,
+                -10.0
+              ]
+            },
+            "tier3_unlock_then_exits": {
+              "estimate": -8.0,
+              "ci95": [
+                -12.0,
+                -4.0
+              ]
+            },
+            "obsidian_sum": {
+              "estimate": -20.429999999999996,
+              "ci95": [
+                -58.38074999999999,
+                16.90087500000001
+              ]
+            },
+            "obsidian_mean": {
+              "estimate": -1.7025000000000006,
+              "ci95": [
+                -4.8650625,
+                1.4084062499999992
+              ]
+            },
+            "real_deaths": {
+              "estimate": -7.0,
+              "ci95": [
+                -14.0,
+                0.0
+              ]
+            },
+            "all_map_deaths": {
+              "estimate": -21.0,
+              "ci95": [
+                -40.0,
+                -2.0
+              ]
+            },
+            "real_kills": {
+              "estimate": 69.0,
+              "ci95": [
+                12.0,
+                123.0
+              ]
+            },
+            "tier3_raw_unlocks": {
+              "estimate": -14.0,
+              "ci95": [
+                -18.0,
+                -10.0
+              ]
+            }
+          },
+          "Sanskar": {
+            "composite": {
+              "estimate": -167.09499999999997,
+              "ci95": [
+                -255.8743124999999,
+                -65.12743750000006
+              ]
+            },
+            "real_sum": {
+              "estimate": -4.8900000000000095,
+              "ci95": [
+                -102.72800000000005,
+                86.467125
+              ]
+            },
+            "freedoom2_sum": {
+              "estimate": -15.379999999999995,
+              "ci95": [
+                -71.13024999999999,
+                40.02074999999999
+              ]
+            },
+            "tier2_exits": {
+              "estimate": -7.0,
+              "ci95": [
+                -10.0,
+                -4.0
+              ]
+            },
+            "tier3_ordered_unlocks": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "tier3_unlock_then_exits": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "obsidian_sum": {
+              "estimate": -113.25,
+              "ci95": [
+                -186.33512499999995,
+                -42.44225000000006
+              ]
+            },
+            "obsidian_mean": {
+              "estimate": -9.4375,
+              "ci95": [
+                -15.527927083333331,
+                -3.536854166666672
+              ]
+            },
+            "real_deaths": {
+              "estimate": 2.0,
+              "ci95": [
+                -7.0,
+                11.0
+              ]
+            },
+            "all_map_deaths": {
+              "estimate": -4.0,
+              "ci95": [
+                -20.0,
+                11.0
+              ]
+            },
+            "real_kills": {
+              "estimate": -1.0,
+              "ci95": [
+                -52.0,
+                53.0
+              ]
+            },
+            "tier3_raw_unlocks": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        }
+      },
+      "sprint3_09": {
+        "absolute": {
+          "composite": {
+            "estimate": 1754.3050000000003,
+            "ci95": [
+              1656.7073125,
+              1853.5286875000002
+            ]
+          },
+          "real_sum": {
+            "estimate": 437.70500000000004,
+            "ci95": [
+              404.339875,
+              474.625
+            ]
+          },
+          "freedoom2_sum": {
+            "estimate": 284.75000000000006,
+            "ci95": [
+              255.684375,
+              317.346875
+            ]
+          },
+          "tier2_exits": {
+            "estimate": 12.0,
+            "ci95": [
+              8.0,
+              16.0
+            ]
+          },
+          "tier3_ordered_unlocks": {
+            "estimate": 11.0,
+            "ci95": [
+              8.0,
+              14.0
+            ]
+          },
+          "tier3_unlock_then_exits": {
+            "estimate": 5.0,
+            "ci95": [
+              2.0,
+              8.0
+            ]
+          },
+          "obsidian_sum": {
+            "estimate": 429.33000000000004,
+            "ci95": [
+              410.26487499999996,
+              450.41999999999996
+            ]
+          },
+          "obsidian_mean": {
+            "estimate": 35.777499999999996,
+            "ci95": [
+              34.18873958333334,
+              37.535000000000004
+            ]
+          },
+          "real_deaths": {
+            "estimate": 74.0,
+            "ci95": [
+              68.0,
+              80.0
+            ]
+          },
+          "all_map_deaths": {
+            "estimate": 182.0,
+            "ci95": [
+              173.0,
+              192.0
+            ]
+          },
+          "real_kills": {
+            "estimate": 253.0,
+            "ci95": [
+              208.0,
+              301.0
+            ]
+          },
+          "tier3_raw_unlocks": {
+            "estimate": 11.0,
+            "ci95": [
+              8.0,
+              14.0
+            ]
+          }
+        },
+        "paired": {
+          "B04": {
+            "composite": {
+              "estimate": -97.725,
+              "ci95": [
+                -291.6875000000001,
+                88.25062500000001
+              ]
+            },
+            "real_sum": {
+              "estimate": -12.785000000000007,
+              "ci95": [
+                -93.22037500000006,
+                69.11587500000002
+              ]
+            },
+            "freedoom2_sum": {
+              "estimate": -1.634999999999971,
+              "ci95": [
+                -41.691999999999986,
+                36.30500000000002
+              ]
+            },
+            "tier2_exits": {
+              "estimate": -2.0,
+              "ci95": [
+                -6.0,
+                3.0
+              ]
+            },
+            "tier3_ordered_unlocks": {
+              "estimate": 1.0,
+              "ci95": [
+                -2.0,
+                4.0
+              ]
+            },
+            "tier3_unlock_then_exits": {
+              "estimate": -1.0,
+              "ci95": [
+                -5.0,
+                3.0
+              ]
+            },
+            "obsidian_sum": {
+              "estimate": -32.87999999999999,
+              "ci95": [
+                -81.66012499999998,
+                11.145375000000005
+              ]
+            },
+            "obsidian_mean": {
+              "estimate": -2.7399999999999984,
+              "ci95": [
+                -6.805010416666665,
+                0.9287812500000024
+              ]
+            },
+            "real_deaths": {
+              "estimate": -2.0,
+              "ci95": [
+                -14.0,
+                8.0
+              ]
+            },
+            "all_map_deaths": {
+              "estimate": 0.0,
+              "ci95": [
+                -17.0,
+                15.0
+              ]
+            },
+            "real_kills": {
+              "estimate": -9.0,
+              "ci95": [
+                -59.0,
+                44.0
+              ]
+            },
+            "tier3_raw_unlocks": {
+              "estimate": 1.0,
+              "ci95": [
+                -2.0,
+                4.0
+              ]
+            }
+          },
+          "Commute_B08": {
+            "composite": {
+              "estimate": -88.69249999999997,
+              "ci95": [
+                -200.61124999999996,
+                30.046999999999954
+              ]
+            },
+            "real_sum": {
+              "estimate": -9.145000000000016,
+              "ci95": [
+                -40.140125000000054,
+                20.60174999999999
+              ]
+            },
+            "freedoom2_sum": {
+              "estimate": 2.745000000000016,
+              "ci95": [
+                -23.920125000000002,
+                30.125375000000005
+              ]
+            },
+            "tier2_exits": {
+              "estimate": -2.0,
+              "ci95": [
+                -6.0,
+                3.0
+              ]
+            },
+            "tier3_ordered_unlocks": {
+              "estimate": -3.0,
+              "ci95": [
+                -8.0,
+                1.0
+              ]
+            },
+            "tier3_unlock_then_exits": {
+              "estimate": -3.0,
+              "ci95": [
+                -8.0,
+                2.0
+              ]
+            },
+            "obsidian_sum": {
+              "estimate": 3.1700000000000386,
+              "ci95": [
+                -25.94999999999995,
+                33.23012500000003
+              ]
+            },
+            "obsidian_mean": {
+              "estimate": 0.26416666666666977,
+              "ci95": [
+                -2.162499999999996,
+                2.769177083333338
+              ]
+            },
+            "real_deaths": {
+              "estimate": -8.0,
+              "ci95": [
+                -20.0,
+                2.0
+              ]
+            },
+            "all_map_deaths": {
+              "estimate": -14.0,
+              "ci95": [
+                -36.0,
+                6.0
+              ]
+            },
+            "real_kills": {
+              "estimate": 22.0,
+              "ci95": [
+                -34.0,
+                78.0
+              ]
+            },
+            "tier3_raw_unlocks": {
+              "estimate": -3.0,
+              "ci95": [
+                -8.0,
+                1.0
+              ]
+            }
+          },
+          "Sanskar": {
+            "composite": {
+              "estimate": -70.64749999999995,
+              "ci95": [
+                -186.492125,
+                33.48543750000003
+              ]
+            },
+            "real_sum": {
+              "estimate": -24.399999999999995,
+              "ci95": [
+                -90.58149999999999,
+                30.711500000000008
+              ]
+            },
+            "freedoom2_sum": {
+              "estimate": -82.53999999999999,
+              "ci95": [
+                -126.12024999999997,
+                -42.204624999999986
+              ]
+            },
+            "tier2_exits": {
+              "estimate": -8.0,
+              "ci95": [
+                -12.0,
+                -4.0
+              ]
+            },
+            "tier3_ordered_unlocks": {
+              "estimate": 11.0,
+              "ci95": [
+                8.0,
+                14.0
+              ]
+            },
+            "tier3_unlock_then_exits": {
+              "estimate": 5.0,
+              "ci95": [
+                2.0,
+                8.0
+              ]
+            },
+            "obsidian_sum": {
+              "estimate": -89.64999999999995,
+              "ci95": [
+                -127.55662499999991,
+                -50.83325
+              ]
+            },
+            "obsidian_mean": {
+              "estimate": -7.470833333333329,
+              "ci95": [
+                -10.62971874999999,
+                -4.236104166666666
+              ]
+            },
+            "real_deaths": {
+              "estimate": 1.0,
+              "ci95": [
+                -9.0,
+                11.0
+              ]
+            },
+            "all_map_deaths": {
+              "estimate": 3.0,
+              "ci95": [
+                -15.0,
+                22.0
+              ]
+            },
+            "real_kills": {
+              "estimate": -48.0,
+              "ci95": [
+                -73.0,
+                -18.0
+              ]
+            },
+            "tier3_raw_unlocks": {
+              "estimate": 11.0,
+              "ci95": [
+                8.0,
+                14.0
+              ]
+            }
+          }
+        }
+      },
+      "sprint3_06": {
+        "absolute": {
+          "composite": {
+            "estimate": 1717.5225000000003,
+            "ci95": [
+              1628.81575,
+              1813.5111874999998
+            ]
+          },
+          "real_sum": {
+            "estimate": 393.79499999999996,
+            "ci95": [
+              357.06499999999994,
+              432.57
+            ]
+          },
+          "freedoom2_sum": {
+            "estimate": 262.08500000000004,
+            "ci95": [
+              248.4,
+              273.365125
+            ]
+          },
+          "tier2_exits": {
+            "estimate": 9.0,
+            "ci95": [
+              6.0,
+              12.0
+            ]
+          },
+          "tier3_ordered_unlocks": {
+            "estimate": 11.0,
+            "ci95": [
+              10.0,
+              13.0
+            ]
+          },
+          "tier3_unlock_then_exits": {
+            "estimate": 5.0,
+            "ci95": [
+              2.0,
+              8.0
+            ]
+          },
+          "obsidian_sum": {
+            "estimate": 447.63,
+            "ci95": [
+              405.269125,
+              497.59162499999996
+            ]
+          },
+          "obsidian_mean": {
+            "estimate": 37.302499999999995,
+            "ci95": [
+              33.772427083333326,
+              41.46596875
+            ]
+          },
+          "real_deaths": {
+            "estimate": 82.0,
+            "ci95": [
+              75.0,
+              88.0
+            ]
+          },
+          "all_map_deaths": {
+            "estimate": 178.0,
+            "ci95": [
+              165.0,
+              191.0
+            ]
+          },
+          "real_kills": {
+            "estimate": 242.0,
+            "ci95": [
+              214.0,
+              267.0
+            ]
+          },
+          "tier3_raw_unlocks": {
+            "estimate": 11.0,
+            "ci95": [
+              10.0,
+              13.0
+            ]
+          }
+        },
+        "paired": {
+          "B04": {
+            "composite": {
+              "estimate": -134.50750000000005,
+              "ci95": [
+                -298.7080625,
+                23.684624999999794
+              ]
+            },
+            "real_sum": {
+              "estimate": -56.69500000000003,
+              "ci95": [
+                -139.37612500000006,
+                19.334999999999997
+              ]
+            },
+            "freedoom2_sum": {
+              "estimate": -24.299999999999983,
+              "ci95": [
+                -62.285374999999966,
+                11.470750000000006
+              ]
+            },
+            "tier2_exits": {
+              "estimate": -5.0,
+              "ci95": [
+                -8.0,
+                -2.0
+              ]
+            },
+            "tier3_ordered_unlocks": {
+              "estimate": 1.0,
+              "ci95": [
+                0.0,
+                3.0
+              ]
+            },
+            "tier3_unlock_then_exits": {
+              "estimate": -1.0,
+              "ci95": [
+                -4.0,
+                2.0
+              ]
+            },
+            "obsidian_sum": {
+              "estimate": -14.580000000000013,
+              "ci95": [
+                -98.23287499999998,
+                69.93662499999992
+              ]
+            },
+            "obsidian_mean": {
+              "estimate": -1.2150000000000005,
+              "ci95": [
+                -8.186072916666664,
+                5.82805208333333
+              ]
+            },
+            "real_deaths": {
+              "estimate": 6.0,
+              "ci95": [
+                -1.0,
+                14.0
+              ]
+            },
+            "all_map_deaths": {
+              "estimate": -4.0,
+              "ci95": [
+                -21.0,
+                14.0
+              ]
+            },
+            "real_kills": {
+              "estimate": -20.0,
+              "ci95": [
+                -77.0,
+                36.0
+              ]
+            },
+            "tier3_raw_unlocks": {
+              "estimate": 1.0,
+              "ci95": [
+                0.0,
+                3.0
+              ]
+            }
+          },
+          "Commute_B08": {
+            "composite": {
+              "estimate": -125.47500000000002,
+              "ci95": [
+                -285.8203125,
+                16.866249999999898
+              ]
+            },
+            "real_sum": {
+              "estimate": -53.05500000000004,
+              "ci95": [
+                -110.31250000000003,
+                -1.5240000000000702
+              ]
+            },
+            "freedoom2_sum": {
+              "estimate": -19.919999999999995,
+              "ci95": [
+                -52.101624999999984,
+                7.960249999999985
+              ]
+            },
+            "tier2_exits": {
+              "estimate": -5.0,
+              "ci95": [
+                -11.0,
+                1.0
+              ]
+            },
+            "tier3_ordered_unlocks": {
+              "estimate": -3.0,
+              "ci95": [
+                -7.0,
+                1.0
+              ]
+            },
+            "tier3_unlock_then_exits": {
+              "estimate": -3.0,
+              "ci95": [
+                -9.0,
+                2.0
+              ]
+            },
+            "obsidian_sum": {
+              "estimate": 21.470000000000017,
+              "ci95": [
+                -36.59024999999994,
+                83.530625
+              ]
+            },
+            "obsidian_mean": {
+              "estimate": 1.7891666666666672,
+              "ci95": [
+                -3.0491874999999955,
+                6.960885416666666
+              ]
+            },
+            "real_deaths": {
+              "estimate": 0.0,
+              "ci95": [
+                -14.0,
+                12.0
+              ]
+            },
+            "all_map_deaths": {
+              "estimate": -18.0,
+              "ci95": [
+                -41.02499999999998,
+                5.0
+              ]
+            },
+            "real_kills": {
+              "estimate": 11.0,
+              "ci95": [
+                -32.0,
+                56.024999999999636
+              ]
+            },
+            "tier3_raw_unlocks": {
+              "estimate": -3.0,
+              "ci95": [
+                -7.0,
+                1.0
+              ]
+            }
+          },
+          "Sanskar": {
+            "composite": {
+              "estimate": -107.42999999999999,
+              "ci95": [
+                -203.01581249999992,
+                1.6487499999999737
+              ]
+            },
+            "real_sum": {
+              "estimate": -68.31000000000002,
+              "ci95": [
+                -139.621125,
+                3.7583749999999525
+              ]
+            },
+            "freedoom2_sum": {
+              "estimate": -105.205,
+              "ci95": [
+                -144.7,
+                -66.514875
+              ]
+            },
+            "tier2_exits": {
+              "estimate": -11.0,
+              "ci95": [
+                -14.0,
+                -8.0
+              ]
+            },
+            "tier3_ordered_unlocks": {
+              "estimate": 11.0,
+              "ci95": [
+                10.0,
+                13.0
+              ]
+            },
+            "tier3_unlock_then_exits": {
+              "estimate": 5.0,
+              "ci95": [
+                2.0,
+                8.0
+              ]
+            },
+            "obsidian_sum": {
+              "estimate": -71.34999999999998,
+              "ci95": [
+                -136.667,
+                -4.814999999999969
+              ]
+            },
+            "obsidian_mean": {
+              "estimate": -5.945833333333331,
+              "ci95": [
+                -11.388916666666661,
+                -0.40124999999999567
+              ]
+            },
+            "real_deaths": {
+              "estimate": 9.0,
+              "ci95": [
+                -4.0,
+                22.0
+              ]
+            },
+            "all_map_deaths": {
+              "estimate": -1.0,
+              "ci95": [
+                -21.0,
+                21.0
+              ]
+            },
+            "real_kills": {
+              "estimate": -59.0,
+              "ci95": [
+                -109.0,
+                -12.0
+              ]
+            },
+            "tier3_raw_unlocks": {
+              "estimate": 11.0,
+              "ci95": [
+                10.0,
+                13.0
+              ]
+            }
+          }
+        }
+      },
+      "B04": {
+        "absolute": {
+          "composite": {
+            "estimate": 1852.03,
+            "ci95": [
+              1716.0868125,
+              1995.6790625
+            ]
+          },
+          "real_sum": {
+            "estimate": 450.49000000000007,
+            "ci95": [
+              392.82149999999996,
+              518.206125
+            ]
+          },
+          "freedoom2_sum": {
+            "estimate": 286.385,
+            "ci95": [
+              256.79462499999994,
+              316.65549999999996
+            ]
+          },
+          "tier2_exits": {
+            "estimate": 14.0,
+            "ci95": [
+              11.0,
+              17.0
+            ]
+          },
+          "tier3_ordered_unlocks": {
+            "estimate": 10.0,
+            "ci95": [
+              10.0,
+              10.0
+            ]
+          },
+          "tier3_unlock_then_exits": {
+            "estimate": 6.0,
+            "ci95": [
+              3.0,
+              9.0
+            ]
+          },
+          "obsidian_sum": {
+            "estimate": 462.21000000000004,
+            "ci95": [
+              419.024875,
+              511.29049999999995
+            ]
+          },
+          "obsidian_mean": {
+            "estimate": 38.517500000000005,
+            "ci95": [
+              34.918739583333334,
+              42.60754166666667
+            ]
+          },
+          "real_deaths": {
+            "estimate": 76.0,
+            "ci95": [
+              67.0,
+              85.0
+            ]
+          },
+          "all_map_deaths": {
+            "estimate": 182.0,
+            "ci95": [
+              170.0,
+              196.0
+            ]
+          },
+          "real_kills": {
+            "estimate": 262.0,
+            "ci95": [
+              224.0,
+              298.0
+            ]
+          },
+          "tier3_raw_unlocks": {
+            "estimate": 10.0,
+            "ci95": [
+              10.0,
+              10.0
+            ]
+          }
+        },
+        "paired": {
+          "B04": {
+            "composite": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "real_sum": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "freedoom2_sum": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "tier2_exits": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "tier3_ordered_unlocks": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "tier3_unlock_then_exits": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "obsidian_sum": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "obsidian_mean": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "real_deaths": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "all_map_deaths": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "real_kills": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "tier3_raw_unlocks": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "Commute_B08": {
+            "composite": {
+              "estimate": 9.032500000000027,
+              "ci95": [
+                -211.5449999999999,
+                231.500125
+              ]
+            },
+            "real_sum": {
+              "estimate": 3.639999999999992,
+              "ci95": [
+                -78.42012499999998,
+                82.81412499999996
+              ]
+            },
+            "freedoom2_sum": {
+              "estimate": 4.379999999999987,
+              "ci95": [
+                -17.30037500000002,
+                26.31024999999998
+              ]
+            },
+            "tier2_exits": {
+              "estimate": 0.0,
+              "ci95": [
+                -5.0,
+                5.0
+              ]
+            },
+            "tier3_ordered_unlocks": {
+              "estimate": -4.0,
+              "ci95": [
+                -8.0,
+                0.0
+              ]
+            },
+            "tier3_unlock_then_exits": {
+              "estimate": -2.0,
+              "ci95": [
+                -8.0,
+                3.0
+              ]
+            },
+            "obsidian_sum": {
+              "estimate": 36.050000000000026,
+              "ci95": [
+                -4.471999999999962,
+                78.20250000000004
+              ]
+            },
+            "obsidian_mean": {
+              "estimate": 3.0041666666666678,
+              "ci95": [
+                -0.37266666666666587,
+                6.516875000000001
+              ]
+            },
+            "real_deaths": {
+              "estimate": -6.0,
+              "ci95": [
+                -19.0,
+                7.0
+              ]
+            },
+            "all_map_deaths": {
+              "estimate": -14.0,
+              "ci95": [
+                -33.0,
+                6.0
+              ]
+            },
+            "real_kills": {
+              "estimate": 31.0,
+              "ci95": [
+                -1.0,
+                63.0
+              ]
+            },
+            "tier3_raw_unlocks": {
+              "estimate": -4.0,
+              "ci95": [
+                -8.0,
+                0.0
+              ]
+            }
+          },
+          "Sanskar": {
+            "composite": {
+              "estimate": 27.077500000000054,
+              "ci95": [
+                -127.5235624999999,
+                201.7335
+              ]
+            },
+            "real_sum": {
+              "estimate": -11.614999999999986,
+              "ci95": [
+                -119.252,
+                100.95075
+              ]
+            },
+            "freedoom2_sum": {
+              "estimate": -80.90500000000002,
+              "ci95": [
+                -140.60625,
+                -25.025
+              ]
+            },
+            "tier2_exits": {
+              "estimate": -6.0,
+              "ci95": [
+                -9.0,
+                -3.0
+              ]
+            },
+            "tier3_ordered_unlocks": {
+              "estimate": 10.0,
+              "ci95": [
+                10.0,
+                10.0
+              ]
+            },
+            "tier3_unlock_then_exits": {
+              "estimate": 6.0,
+              "ci95": [
+                3.0,
+                9.0
+              ]
+            },
+            "obsidian_sum": {
+              "estimate": -56.76999999999997,
+              "ci95": [
+                -119.90524999999992,
+                7.21500000000002
+              ]
+            },
+            "obsidian_mean": {
+              "estimate": -4.730833333333331,
+              "ci95": [
+                -9.992104166666664,
+                0.6012500000000017
+              ]
+            },
+            "real_deaths": {
+              "estimate": 3.0,
+              "ci95": [
+                -12.0,
+                19.0
+              ]
+            },
+            "all_map_deaths": {
+              "estimate": 3.0,
+              "ci95": [
+                -15.0,
+                24.0
+              ]
+            },
+            "real_kills": {
+              "estimate": -39.0,
+              "ci95": [
+                -96.0,
+                8.0
+              ]
+            },
+            "tier3_raw_unlocks": {
+              "estimate": 10.0,
+              "ci95": [
+                10.0,
+                10.0
+              ]
+            }
+          }
+        }
+      },
+      "Commute_B08": {
+        "absolute": {
+          "composite": {
+            "estimate": 1842.9975000000002,
+            "ci95": [
+              1730.9703125000003,
+              1952.272375
+            ]
+          },
+          "real_sum": {
+            "estimate": 446.8500000000001,
+            "ci95": [
+              412.45875,
+              484.4799999999999
+            ]
+          },
+          "freedoom2_sum": {
+            "estimate": 282.005,
+            "ci95": [
+              258.439875,
+              310.80025000000006
+            ]
+          },
+          "tier2_exits": {
+            "estimate": 14.0,
+            "ci95": [
+              11.0,
+              17.0
+            ]
+          },
+          "tier3_ordered_unlocks": {
+            "estimate": 14.0,
+            "ci95": [
+              10.0,
+              18.0
+            ]
+          },
+          "tier3_unlock_then_exits": {
+            "estimate": 8.0,
+            "ci95": [
+              4.0,
+              12.0
+            ]
+          },
+          "obsidian_sum": {
+            "estimate": 426.15999999999997,
+            "ci95": [
+              404.1548749999999,
+              448.715125
+            ]
+          },
+          "obsidian_mean": {
+            "estimate": 35.51333333333333,
+            "ci95": [
+              33.67957291666666,
+              37.39292708333333
+            ]
+          },
+          "real_deaths": {
+            "estimate": 82.0,
+            "ci95": [
+              75.0,
+              91.0
+            ]
+          },
+          "all_map_deaths": {
+            "estimate": 196.0,
+            "ci95": [
+              180.0,
+              212.0
+            ]
+          },
+          "real_kills": {
+            "estimate": 231.0,
+            "ci95": [
+              200.0,
+              263.0
+            ]
+          },
+          "tier3_raw_unlocks": {
+            "estimate": 14.0,
+            "ci95": [
+              10.0,
+              18.0
+            ]
+          }
+        },
+        "paired": {
+          "B04": {
+            "composite": {
+              "estimate": -9.032500000000027,
+              "ci95": [
+                -231.50012500000003,
+                211.5449999999999
+              ]
+            },
+            "real_sum": {
+              "estimate": -3.639999999999992,
+              "ci95": [
+                -82.81412500000002,
+                78.42012499999998
+              ]
+            },
+            "freedoom2_sum": {
+              "estimate": -4.379999999999987,
+              "ci95": [
+                -26.310249999999982,
+                17.300375000000017
+              ]
+            },
+            "tier2_exits": {
+              "estimate": 0.0,
+              "ci95": [
+                -5.0,
+                5.0
+              ]
+            },
+            "tier3_ordered_unlocks": {
+              "estimate": 4.0,
+              "ci95": [
+                0.0,
+                8.0
+              ]
+            },
+            "tier3_unlock_then_exits": {
+              "estimate": 2.0,
+              "ci95": [
+                -3.0,
+                8.0
+              ]
+            },
+            "obsidian_sum": {
+              "estimate": -36.050000000000026,
+              "ci95": [
+                -78.20250000000007,
+                4.471999999999935
+              ]
+            },
+            "obsidian_mean": {
+              "estimate": -3.0041666666666678,
+              "ci95": [
+                -6.516875000000003,
+                0.37266666666666365
+              ]
+            },
+            "real_deaths": {
+              "estimate": 6.0,
+              "ci95": [
+                -7.0,
+                19.0
+              ]
+            },
+            "all_map_deaths": {
+              "estimate": 14.0,
+              "ci95": [
+                -6.0,
+                33.0
+              ]
+            },
+            "real_kills": {
+              "estimate": -31.0,
+              "ci95": [
+                -63.0,
+                1.0
+              ]
+            },
+            "tier3_raw_unlocks": {
+              "estimate": 4.0,
+              "ci95": [
+                0.0,
+                8.0
+              ]
+            }
+          },
+          "Commute_B08": {
+            "composite": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "real_sum": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "freedoom2_sum": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "tier2_exits": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "tier3_ordered_unlocks": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "tier3_unlock_then_exits": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "obsidian_sum": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "obsidian_mean": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "real_deaths": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "all_map_deaths": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "real_kills": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "tier3_raw_unlocks": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "Sanskar": {
+            "composite": {
+              "estimate": 18.045000000000027,
+              "ci95": [
+                -88.96881249999996,
+                123.58706249999994
+              ]
+            },
+            "real_sum": {
+              "estimate": -15.254999999999978,
+              "ci95": [
+                -98.466,
+                57.847249999999974
+              ]
+            },
+            "freedoom2_sum": {
+              "estimate": -85.285,
+              "ci95": [
+                -141.05049999999997,
+                -33.51487500000002
+              ]
+            },
+            "tier2_exits": {
+              "estimate": -6.0,
+              "ci95": [
+                -9.0,
+                -3.0
+              ]
+            },
+            "tier3_ordered_unlocks": {
+              "estimate": 14.0,
+              "ci95": [
+                10.0,
+                18.0
+              ]
+            },
+            "tier3_unlock_then_exits": {
+              "estimate": 8.0,
+              "ci95": [
+                4.0,
+                12.0
+              ]
+            },
+            "obsidian_sum": {
+              "estimate": -92.82,
+              "ci95": [
+                -145.16049999999998,
+                -39.35475000000003
+              ]
+            },
+            "obsidian_mean": {
+              "estimate": -7.734999999999999,
+              "ci95": [
+                -12.096708333333332,
+                -3.2795625000000017
+              ]
+            },
+            "real_deaths": {
+              "estimate": 9.0,
+              "ci95": [
+                0.0,
+                17.0
+              ]
+            },
+            "all_map_deaths": {
+              "estimate": 17.0,
+              "ci95": [
+                5.0,
+                26.0
+              ]
+            },
+            "real_kills": {
+              "estimate": -70.0,
+              "ci95": [
+                -123.0,
+                -19.0
+              ]
+            },
+            "tier3_raw_unlocks": {
+              "estimate": 14.0,
+              "ci95": [
+                10.0,
+                18.0
+              ]
+            }
+          }
+        }
+      },
+      "Sanskar": {
+        "absolute": {
+          "composite": {
+            "estimate": 1824.9525,
+            "ci95": [
+              1771.2846249999998,
+              1881.1125
+            ]
+          },
+          "real_sum": {
+            "estimate": 462.105,
+            "ci95": [
+              393.896125,
+              539.806
+            ]
+          },
+          "freedoom2_sum": {
+            "estimate": 367.28999999999996,
+            "ci95": [
+              325.188875,
+              409.46000000000004
+            ]
+          },
+          "tier2_exits": {
+            "estimate": 20.0,
+            "ci95": [
+              20.0,
+              20.0
+            ]
+          },
+          "tier3_ordered_unlocks": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "tier3_unlock_then_exits": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "obsidian_sum": {
+            "estimate": 518.9799999999999,
+            "ci95": [
+              473.68475000000007,
+              569.155
+            ]
+          },
+          "obsidian_mean": {
+            "estimate": 43.24833333333332,
+            "ci95": [
+              39.47372916666668,
+              47.429583333333326
+            ]
+          },
+          "real_deaths": {
+            "estimate": 73.0,
+            "ci95": [
+              64.0,
+              81.0
+            ]
+          },
+          "all_map_deaths": {
+            "estimate": 179.0,
+            "ci95": [
+              168.0,
+              190.0
+            ]
+          },
+          "real_kills": {
+            "estimate": 301.0,
+            "ci95": [
+              266.0,
+              338.0
+            ]
+          },
+          "tier3_raw_unlocks": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "paired": {
+          "B04": {
+            "composite": {
+              "estimate": -27.077500000000054,
+              "ci95": [
+                -201.73350000000002,
+                127.52356249999988
+              ]
+            },
+            "real_sum": {
+              "estimate": 11.614999999999986,
+              "ci95": [
+                -100.95075000000001,
+                119.25199999999997
+              ]
+            },
+            "freedoom2_sum": {
+              "estimate": 80.90500000000002,
+              "ci95": [
+                25.025,
+                140.60624999999996
+              ]
+            },
+            "tier2_exits": {
+              "estimate": 6.0,
+              "ci95": [
+                3.0,
+                9.0
+              ]
+            },
+            "tier3_ordered_unlocks": {
+              "estimate": -10.0,
+              "ci95": [
+                -10.0,
+                -10.0
+              ]
+            },
+            "tier3_unlock_then_exits": {
+              "estimate": -6.0,
+              "ci95": [
+                -9.0,
+                -3.0
+              ]
+            },
+            "obsidian_sum": {
+              "estimate": 56.76999999999997,
+              "ci95": [
+                -7.21500000000002,
+                119.90524999999992
+              ]
+            },
+            "obsidian_mean": {
+              "estimate": 4.730833333333331,
+              "ci95": [
+                -0.6012500000000017,
+                9.992104166666662
+              ]
+            },
+            "real_deaths": {
+              "estimate": -3.0,
+              "ci95": [
+                -19.0,
+                12.0
+              ]
+            },
+            "all_map_deaths": {
+              "estimate": -3.0,
+              "ci95": [
+                -24.0,
+                15.0
+              ]
+            },
+            "real_kills": {
+              "estimate": 39.0,
+              "ci95": [
+                -8.0,
+                96.0
+              ]
+            },
+            "tier3_raw_unlocks": {
+              "estimate": -10.0,
+              "ci95": [
+                -10.0,
+                -10.0
+              ]
+            }
+          },
+          "Commute_B08": {
+            "composite": {
+              "estimate": -18.045000000000027,
+              "ci95": [
+                -123.5870625,
+                88.9688124999999
+              ]
+            },
+            "real_sum": {
+              "estimate": 15.254999999999978,
+              "ci95": [
+                -57.84725,
+                98.46599999999998
+              ]
+            },
+            "freedoom2_sum": {
+              "estimate": 85.285,
+              "ci95": [
+                33.51487500000002,
+                141.05049999999997
+              ]
+            },
+            "tier2_exits": {
+              "estimate": 6.0,
+              "ci95": [
+                3.0,
+                9.0
+              ]
+            },
+            "tier3_ordered_unlocks": {
+              "estimate": -14.0,
+              "ci95": [
+                -18.0,
+                -10.0
+              ]
+            },
+            "tier3_unlock_then_exits": {
+              "estimate": -8.0,
+              "ci95": [
+                -12.0,
+                -4.0
+              ]
+            },
+            "obsidian_sum": {
+              "estimate": 92.82,
+              "ci95": [
+                39.354750000000024,
+                145.16049999999998
+              ]
+            },
+            "obsidian_mean": {
+              "estimate": 7.734999999999999,
+              "ci95": [
+                3.2795625000000017,
+                12.096708333333332
+              ]
+            },
+            "real_deaths": {
+              "estimate": -9.0,
+              "ci95": [
+                -17.0,
+                0.0
+              ]
+            },
+            "all_map_deaths": {
+              "estimate": -17.0,
+              "ci95": [
+                -26.0,
+                -5.0
+              ]
+            },
+            "real_kills": {
+              "estimate": 70.0,
+              "ci95": [
+                19.0,
+                123.0
+              ]
+            },
+            "tier3_raw_unlocks": {
+              "estimate": -14.0,
+              "ci95": [
+                -18.0,
+                -10.0
+              ]
+            }
+          },
+          "Sanskar": {
+            "composite": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "real_sum": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "freedoom2_sum": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "tier2_exits": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "tier3_ordered_unlocks": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "tier3_unlock_then_exits": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "obsidian_sum": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "obsidian_mean": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "real_deaths": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "all_map_deaths": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "real_kills": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "tier3_raw_unlocks": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        }
+      }
+    },
+    "panel2": {
+      "sprint2_15": {
+        "absolute": {
+          "composite": {
+            "estimate": 1826.03,
+            "ci95": [
+              1671.3949999999998,
+              1983.2900000000002
+            ]
+          },
+          "real_sum": {
+            "estimate": 514.35,
+            "ci95": [
+              432.8,
+              584.8
+            ]
+          },
+          "freedoom2_sum": {
+            "estimate": 330.87,
+            "ci95": [
+              286.11,
+              375.63
+            ]
+          },
+          "tier2_exits": {
+            "estimate": 8.0,
+            "ci95": [
+              6.0,
+              10.0
+            ]
+          },
+          "tier3_ordered_unlocks": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "tier3_unlock_then_exits": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "obsidian_sum": {
+            "estimate": 418.38,
+            "ci95": [
+              380.81,
+              455.65
+            ]
+          },
+          "obsidian_mean": {
+            "estimate": 34.865,
+            "ci95": [
+              31.73416666666667,
+              37.97083333333334
+            ]
+          },
+          "real_deaths": {
+            "estimate": 41.0,
+            "ci95": [
+              40.0,
+              43.0
+            ]
+          },
+          "all_map_deaths": {
+            "estimate": 89.0,
+            "ci95": [
+              84.0,
+              95.0
+            ]
+          },
+          "real_kills": {
+            "estimate": 141.0,
+            "ci95": [
+              119.0,
+              165.0
+            ]
+          },
+          "tier3_raw_unlocks": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "paired": {
+          "B04": {
+            "composite": {
+              "estimate": 113.37999999999997,
+              "ci95": [
+                -13.26500000000001,
+                254.7449999999999
+              ]
+            },
+            "real_sum": {
+              "estimate": 148.88,
+              "ci95": [
+                37.420000000000016,
+                247.33
+              ]
+            },
+            "freedoom2_sum": {
+              "estimate": 65.51999999999998,
+              "ci95": [
+                11.899999999999983,
+                104.99999999999997
+              ]
+            },
+            "tier2_exits": {
+              "estimate": 3.0,
+              "ci95": [
+                0.0,
+                7.0
+              ]
+            },
+            "tier3_ordered_unlocks": {
+              "estimate": -5.0,
+              "ci95": [
+                -5.0,
+                -5.0
+              ]
+            },
+            "tier3_unlock_then_exits": {
+              "estimate": -3.0,
+              "ci95": [
+                -5.0,
+                -1.0
+              ]
+            },
+            "obsidian_sum": {
+              "estimate": -45.80999999999999,
+              "ci95": [
+                -129.19,
+                10.259999999999991
+              ]
+            },
+            "obsidian_mean": {
+              "estimate": -3.8175,
+              "ci95": [
+                -10.765833333333335,
+                0.8549999999999983
+              ]
+            },
+            "real_deaths": {
+              "estimate": -4.0,
+              "ci95": [
+                -5.0,
+                -2.0
+              ]
+            },
+            "all_map_deaths": {
+              "estimate": -5.0,
+              "ci95": [
+                -14.0,
+                4.0
+              ]
+            },
+            "real_kills": {
+              "estimate": 12.0,
+              "ci95": [
+                -20.0,
+                48.0
+              ]
+            },
+            "tier3_raw_unlocks": {
+              "estimate": -5.0,
+              "ci95": [
+                -5.0,
+                -5.0
+              ]
+            }
+          },
+          "Commute_B08": {
+            "composite": {
+              "estimate": -59.270000000000024,
+              "ci95": [
+                -412.03999999999996,
+                233.60499999999993
+              ]
+            },
+            "real_sum": {
+              "estimate": 132.12999999999997,
+              "ci95": [
+                46.110000000000014,
+                235.56999999999994
+              ]
+            },
+            "freedoom2_sum": {
+              "estimate": 44.870000000000005,
+              "ci95": [
+                -6.949999999999977,
+                91.16
+              ]
+            },
+            "tier2_exits": {
+              "estimate": 1.0,
+              "ci95": [
+                -2.0,
+                4.0
+              ]
+            },
+            "tier3_ordered_unlocks": {
+              "estimate": -8.0,
+              "ci95": [
+                -12.0,
+                -5.0
+              ]
+            },
+            "tier3_unlock_then_exits": {
+              "estimate": -5.0,
+              "ci95": [
+                -10.0,
+                -1.0
+              ]
+            },
+            "obsidian_sum": {
+              "estimate": -69.33999999999997,
+              "ci95": [
+                -142.15,
+                3.7600000000000136
+              ]
+            },
+            "obsidian_mean": {
+              "estimate": -5.77833333333333,
+              "ci95": [
+                -11.84583333333333,
+                0.3133333333333347
+              ]
+            },
+            "real_deaths": {
+              "estimate": -4.0,
+              "ci95": [
+                -7.0,
+                -1.0
+              ]
+            },
+            "all_map_deaths": {
+              "estimate": -14.0,
+              "ci95": [
+                -19.0,
+                -7.0
+              ]
+            },
+            "real_kills": {
+              "estimate": 31.0,
+              "ci95": [
+                -1.0,
+                63.0
+              ]
+            },
+            "tier3_raw_unlocks": {
+              "estimate": -8.0,
+              "ci95": [
+                -12.0,
+                -5.0
+              ]
+            }
+          },
+          "Sanskar": {
+            "composite": {
+              "estimate": -43.83000000000006,
+              "ci95": [
+                -250.2876249999998,
+                140.48499999999981
+              ]
+            },
+            "real_sum": {
+              "estimate": 44.05999999999998,
+              "ci95": [
+                -44.42,
+                150.67999999999992
+              ]
+            },
+            "freedoom2_sum": {
+              "estimate": -4.2,
+              "ci95": [
+                -69.19000000000003,
+                69.98999999999998
+              ]
+            },
+            "tier2_exits": {
+              "estimate": -2.0,
+              "ci95": [
+                -4.0,
+                0.0
+              ]
+            },
+            "tier3_ordered_unlocks": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "tier3_unlock_then_exits": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "obsidian_sum": {
+              "estimate": -125.85999999999997,
+              "ci95": [
+                -231.55999999999995,
+                -15.949999999999966
+              ]
+            },
+            "obsidian_mean": {
+              "estimate": -10.488333333333332,
+              "ci95": [
+                -19.296666666666663,
+                -1.3291666666666628
+              ]
+            },
+            "real_deaths": {
+              "estimate": 4.0,
+              "ci95": [
+                0.0,
+                8.0
+              ]
+            },
+            "all_map_deaths": {
+              "estimate": 1.0,
+              "ci95": [
+                -7.0,
+                9.0
+              ]
+            },
+            "real_kills": {
+              "estimate": -16.0,
+              "ci95": [
+                -62.0,
+                30.0
+              ]
+            },
+            "tier3_raw_unlocks": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        }
+      },
+      "sprint2_07": {
+        "absolute": {
+          "composite": {
+            "estimate": 1900.5800000000004,
+            "ci95": [
+              1788.36,
+              2054.8599999999997
+            ]
+          },
+          "real_sum": {
+            "estimate": 519.79,
+            "ci95": [
+              480.68,
+              560.7300000000001
+            ]
+          },
+          "freedoom2_sum": {
+            "estimate": 374.35,
+            "ci95": [
+              350.4652499999999,
+              395.08000000000004
+            ]
+          },
+          "tier2_exits": {
+            "estimate": 6.0,
+            "ci95": [
+              5.0,
+              8.0
+            ]
+          },
+          "tier3_ordered_unlocks": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "tier3_unlock_then_exits": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "obsidian_sum": {
+            "estimate": 499.34,
+            "ci95": [
+              413.28999999999996,
+              581.2599999999999
+            ]
+          },
+          "obsidian_mean": {
+            "estimate": 41.611666666666665,
+            "ci95": [
+              34.44083333333333,
+              48.43833333333333
+            ]
+          },
+          "real_deaths": {
+            "estimate": 32.0,
+            "ci95": [
+              26.0,
+              38.0
+            ]
+          },
+          "all_map_deaths": {
+            "estimate": 78.0,
+            "ci95": [
+              64.0,
+              93.0
+            ]
+          },
+          "real_kills": {
+            "estimate": 172.0,
+            "ci95": [
+              156.0,
+              190.0
+            ]
+          },
+          "tier3_raw_unlocks": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "paired": {
+          "B04": {
+            "composite": {
+              "estimate": 187.92999999999998,
+              "ci95": [
+                22.06500000000001,
+                342.25499999999994
+              ]
+            },
+            "real_sum": {
+              "estimate": 154.32000000000008,
+              "ci95": [
+                126.92000000000003,
+                179.9500000000001
+              ]
+            },
+            "freedoom2_sum": {
+              "estimate": 109.0,
+              "ci95": [
+                65.21999999999997,
+                152.78000000000003
+              ]
+            },
+            "tier2_exits": {
+              "estimate": 1.0,
+              "ci95": [
+                -3.0,
+                6.0
+              ]
+            },
+            "tier3_ordered_unlocks": {
+              "estimate": -5.0,
+              "ci95": [
+                -5.0,
+                -5.0
+              ]
+            },
+            "tier3_unlock_then_exits": {
+              "estimate": -3.0,
+              "ci95": [
+                -5.0,
+                -1.0
+              ]
+            },
+            "obsidian_sum": {
+              "estimate": 35.149999999999935,
+              "ci95": [
+                -66.32000000000006,
+                136.61999999999995
+              ]
+            },
+            "obsidian_mean": {
+              "estimate": 2.92916666666666,
+              "ci95": [
+                -5.526666666666673,
+                11.384999999999993
+              ]
+            },
+            "real_deaths": {
+              "estimate": -13.0,
+              "ci95": [
+                -19.0,
+                -7.0
+              ]
+            },
+            "all_map_deaths": {
+              "estimate": -16.0,
+              "ci95": [
+                -29.0,
+                -4.0
+              ]
+            },
+            "real_kills": {
+              "estimate": 43.0,
+              "ci95": [
+                13.0,
+                73.0
+              ]
+            },
+            "tier3_raw_unlocks": {
+              "estimate": -5.0,
+              "ci95": [
+                -5.0,
+                -5.0
+              ]
+            }
+          },
+          "Commute_B08": {
+            "composite": {
+              "estimate": 15.279999999999973,
+              "ci95": [
+                -389.65500000000014,
+                296.235
+              ]
+            },
+            "real_sum": {
+              "estimate": 137.57000000000005,
+              "ci95": [
+                33.139999999999986,
+                245.42000000000007
+              ]
+            },
+            "freedoom2_sum": {
+              "estimate": 88.35000000000001,
+              "ci95": [
+                54.63000000000002,
+                122.07000000000001
+              ]
+            },
+            "tier2_exits": {
+              "estimate": -1.0,
+              "ci95": [
+                -3.0,
+                0.0
+              ]
+            },
+            "tier3_ordered_unlocks": {
+              "estimate": -8.0,
+              "ci95": [
+                -12.0,
+                -5.0
+              ]
+            },
+            "tier3_unlock_then_exits": {
+              "estimate": -5.0,
+              "ci95": [
+                -10.0,
+                -1.0
+              ]
+            },
+            "obsidian_sum": {
+              "estimate": 11.619999999999948,
+              "ci95": [
+                -60.75000000000004,
+                74.44999999999993
+              ]
+            },
+            "obsidian_mean": {
+              "estimate": 0.9683333333333302,
+              "ci95": [
+                -5.062500000000002,
+                6.204166666666661
+              ]
+            },
+            "real_deaths": {
+              "estimate": -13.0,
+              "ci95": [
+                -23.0,
+                -3.0
+              ]
+            },
+            "all_map_deaths": {
+              "estimate": -25.0,
+              "ci95": [
+                -44.0,
+                -6.0
+              ]
+            },
+            "real_kills": {
+              "estimate": 62.0,
+              "ci95": [
+                39.0,
+                82.0
+              ]
+            },
+            "tier3_raw_unlocks": {
+              "estimate": -8.0,
+              "ci95": [
+                -12.0,
+                -5.0
+              ]
+            }
+          },
+          "Sanskar": {
+            "composite": {
+              "estimate": 30.719999999999935,
+              "ci95": [
+                -140.86500000000007,
+                201.40999999999994
+              ]
+            },
+            "real_sum": {
+              "estimate": 49.50000000000004,
+              "ci95": [
+                -40.209999999999994,
+                138.4900000000001
+              ]
+            },
+            "freedoom2_sum": {
+              "estimate": 39.28000000000001,
+              "ci95": [
+                24.289999999999953,
+                54.25000000000002
+              ]
+            },
+            "tier2_exits": {
+              "estimate": -4.0,
+              "ci95": [
+                -5.0,
+                -2.0
+              ]
+            },
+            "tier3_ordered_unlocks": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "tier3_unlock_then_exits": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "obsidian_sum": {
+              "estimate": -44.90000000000005,
+              "ci95": [
+                -103.05999999999997,
+                21.219999999999867
+              ]
+            },
+            "obsidian_mean": {
+              "estimate": -3.7416666666666716,
+              "ci95": [
+                -8.588333333333335,
+                1.7683333333333238
+              ]
+            },
+            "real_deaths": {
+              "estimate": -5.0,
+              "ci95": [
+                -12.0,
+                3.0
+              ]
+            },
+            "all_map_deaths": {
+              "estimate": -10.0,
+              "ci95": [
+                -27.0,
+                7.0
+              ]
+            },
+            "real_kills": {
+              "estimate": 15.0,
+              "ci95": [
+                -13.0,
+                42.0
+              ]
+            },
+            "tier3_raw_unlocks": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        }
+      },
+      "sprint3_09": {
+        "absolute": {
+          "composite": {
+            "estimate": 1742.1,
+            "ci95": [
+              1634.005,
+              1850.1950000000002
+            ]
+          },
+          "real_sum": {
+            "estimate": 395.86,
+            "ci95": [
+              356.4,
+              439.63
+            ]
+          },
+          "freedoom2_sum": {
+            "estimate": 276.91999999999996,
+            "ci95": [
+              271.14,
+              282.7
+            ]
+          },
+          "tier2_exits": {
+            "estimate": 6.0,
+            "ci95": [
+              5.0,
+              8.0
+            ]
+          },
+          "tier3_ordered_unlocks": {
+            "estimate": 6.0,
+            "ci95": [
+              5.0,
+              8.0
+            ]
+          },
+          "tier3_unlock_then_exits": {
+            "estimate": 3.0,
+            "ci95": [
+              0.0,
+              7.0
+            ]
+          },
+          "obsidian_sum": {
+            "estimate": 467.23999999999995,
+            "ci95": [
+              416.5200000000001,
+              531.3399999999999
+            ]
+          },
+          "obsidian_mean": {
+            "estimate": 38.93666666666667,
+            "ci95": [
+              34.71,
+              44.278333333333336
+            ]
+          },
+          "real_deaths": {
+            "estimate": 35.0,
+            "ci95": [
+              32.0,
+              38.0
+            ]
+          },
+          "all_map_deaths": {
+            "estimate": 88.0,
+            "ci95": [
+              82.0,
+              97.0
+            ]
+          },
+          "real_kills": {
+            "estimate": 120.0,
+            "ci95": [
+              108.0,
+              140.0
+            ]
+          },
+          "tier3_raw_unlocks": {
+            "estimate": 6.0,
+            "ci95": [
+              5.0,
+              8.0
+            ]
+          }
+        },
+        "paired": {
+          "B04": {
+            "composite": {
+              "estimate": 29.450000000000045,
+              "ci95": [
+                -144.6599999999999,
+                203.56
+              ]
+            },
+            "real_sum": {
+              "estimate": 30.390000000000033,
+              "ci95": [
+                -25.24999999999999,
+                85.29000000000003
+              ]
+            },
+            "freedoom2_sum": {
+              "estimate": 11.569999999999999,
+              "ci95": [
+                -12.530000000000019,
+                35.670000000000016
+              ]
+            },
+            "tier2_exits": {
+              "estimate": 1.0,
+              "ci95": [
+                0.0,
+                3.0
+              ]
+            },
+            "tier3_ordered_unlocks": {
+              "estimate": 1.0,
+              "ci95": [
+                0.0,
+                3.0
+              ]
+            },
+            "tier3_unlock_then_exits": {
+              "estimate": 0.0,
+              "ci95": [
+                -4.0,
+                4.0
+              ]
+            },
+            "obsidian_sum": {
+              "estimate": 3.0499999999999887,
+              "ci95": [
+                -51.160000000000004,
+                74.35999999999991
+              ]
+            },
+            "obsidian_mean": {
+              "estimate": 0.2541666666666657,
+              "ci95": [
+                -4.263333333333333,
+                6.19666666666666
+              ]
+            },
+            "real_deaths": {
+              "estimate": -10.0,
+              "ci95": [
+                -13.0,
+                -7.0
+              ]
+            },
+            "all_map_deaths": {
+              "estimate": -6.0,
+              "ci95": [
+                -14.0,
+                1.0
+              ]
+            },
+            "real_kills": {
+              "estimate": -9.0,
+              "ci95": [
+                -33.0,
+                18.0
+              ]
+            },
+            "tier3_raw_unlocks": {
+              "estimate": 1.0,
+              "ci95": [
+                0.0,
+                3.0
+              ]
+            }
+          },
+          "Commute_B08": {
+            "composite": {
+              "estimate": -143.19999999999996,
+              "ci95": [
+                -583.6299999999999,
+                209.76500000000004
+              ]
+            },
+            "real_sum": {
+              "estimate": 13.64000000000001,
+              "ci95": [
+                -34.550000000000026,
+                61.83000000000004
+              ]
+            },
+            "freedoom2_sum": {
+              "estimate": -9.079999999999984,
+              "ci95": [
+                -30.95999999999998,
+                15.960000000000013
+              ]
+            },
+            "tier2_exits": {
+              "estimate": -1.0,
+              "ci95": [
+                -4.0,
+                2.0
+              ]
+            },
+            "tier3_ordered_unlocks": {
+              "estimate": -2.0,
+              "ci95": [
+                -6.0,
+                0.0
+              ]
+            },
+            "tier3_unlock_then_exits": {
+              "estimate": -2.0,
+              "ci95": [
+                -9.0,
+                4.0
+              ]
+            },
+            "obsidian_sum": {
+              "estimate": -20.479999999999997,
+              "ci95": [
+                -56.60999999999999,
+                24.810000000000002
+              ]
+            },
+            "obsidian_mean": {
+              "estimate": -1.7066666666666641,
+              "ci95": [
+                -4.7174999999999985,
+                2.0675000000000017
+              ]
+            },
+            "real_deaths": {
+              "estimate": -10.0,
+              "ci95": [
+                -14.0,
+                -6.0
+              ]
+            },
+            "all_map_deaths": {
+              "estimate": -15.0,
+              "ci95": [
+                -21.0,
+                -9.0
+              ]
+            },
+            "real_kills": {
+              "estimate": 10.0,
+              "ci95": [
+                -10.0,
+                28.0
+              ]
+            },
+            "tier3_raw_unlocks": {
+              "estimate": -2.0,
+              "ci95": [
+                -6.0,
+                0.0
+              ]
+            }
+          },
+          "Sanskar": {
+            "composite": {
+              "estimate": -127.75999999999999,
+              "ci95": [
+                -293.57,
+                58.604999999999926
+              ]
+            },
+            "real_sum": {
+              "estimate": -74.42999999999998,
+              "ci95": [
+                -140.47000000000003,
+                1.580000000000109
+              ]
+            },
+            "freedoom2_sum": {
+              "estimate": -58.14999999999999,
+              "ci95": [
+                -85.26999999999995,
+                -25.140000000000008
+              ]
+            },
+            "tier2_exits": {
+              "estimate": -4.0,
+              "ci95": [
+                -5.0,
+                -2.0
+              ]
+            },
+            "tier3_ordered_unlocks": {
+              "estimate": 6.0,
+              "ci95": [
+                5.0,
+                8.0
+              ]
+            },
+            "tier3_unlock_then_exits": {
+              "estimate": 3.0,
+              "ci95": [
+                0.0,
+                7.0
+              ]
+            },
+            "obsidian_sum": {
+              "estimate": -76.99999999999999,
+              "ci95": [
+                -154.65999999999994,
+                0.6599999999999909
+              ]
+            },
+            "obsidian_mean": {
+              "estimate": -6.416666666666666,
+              "ci95": [
+                -12.888333333333332,
+                0.054999999999999716
+              ]
+            },
+            "real_deaths": {
+              "estimate": -2.0,
+              "ci95": [
+                -4.0,
+                0.0
+              ]
+            },
+            "all_map_deaths": {
+              "estimate": 0.0,
+              "ci95": [
+                -8.0,
+                7.0
+              ]
+            },
+            "real_kills": {
+              "estimate": -37.0,
+              "ci95": [
+                -67.0,
+                -11.0
+              ]
+            },
+            "tier3_raw_unlocks": {
+              "estimate": 6.0,
+              "ci95": [
+                5.0,
+                8.0
+              ]
+            }
+          }
+        }
+      },
+      "sprint3_06": {
+        "absolute": {
+          "composite": {
+            "estimate": 1740.6699999999996,
+            "ci95": [
+              1676.2549999999999,
+              1805.0849999999998
+            ]
+          },
+          "real_sum": {
+            "estimate": 380.85,
+            "ci95": [
+              306.04,
+              459.45
+            ]
+          },
+          "freedoom2_sum": {
+            "estimate": 279.31,
+            "ci95": [
+              250.55,
+              309.91999999999996
+            ]
+          },
+          "tier2_exits": {
+            "estimate": 5.0,
+            "ci95": [
+              5.0,
+              5.0
+            ]
+          },
+          "tier3_ordered_unlocks": {
+            "estimate": 6.0,
+            "ci95": [
+              5.0,
+              8.0
+            ]
+          },
+          "tier3_unlock_then_exits": {
+            "estimate": 2.0,
+            "ci95": [
+              0.0,
+              4.0
+            ]
+          },
+          "obsidian_sum": {
+            "estimate": 479.41999999999996,
+            "ci95": [
+              440.96999999999997,
+              517.8900000000001
+            ]
+          },
+          "obsidian_mean": {
+            "estimate": 39.95166666666667,
+            "ci95": [
+              36.7475,
+              43.157500000000006
+            ]
+          },
+          "real_deaths": {
+            "estimate": 39.0,
+            "ci95": [
+              36.0,
+              42.0
+            ]
+          },
+          "all_map_deaths": {
+            "estimate": 85.0,
+            "ci95": [
+              77.0,
+              94.0
+            ]
+          },
+          "real_kills": {
+            "estimate": 132.0,
+            "ci95": [
+              107.0,
+              156.0
+            ]
+          },
+          "tier3_raw_unlocks": {
+            "estimate": 6.0,
+            "ci95": [
+              5.0,
+              8.0
+            ]
+          }
+        },
+        "paired": {
+          "B04": {
+            "composite": {
+              "estimate": 28.019999999999982,
+              "ci95": [
+                -59.559999999999945,
+                156.3499999999999
+              ]
+            },
+            "real_sum": {
+              "estimate": 15.37999999999999,
+              "ci95": [
+                -76.52000000000001,
+                88.01
+              ]
+            },
+            "freedoom2_sum": {
+              "estimate": 13.960000000000008,
+              "ci95": [
+                -36.10999999999999,
+                64.97
+              ]
+            },
+            "tier2_exits": {
+              "estimate": 0.0,
+              "ci95": [
+                -3.0,
+                3.0
+              ]
+            },
+            "tier3_ordered_unlocks": {
+              "estimate": 1.0,
+              "ci95": [
+                0.0,
+                3.0
+              ]
+            },
+            "tier3_unlock_then_exits": {
+              "estimate": -1.0,
+              "ci95": [
+                -5.0,
+                3.0
+              ]
+            },
+            "obsidian_sum": {
+              "estimate": 15.230000000000008,
+              "ci95": [
+                -38.23000000000002,
+                67.31000000000003
+              ]
+            },
+            "obsidian_mean": {
+              "estimate": 1.2691666666666677,
+              "ci95": [
+                -3.1858333333333335,
+                5.6091666666666695
+              ]
+            },
+            "real_deaths": {
+              "estimate": -6.0,
+              "ci95": [
+                -9.0,
+                -3.0
+              ]
+            },
+            "all_map_deaths": {
+              "estimate": -9.0,
+              "ci95": [
+                -16.0,
+                -2.0
+              ]
+            },
+            "real_kills": {
+              "estimate": 3.0,
+              "ci95": [
+                -30.0,
+                36.0
+              ]
+            },
+            "tier3_raw_unlocks": {
+              "estimate": 1.0,
+              "ci95": [
+                0.0,
+                3.0
+              ]
+            }
+          },
+          "Commute_B08": {
+            "composite": {
+              "estimate": -144.63000000000002,
+              "ci95": [
+                -584.78,
+                200.39499999999998
+              ]
+            },
+            "real_sum": {
+              "estimate": -1.370000000000033,
+              "ci95": [
+                -81.26,
+                100.91999999999994
+              ]
+            },
+            "freedoom2_sum": {
+              "estimate": -6.689999999999975,
+              "ci95": [
+                -52.06999999999996,
+                30.580000000000005
+              ]
+            },
+            "tier2_exits": {
+              "estimate": -2.0,
+              "ci95": [
+                -4.0,
+                0.0
+              ]
+            },
+            "tier3_ordered_unlocks": {
+              "estimate": -2.0,
+              "ci95": [
+                -6.0,
+                0.0
+              ]
+            },
+            "tier3_unlock_then_exits": {
+              "estimate": -3.0,
+              "ci95": [
+                -9.0,
+                3.0
+              ]
+            },
+            "obsidian_sum": {
+              "estimate": -8.299999999999978,
+              "ci95": [
+                -101.49999999999994,
+                85.03999999999998
+              ]
+            },
+            "obsidian_mean": {
+              "estimate": -0.6916666666666622,
+              "ci95": [
+                -8.458333333333325,
+                7.086666666666666
+              ]
+            },
+            "real_deaths": {
+              "estimate": -6.0,
+              "ci95": [
+                -12.0,
+                0.0
+              ]
+            },
+            "all_map_deaths": {
+              "estimate": -18.0,
+              "ci95": [
+                -27.0,
+                -11.0
+              ]
+            },
+            "real_kills": {
+              "estimate": 22.0,
+              "ci95": [
+                -10.0,
+                52.0
+              ]
+            },
+            "tier3_raw_unlocks": {
+              "estimate": -2.0,
+              "ci95": [
+                -6.0,
+                0.0
+              ]
+            }
+          },
+          "Sanskar": {
+            "composite": {
+              "estimate": -129.19000000000005,
+              "ci95": [
+                -292.4499999999999,
+                35.95499999999997
+              ]
+            },
+            "real_sum": {
+              "estimate": -89.44000000000003,
+              "ci95": [
+                -185.28000000000003,
+                6.399999999999954
+              ]
+            },
+            "freedoom2_sum": {
+              "estimate": -55.75999999999998,
+              "ci95": [
+                -86.52999999999999,
+                -24.989999999999974
+              ]
+            },
+            "tier2_exits": {
+              "estimate": -5.0,
+              "ci95": [
+                -5.0,
+                -5.0
+              ]
+            },
+            "tier3_ordered_unlocks": {
+              "estimate": 6.0,
+              "ci95": [
+                5.0,
+                8.0
+              ]
+            },
+            "tier3_unlock_then_exits": {
+              "estimate": 2.0,
+              "ci95": [
+                0.0,
+                4.0
+              ]
+            },
+            "obsidian_sum": {
+              "estimate": -64.81999999999996,
+              "ci95": [
+                -151.95,
+                57.610000000000056
+              ]
+            },
+            "obsidian_mean": {
+              "estimate": -5.401666666666664,
+              "ci95": [
+                -12.662499999999998,
+                4.800833333333339
+              ]
+            },
+            "real_deaths": {
+              "estimate": 2.0,
+              "ci95": [
+                -3.0,
+                9.0
+              ]
+            },
+            "all_map_deaths": {
+              "estimate": -3.0,
+              "ci95": [
+                -8.0,
+                2.0
+              ]
+            },
+            "real_kills": {
+              "estimate": -25.0,
+              "ci95": [
+                -73.0,
+                23.0
+              ]
+            },
+            "tier3_raw_unlocks": {
+              "estimate": 6.0,
+              "ci95": [
+                5.0,
+                8.0
+              ]
+            }
+          }
+        }
+      },
+      "B04": {
+        "absolute": {
+          "composite": {
+            "estimate": 1712.65,
+            "ci95": [
+              1623.2,
+              1784.65
+            ]
+          },
+          "real_sum": {
+            "estimate": 365.46999999999997,
+            "ci95": [
+              323.59999999999997,
+              400.06
+            ]
+          },
+          "freedoom2_sum": {
+            "estimate": 265.35,
+            "ci95": [
+              240.59,
+              290.11
+            ]
+          },
+          "tier2_exits": {
+            "estimate": 5.0,
+            "ci95": [
+              2.0,
+              8.0
+            ]
+          },
+          "tier3_ordered_unlocks": {
+            "estimate": 5.0,
+            "ci95": [
+              5.0,
+              5.0
+            ]
+          },
+          "tier3_unlock_then_exits": {
+            "estimate": 3.0,
+            "ci95": [
+              1.0,
+              5.0
+            ]
+          },
+          "obsidian_sum": {
+            "estimate": 464.18999999999994,
+            "ci95": [
+              420.23,
+              512.7300000000001
+            ]
+          },
+          "obsidian_mean": {
+            "estimate": 38.682500000000005,
+            "ci95": [
+              35.01916666666667,
+              42.727500000000006
+            ]
+          },
+          "real_deaths": {
+            "estimate": 45.0,
+            "ci95": [
+              45.0,
+              45.0
+            ]
+          },
+          "all_map_deaths": {
+            "estimate": 94.0,
+            "ci95": [
+              89.0,
+              99.0
+            ]
+          },
+          "real_kills": {
+            "estimate": 129.0,
+            "ci95": [
+              115.0,
+              143.0
+            ]
+          },
+          "tier3_raw_unlocks": {
+            "estimate": 5.0,
+            "ci95": [
+              5.0,
+              5.0
+            ]
+          }
+        },
+        "paired": {
+          "B04": {
+            "composite": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "real_sum": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "freedoom2_sum": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "tier2_exits": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "tier3_ordered_unlocks": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "tier3_unlock_then_exits": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "obsidian_sum": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "obsidian_mean": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "real_deaths": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "all_map_deaths": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "real_kills": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "tier3_raw_unlocks": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "Commute_B08": {
+            "composite": {
+              "estimate": -172.65,
+              "ci95": [
+                -528.7300000000001,
+                155.125
+              ]
+            },
+            "real_sum": {
+              "estimate": -16.75000000000002,
+              "ci95": [
+                -105.9,
+                73.77000000000001
+              ]
+            },
+            "freedoom2_sum": {
+              "estimate": -20.649999999999984,
+              "ci95": [
+                -51.68999999999998,
+                0.6500000000000113
+              ]
+            },
+            "tier2_exits": {
+              "estimate": -2.0,
+              "ci95": [
+                -7.0,
+                2.0
+              ]
+            },
+            "tier3_ordered_unlocks": {
+              "estimate": -3.0,
+              "ci95": [
+                -7.0,
+                0.0
+              ]
+            },
+            "tier3_unlock_then_exits": {
+              "estimate": -2.0,
+              "ci95": [
+                -6.0,
+                0.0
+              ]
+            },
+            "obsidian_sum": {
+              "estimate": -23.529999999999983,
+              "ci95": [
+                -103.15999999999993,
+                55.249999999999986
+              ]
+            },
+            "obsidian_mean": {
+              "estimate": -1.9608333333333299,
+              "ci95": [
+                -8.596666666666659,
+                4.604166666666667
+              ]
+            },
+            "real_deaths": {
+              "estimate": 0.0,
+              "ci95": [
+                -4.0,
+                4.0
+              ]
+            },
+            "all_map_deaths": {
+              "estimate": -9.0,
+              "ci95": [
+                -17.0,
+                -2.0
+              ]
+            },
+            "real_kills": {
+              "estimate": 19.0,
+              "ci95": [
+                7.0,
+                33.0
+              ]
+            },
+            "tier3_raw_unlocks": {
+              "estimate": -3.0,
+              "ci95": [
+                -7.0,
+                0.0
+              ]
+            }
+          },
+          "Sanskar": {
+            "composite": {
+              "estimate": -157.21000000000004,
+              "ci95": [
+                -326.96,
+                28.279999999999973
+              ]
+            },
+            "real_sum": {
+              "estimate": -104.82000000000002,
+              "ci95": [
+                -194.93000000000006,
+                -32.65
+              ]
+            },
+            "freedoom2_sum": {
+              "estimate": -69.72,
+              "ci95": [
+                -120.93999999999997,
+                -18.450000000000006
+              ]
+            },
+            "tier2_exits": {
+              "estimate": -5.0,
+              "ci95": [
+                -8.0,
+                -2.0
+              ]
+            },
+            "tier3_ordered_unlocks": {
+              "estimate": 5.0,
+              "ci95": [
+                5.0,
+                5.0
+              ]
+            },
+            "tier3_unlock_then_exits": {
+              "estimate": 3.0,
+              "ci95": [
+                1.0,
+                5.0
+              ]
+            },
+            "obsidian_sum": {
+              "estimate": -80.04999999999998,
+              "ci95": [
+                -161.7,
+                3.9200000000000275
+              ]
+            },
+            "obsidian_mean": {
+              "estimate": -6.670833333333332,
+              "ci95": [
+                -13.475,
+                0.32666666666666944
+              ]
+            },
+            "real_deaths": {
+              "estimate": 8.0,
+              "ci95": [
+                5.0,
+                12.0
+              ]
+            },
+            "all_map_deaths": {
+              "estimate": 6.0,
+              "ci95": [
+                1.0,
+                13.0
+              ]
+            },
+            "real_kills": {
+              "estimate": -28.0,
+              "ci95": [
+                -63.0,
+                9.0
+              ]
+            },
+            "tier3_raw_unlocks": {
+              "estimate": 5.0,
+              "ci95": [
+                5.0,
+                5.0
+              ]
+            }
+          }
+        }
+      },
+      "Commute_B08": {
+        "absolute": {
+          "composite": {
+            "estimate": 1885.3,
+            "ci95": [
+              1568.725,
+              2265.585
+            ]
+          },
+          "real_sum": {
+            "estimate": 382.21999999999997,
+            "ci95": [
+              303.88,
+              457.31000000000006
+            ]
+          },
+          "freedoom2_sum": {
+            "estimate": 286.0,
+            "ci95": [
+              260.0,
+              310.32
+            ]
+          },
+          "tier2_exits": {
+            "estimate": 7.0,
+            "ci95": [
+              5.0,
+              9.0
+            ]
+          },
+          "tier3_ordered_unlocks": {
+            "estimate": 8.0,
+            "ci95": [
+              5.0,
+              12.0
+            ]
+          },
+          "tier3_unlock_then_exits": {
+            "estimate": 5.0,
+            "ci95": [
+              1.0,
+              10.0
+            ]
+          },
+          "obsidian_sum": {
+            "estimate": 487.7200000000001,
+            "ci95": [
+              419.88,
+              556.36
+            ]
+          },
+          "obsidian_mean": {
+            "estimate": 40.64333333333333,
+            "ci95": [
+              34.989999999999995,
+              46.36333333333333
+            ]
+          },
+          "real_deaths": {
+            "estimate": 45.0,
+            "ci95": [
+              41.0,
+              49.0
+            ]
+          },
+          "all_map_deaths": {
+            "estimate": 103.0,
+            "ci95": [
+              98.0,
+              108.0
+            ]
+          },
+          "real_kills": {
+            "estimate": 110.0,
+            "ci95": [
+              99.0,
+              122.0
+            ]
+          },
+          "tier3_raw_unlocks": {
+            "estimate": 8.0,
+            "ci95": [
+              5.0,
+              12.0
+            ]
+          }
+        },
+        "paired": {
+          "B04": {
+            "composite": {
+              "estimate": 172.65,
+              "ci95": [
+                -155.125,
+                528.7300000000001
+              ]
+            },
+            "real_sum": {
+              "estimate": 16.75000000000002,
+              "ci95": [
+                -73.77000000000001,
+                105.9
+              ]
+            },
+            "freedoom2_sum": {
+              "estimate": 20.649999999999984,
+              "ci95": [
+                -0.6500000000000113,
+                51.68999999999998
+              ]
+            },
+            "tier2_exits": {
+              "estimate": 2.0,
+              "ci95": [
+                -2.0,
+                7.0
+              ]
+            },
+            "tier3_ordered_unlocks": {
+              "estimate": 3.0,
+              "ci95": [
+                0.0,
+                7.0
+              ]
+            },
+            "tier3_unlock_then_exits": {
+              "estimate": 2.0,
+              "ci95": [
+                0.0,
+                6.0
+              ]
+            },
+            "obsidian_sum": {
+              "estimate": 23.529999999999983,
+              "ci95": [
+                -55.249999999999986,
+                103.15999999999993
+              ]
+            },
+            "obsidian_mean": {
+              "estimate": 1.9608333333333299,
+              "ci95": [
+                -4.604166666666667,
+                8.596666666666659
+              ]
+            },
+            "real_deaths": {
+              "estimate": 0.0,
+              "ci95": [
+                -4.0,
+                4.0
+              ]
+            },
+            "all_map_deaths": {
+              "estimate": 9.0,
+              "ci95": [
+                2.0,
+                17.0
+              ]
+            },
+            "real_kills": {
+              "estimate": -19.0,
+              "ci95": [
+                -33.0,
+                -7.0
+              ]
+            },
+            "tier3_raw_unlocks": {
+              "estimate": 3.0,
+              "ci95": [
+                0.0,
+                7.0
+              ]
+            }
+          },
+          "Commute_B08": {
+            "composite": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "real_sum": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "freedoom2_sum": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "tier2_exits": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "tier3_ordered_unlocks": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "tier3_unlock_then_exits": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "obsidian_sum": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "obsidian_mean": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "real_deaths": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "all_map_deaths": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "real_kills": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "tier3_raw_unlocks": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "Sanskar": {
+            "composite": {
+              "estimate": 15.439999999999964,
+              "ci95": [
+                -186.49,
+                279.35
+              ]
+            },
+            "real_sum": {
+              "estimate": -88.07,
+              "ci95": [
+                -139.99,
+                -25.50999999999998
+              ]
+            },
+            "freedoom2_sum": {
+              "estimate": -49.07000000000001,
+              "ci95": [
+                -95.42674999999994,
+                -3.5300000000000296
+              ]
+            },
+            "tier2_exits": {
+              "estimate": -3.0,
+              "ci95": [
+                -5.0,
+                -1.0
+              ]
+            },
+            "tier3_ordered_unlocks": {
+              "estimate": 8.0,
+              "ci95": [
+                5.0,
+                12.0
+              ]
+            },
+            "tier3_unlock_then_exits": {
+              "estimate": 5.0,
+              "ci95": [
+                1.0,
+                10.0
+              ]
+            },
+            "obsidian_sum": {
+              "estimate": -56.519999999999996,
+              "ci95": [
+                -138.30999999999995,
+                30.16999999999996
+              ]
+            },
+            "obsidian_mean": {
+              "estimate": -4.710000000000002,
+              "ci95": [
+                -11.52583333333333,
+                2.514166666666661
+              ]
+            },
+            "real_deaths": {
+              "estimate": 8.0,
+              "ci95": [
+                3.0,
+                12.0
+              ]
+            },
+            "all_map_deaths": {
+              "estimate": 15.0,
+              "ci95": [
+                9.0,
+                21.0
+              ]
+            },
+            "real_kills": {
+              "estimate": -47.0,
+              "ci95": [
+                -77.09999999999991,
+                -19.0
+              ]
+            },
+            "tier3_raw_unlocks": {
+              "estimate": 8.0,
+              "ci95": [
+                5.0,
+                12.0
+              ]
+            }
+          }
+        }
+      },
+      "Sanskar": {
+        "absolute": {
+          "composite": {
+            "estimate": 1869.86,
+            "ci95": [
+              1740.565,
+              1998.5900000000001
+            ]
+          },
+          "real_sum": {
+            "estimate": 470.28999999999996,
+            "ci95": [
+              402.71000000000004,
+              532.0200000000001
+            ]
+          },
+          "freedoom2_sum": {
+            "estimate": 335.07,
+            "ci95": [
+              298.07000000000005,
+              361.53
+            ]
+          },
+          "tier2_exits": {
+            "estimate": 10.0,
+            "ci95": [
+              10.0,
+              10.0
+            ]
+          },
+          "tier3_ordered_unlocks": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "tier3_unlock_then_exits": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "obsidian_sum": {
+            "estimate": 544.24,
+            "ci95": [
+              463.7997500000001,
+              608.76
+            ]
+          },
+          "obsidian_mean": {
+            "estimate": 45.35333333333334,
+            "ci95": [
+              38.649979166666675,
+              50.730000000000004
+            ]
+          },
+          "real_deaths": {
+            "estimate": 37.0,
+            "ci95": [
+              33.0,
+              40.0
+            ]
+          },
+          "all_map_deaths": {
+            "estimate": 88.0,
+            "ci95": [
+              81.0,
+              96.0
+            ]
+          },
+          "real_kills": {
+            "estimate": 157.0,
+            "ci95": [
+              127.0,
+              187.0
+            ]
+          },
+          "tier3_raw_unlocks": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "paired": {
+          "B04": {
+            "composite": {
+              "estimate": 157.21000000000004,
+              "ci95": [
+                -28.279999999999973,
+                326.96
+              ]
+            },
+            "real_sum": {
+              "estimate": 104.82000000000002,
+              "ci95": [
+                32.65,
+                194.93000000000006
+              ]
+            },
+            "freedoom2_sum": {
+              "estimate": 69.72,
+              "ci95": [
+                18.450000000000006,
+                120.93999999999997
+              ]
+            },
+            "tier2_exits": {
+              "estimate": 5.0,
+              "ci95": [
+                2.0,
+                8.0
+              ]
+            },
+            "tier3_ordered_unlocks": {
+              "estimate": -5.0,
+              "ci95": [
+                -5.0,
+                -5.0
+              ]
+            },
+            "tier3_unlock_then_exits": {
+              "estimate": -3.0,
+              "ci95": [
+                -5.0,
+                -1.0
+              ]
+            },
+            "obsidian_sum": {
+              "estimate": 80.04999999999998,
+              "ci95": [
+                -3.9200000000000275,
+                161.7
+              ]
+            },
+            "obsidian_mean": {
+              "estimate": 6.670833333333332,
+              "ci95": [
+                -0.32666666666666944,
+                13.475
+              ]
+            },
+            "real_deaths": {
+              "estimate": -8.0,
+              "ci95": [
+                -12.0,
+                -5.0
+              ]
+            },
+            "all_map_deaths": {
+              "estimate": -6.0,
+              "ci95": [
+                -13.0,
+                -1.0
+              ]
+            },
+            "real_kills": {
+              "estimate": 28.0,
+              "ci95": [
+                -9.0,
+                63.0
+              ]
+            },
+            "tier3_raw_unlocks": {
+              "estimate": -5.0,
+              "ci95": [
+                -5.0,
+                -5.0
+              ]
+            }
+          },
+          "Commute_B08": {
+            "composite": {
+              "estimate": -15.439999999999964,
+              "ci95": [
+                -279.35,
+                186.49
+              ]
+            },
+            "real_sum": {
+              "estimate": 88.07,
+              "ci95": [
+                25.50999999999998,
+                139.99
+              ]
+            },
+            "freedoom2_sum": {
+              "estimate": 49.07000000000001,
+              "ci95": [
+                3.5300000000000296,
+                95.42674999999903
+              ]
+            },
+            "tier2_exits": {
+              "estimate": 3.0,
+              "ci95": [
+                1.0,
+                5.0
+              ]
+            },
+            "tier3_ordered_unlocks": {
+              "estimate": -8.0,
+              "ci95": [
+                -12.0,
+                -5.0
+              ]
+            },
+            "tier3_unlock_then_exits": {
+              "estimate": -5.0,
+              "ci95": [
+                -10.0,
+                -1.0
+              ]
+            },
+            "obsidian_sum": {
+              "estimate": 56.519999999999996,
+              "ci95": [
+                -30.16999999999996,
+                138.30999999999995
+              ]
+            },
+            "obsidian_mean": {
+              "estimate": 4.710000000000002,
+              "ci95": [
+                -2.514166666666661,
+                11.52583333333333
+              ]
+            },
+            "real_deaths": {
+              "estimate": -8.0,
+              "ci95": [
+                -12.0,
+                -3.0
+              ]
+            },
+            "all_map_deaths": {
+              "estimate": -15.0,
+              "ci95": [
+                -21.0,
+                -9.0
+              ]
+            },
+            "real_kills": {
+              "estimate": 47.0,
+              "ci95": [
+                19.0,
+                77.09999999999854
+              ]
+            },
+            "tier3_raw_unlocks": {
+              "estimate": -8.0,
+              "ci95": [
+                -12.0,
+                -5.0
+              ]
+            }
+          },
+          "Sanskar": {
+            "composite": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "real_sum": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "freedoom2_sum": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "tier2_exits": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "tier3_ordered_unlocks": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "tier3_unlock_then_exits": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "obsidian_sum": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "obsidian_mean": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "real_deaths": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "all_map_deaths": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "real_kills": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "tier3_raw_unlocks": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "latency_ms": {
+    "panel1": {
+      "sprint2_15": {
+        "estimate": 6.000164,
+        "ci95": [
+          4.82372,
+          6.103374
+        ],
+        "paired": {
+          "B04": {
+            "estimate": 2.5735789999999996,
+            "ci95": [
+              1.441494,
+              2.7086379999999997
+            ]
+          },
+          "Commute_B08": {
+            "estimate": 2.43146,
+            "ci95": [
+              1.299054,
+              2.775908
+            ]
+          },
+          "Sanskar": {
+            "estimate": 3.726314,
+            "ci95": [
+              2.6267989999999997,
+              3.857304
+            ]
+          }
+        }
+      },
+      "sprint2_07": {
+        "estimate": 5.824885,
+        "ci95": [
+          4.879159,
+          5.996384
+        ],
+        "paired": {
+          "B04": {
+            "estimate": 2.3983,
+            "ci95": [
+              1.4391939999999996,
+              2.633789
+            ]
+          },
+          "Commute_B08": {
+            "estimate": 2.256181,
+            "ci95": [
+              0.980067,
+              2.6573489999999995
+            ]
+          },
+          "Sanskar": {
+            "estimate": 3.551035,
+            "ci95": [
+              2.43534,
+              3.7438840000000004
+            ]
+          }
+        }
+      },
+      "sprint3_09": {
+        "estimate": 8.169525,
+        "ci95": [
+          6.86747,
+          8.237044
+        ],
+        "paired": {
+          "B04": {
+            "estimate": 4.74294,
+            "ci95": [
+              3.354216,
+              4.869667999999999
+            ]
+          },
+          "Commute_B08": {
+            "estimate": 4.600821,
+            "ci95": [
+              3.140926,
+              4.918308
+            ]
+          },
+          "Sanskar": {
+            "estimate": 5.895675000000001,
+            "ci95": [
+              4.456611,
+              6.010815
+            ]
+          }
+        }
+      },
+      "sprint3_06": {
+        "estimate": 7.564628,
+        "ci95": [
+          6.96777,
+          8.780842
+        ],
+        "paired": {
+          "B04": {
+            "estimate": 4.138043,
+            "ci95": [
+              3.6627639999999997,
+              5.248917
+            ]
+          },
+          "Commute_B08": {
+            "estimate": 3.995924,
+            "ci95": [
+              3.240546,
+              5.054297999999999
+            ]
+          },
+          "Sanskar": {
+            "estimate": 5.2907779999999995,
+            "ci95": [
+              4.616738999999999,
+              6.226103
+            ]
+          }
+        }
+      },
+      "B04": {
+        "estimate": 3.426585,
+        "ci95": [
+          3.203716,
+          4.159612
+        ],
+        "paired": {
+          "B04": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "Commute_B08": {
+            "estimate": -0.14211899999999966,
+            "ci95": [
+              -0.5635379999999999,
+              0.15393900000000027
+            ]
+          },
+          "Sanskar": {
+            "estimate": 1.1527350000000003,
+            "ci95": [
+              0.8301059999999998,
+              1.6238330000000003
+            ]
+          }
+        }
+      },
+      "Commute_B08": {
+        "estimate": 3.568704,
+        "ci95": [
+          3.224256,
+          4.086142
+        ],
+        "paired": {
+          "B04": {
+            "estimate": 0.14211899999999966,
+            "ci95": [
+              -0.15393900000000027,
+              0.5635379999999999
+            ]
+          },
+          "Commute_B08": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "Sanskar": {
+            "estimate": 1.294854,
+            "ci95": [
+              0.7829570000000001,
+              1.731823
+            ]
+          }
+        }
+      },
+      "Sanskar": {
+        "estimate": 2.27385,
+        "ci95": [
+          2.15871,
+          2.581409
+        ],
+        "paired": {
+          "B04": {
+            "estimate": -1.1527350000000003,
+            "ci95": [
+              -1.6238330000000003,
+              -0.8301059999999998
+            ]
+          },
+          "Commute_B08": {
+            "estimate": -1.294854,
+            "ci95": [
+              -1.731823,
+              -0.7829570000000001
+            ]
+          },
+          "Sanskar": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    },
+    "panel2": {
+      "sprint2_15": {
+        "estimate": 6.018265,
+        "ci95": [
+          5.850144,
+          6.120644
+        ],
+        "paired": {
+          "B04": {
+            "estimate": 1.9766920000000008,
+            "ci95": [
+              1.8113920000000006,
+              2.542489
+            ]
+          },
+          "Commute_B08": {
+            "estimate": 1.9459620000000006,
+            "ci95": [
+              1.2135550000000004,
+              2.057582
+            ]
+          },
+          "Sanskar": {
+            "estimate": 3.5165550000000003,
+            "ci95": [
+              3.348434,
+              3.909184
+            ]
+          }
+        }
+      },
+      "sprint2_07": {
+        "estimate": 5.944654,
+        "ci95": [
+          4.940439,
+          5.971975
+        ],
+        "paired": {
+          "B04": {
+            "estimate": 1.9030810000000002,
+            "ci95": [
+              1.3622839999999994,
+              2.464169
+            ]
+          },
+          "Commute_B08": {
+            "estimate": 1.872351,
+            "ci95": [
+              0.30102899999999977,
+              1.9159229999999994
+            ]
+          },
+          "Sanskar": {
+            "estimate": 3.442944,
+            "ci95": [
+              2.7289789999999994,
+              3.7331939999999997
+            ]
+          }
+        }
+      },
+      "sprint3_09": {
+        "estimate": 7.590967,
+        "ci95": [
+          6.97091,
+          8.246705
+        ],
+        "paired": {
+          "B04": {
+            "estimate": 3.5493940000000004,
+            "ci95": [
+              2.9293370000000003,
+              4.766220000000001
+            ]
+          },
+          "Commute_B08": {
+            "estimate": 3.5186640000000002,
+            "ci95": [
+              2.37883,
+              4.190653
+            ]
+          },
+          "Sanskar": {
+            "estimate": 5.089257,
+            "ci95": [
+              4.415231,
+              5.842716
+            ]
+          }
+        }
+      },
+      "sprint3_06": {
+        "estimate": 7.362158,
+        "ci95": [
+          6.83863,
+          7.362158
+        ],
+        "paired": {
+          "B04": {
+            "estimate": 3.3205850000000003,
+            "ci95": [
+              2.956837,
+              3.881673
+            ]
+          },
+          "Commute_B08": {
+            "estimate": 3.289855,
+            "ci95": [
+              2.722748,
+              3.2990959999999996
+            ]
+          },
+          "Sanskar": {
+            "estimate": 4.860448,
+            "ci95": [
+              4.282951000000001,
+              5.150698
+            ]
+          }
+        }
+      },
+      "B04": {
+        "estimate": 4.041573,
+        "ci95": [
+          3.480485,
+          4.041573
+        ],
+        "paired": {
+          "B04": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "Commute_B08": {
+            "estimate": -0.030730000000000146,
+            "ci95": [
+              -1.0612549999999996,
+              -0.014479000000000575
+            ]
+          },
+          "Sanskar": {
+            "estimate": 1.5398629999999995,
+            "ci95": [
+              0.9787749999999997,
+              1.8301129999999994
+            ]
+          }
+        }
+      },
+      "Commute_B08": {
+        "estimate": 4.072303,
+        "ci95": [
+          4.056052,
+          4.63941
+        ],
+        "paired": {
+          "B04": {
+            "estimate": 0.030730000000000146,
+            "ci95": [
+              0.014479000000000575,
+              1.0612549999999996
+            ]
+          },
+          "Commute_B08": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "Sanskar": {
+            "estimate": 1.5705929999999997,
+            "ci95": [
+              1.5073830000000004,
+              2.4279499999999996
+            ]
+          }
+        }
+      },
+      "Sanskar": {
+        "estimate": 2.50171,
+        "ci95": [
+          2.21146,
+          2.555679
+        ],
+        "paired": {
+          "B04": {
+            "estimate": -1.5398629999999995,
+            "ci95": [
+              -1.8301129999999994,
+              -0.9787749999999997
+            ]
+          },
+          "Commute_B08": {
+            "estimate": -1.5705929999999997,
+            "ci95": [
+              -2.4279499999999996,
+              -1.5073830000000004
+            ]
+          },
+          "Sanskar": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    }
+  },
+  "repeat_ids": {
+    "panel1": [
+      1510,
+      1511,
+      1512,
+      1513,
+      1514,
+      1515,
+      1516,
+      1517,
+      1518,
+      1519
+    ],
+    "panel2": [
+      278945401,
+      278945402,
+      278945403,
+      278945404,
+      278945405
+    ]
+  },
+  "map_seed_checksums": {
+    "panel1": "67719b89fe1d84ae95c621edce88b985a169bb541d0c4d871cf4b1556019904d",
+    "panel2": "ba80464518d811a59d3d489ed6d28c3a1e9da7c29b9ae318afd2056430132ff7"
+  },
+  "weights_sha256": "5c0a5653f3728503fde05596df22245032dca7fbc0b955e582b132c9e7a69fc1",
+  "cloud_inventory": {
+    "checked_at": 1795750301.494258,
+    "e2b_active": {
+      "1": 0,
+      "2": 0,
+      "3": 0
+    },
+    "modal_active_apps": [],
+    "modal_tasks": 0
+  },
+  "screen_episodes": 960,
+  "training_steps": 17263616
+}

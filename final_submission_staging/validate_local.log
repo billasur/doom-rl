@@ -1,0 +1,13 @@
+Validating /private/var/folders/l6/vy9m47yx3kl6_j42zmvb9qq00000gp/T/doom-portable-submission-1dz3eefr/repo  (contract 1.0.0-draft)
+
+ [33m![0m Repository size: not a git repository; measuring all files (excluding .venv)
+ [32m✓[0m Repository size (tracked files): 1.8 MB of 1.0 GB
+ [32m✓[0m requirements.txt: no extra packages
+ [32m✓[0m DoomAgent interface: __init__, reset, act
+ [33m![0m CPU limit: could not pin the agent to 1 CPU here; evaluation gives it one CPU, so timings may look better than they will be
+ [32m✓[0m Initialization: 0.6s (limit 60s) on device 'cpu'
+ [32m✓[0m Episode on 'two_rooms.wad:MAP01': 237 steps, exit reached, agent time 0.2s of 21.0s budget, 0.2s wall-clock
+ [32m✓[0m Step latency 'two_rooms.wad:MAP01': first 2 ms, p50 0.7 ms, p99 0.9 ms, max 2 ms
+ [33m![0m Peak RAM: could not be measured here (needs Linux /proc); the limit is 8192 MB
+
+[32mPASSED[0m with 3 warning(s).

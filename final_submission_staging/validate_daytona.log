@@ -1,0 +1,14 @@
+cross_team_submission.zip: OK
+Validating /tmp/doom-merged-release-c7b35721e1fa44239981bc34498422af  (contract 1.0.0-draft)
+
+ [33m![0m Repository size: not a git repository; measuring all files (excluding .venv)
+ [32m✓[0m Repository size (tracked files): 3.5 MB of 1.0 GB
+ [32m✓[0m requirements.txt: no extra packages
+ [32m✓[0m DoomAgent interface: __init__, reset, act
+ [32m✓[0m CPU limit: agent pinned to 1 CPU (core 47), like the evaluation sandbox
+ [32m✓[0m Initialization: 1.0s (limit 60s) on device 'cpu'
+ [32m✓[0m Episode on 'two_rooms.wad:MAP01': 422 steps, exit reached, agent time 1.0s of 21.0s budget, 1.4s wall-clock
+ [32m✓[0m Step latency 'two_rooms.wad:MAP01': first 4 ms, p50 2.7 ms, p99 3.7 ms, max 5 ms
+ [32m✓[0m Peak RAM: 267 MB resident (limit 8192 MB, including files written to /tmp)
+
+[32mPASSED[0m with 1 warning(s).

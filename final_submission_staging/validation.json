@@ -1,0 +1,30 @@
+{
+  "run_id": "Commute_B08",
+  "temperature": 0.5,
+  "action_trace_sha256": "d6ba030e3aef639cb5439e6565ac424580f730432995fd49edcd3fc70d9840ff",
+  "source_weights_sha256": "dc1a6c0b8142a41b7ef94e287f223d9905d8b5ab24cd7738067e0dafc5d9d927",
+  "weights_sha256": "5c0a5653f3728503fde05596df22245032dca7fbc0b955e582b132c9e7a69fc1",
+  "zip_sha256": "89ec8871f47e0f7fb96e9c198d7c1af6315d47d68ef2d247b3b37f1a38b5b945",
+  "local_exit_code": 0,
+  "local_p99_ms": 0.9,
+  "daytona_exit_code": 0,
+  "daytona_p99_ms": 3.7,
+  "daytona_peak_ram_mb": 267,
+  "docker": {
+    "status": "unavailable",
+    "exit_code": 2,
+    "p99_ms": null
+  },
+  "staged_bytes": 3644465,
+  "git_lfs_pointer": "version https://git-lfs.github.com/spec/v1\noid sha256:5c0a5653f3728503fde05596df22245032dca7fbc0b955e582b132c9e7a69fc1\nsize 1853045\n",
+  "files": {
+    ".gitattributes": "317d995852e56d39533a13b0be58a67bd1c350469c7489fdd6c4e7966e40bdd1",
+    "submission/requirements.txt": "3da16349725b15017e3452699000a992d1336c74b40902249935cc79961c866c",
+    "submission/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "submission/agent.py": "443701304792b27bb11d1738f3eb5f5708473916f2accefe154db290923527f5",
+    "submission/v2_weights.pt": "5c0a5653f3728503fde05596df22245032dca7fbc0b955e582b132c9e7a69fc1",
+    "submission/models/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "submission/models/v0_net.py": "57d62561b14a1ee82aa94bd55cfe1d44702a0c56b5ae151b56a835baa5af9dad",
+    "submission/models/v1_spatial_net.py": "d78f6ec3516c6a6a8dcd5640b48fff43a32b7b497ce3e2b9d8dda408deb4d88f"
+  }
+}
