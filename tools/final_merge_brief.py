@@ -62,7 +62,8 @@ def create(results, stage):
     freeze = optional(results / "freeze_summary.json")
     idle = optional(championship / "cloud_zero.json")
     panels = {key: optional(championship / (key + ".json")) for key, _, _ in PANELS}
-    data = dict(winner=winner, decision=decision, gameplay=metrics, latency_ms=latency.get("panels", {}),
+    public_decision = {k: v for k, v in decision.items() if k not in {"candidate", "metric_file"}}
+    data = dict(winner=winner, decision=public_decision, gameplay=metrics, latency_ms=latency.get("panels", {}),
                 repeat_ids={k: p.get("repeats", []) for k,p in panels.items()},
                 map_seed_checksums={k:p.get("map_seed_sha256") for k,p in panels.items()},
                 weights_sha256=validation["weights_sha256"], cloud_inventory=idle,
