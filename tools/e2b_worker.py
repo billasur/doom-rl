@@ -83,7 +83,8 @@ def run(generation, job, seconds):
             if monotonic() >= deadline - UPLOAD_RESERVE:
                 raise TimeoutError("Input staging consumed the work window")
             fetch(remote, ROOT / relative(local))
-        budget = min(job.get("timeout_seconds", seconds), deadline - monotonic() - UPLOAD_RESERVE)
+        reserve = 35 if generation == "final_merge" else UPLOAD_RESERVE
+        budget = min(job.get("timeout_seconds", seconds), deadline - monotonic() - reserve)
         if budget <= 0:
             raise TimeoutError("Insufficient time to start workload")
         env = {**os.environ, "DOOM_OUTPUT": str(output), "PYTHONPATH": str(ROOT)}
@@ -110,7 +111,7 @@ def run(generation, job, seconds):
                 options=dict(user=65534,group=65534,extra_groups=[])
             process = subprocess.Popen(job["argv"], cwd=ROOT, env=env, start_new_session=True, **options,
                                        stdout=stream, stderr=subprocess.STDOUT)
-            checkpoint = output / "training/state.pt" if any(p in job["argv"] for p in ("tools/v2_night_cpu.py","tools/cross_cpu_job.py")) else None
+            checkpoint = output / "training/state.pt" if any(p in job["argv"] for p in ("tools/v2_night_cpu.py","tools/cross_cpu_job.py","tools/final_merge_runtime.py")) else None
             result = wait_for_job(process, monotonic() + budget, checkpoint, prefix, stream)
     except Exception as error:
         result["error"] = str(error)

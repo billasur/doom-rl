@@ -24,17 +24,17 @@ def dispatch(generation, job, bundle, credentials, api_key):
     run = identifier(job["id"])
     started = time.monotonic()
     detached = job.get("detach", False)
-    hard_limit = 2900 if detached else HARD_LIMIT
+    hard_limit = min(job.get("sandbox_timeout", HARD_LIMIT), 2900 if detached else HARD_LIMIT)
     launched = False
     if job.get("expires_at", float("inf")) - time.time() <= 120:
         raise TimeoutError("Launch window closed")
     isolated=bool(job.get("arena_team") or job.get("isolated_policy"))
-    create_ttl = min(hard_limit, int(job["expires_at"] - time.time())) if job.get("isolated_policy") else hard_limit
+    create_ttl = min(hard_limit, int(job["expires_at"] - time.time())) if job.get("isolated_policy") and "sandbox_timeout" not in job else hard_limit
     sandbox = Sandbox.create(TEMPLATE_NAME, timeout=create_ttl, envs={**THREAD_ENVS, **({} if isolated else credentials)},
                              api_key=api_key, metadata={"generation": generation, "run_id": run},
                              idempotency_key=str(uuid5(NAMESPACE_URL, f"doom-rl/{generation}/{run}" + (f"/retry{job['attempt']}" if job.get("attempt") else ""))))
     try:
-        if detached:
+        if detached or job.get("hard_expiry"):
             # The service enforces this deadline even if the client disconnects immediately.
             sandbox.set_timeout(min(hard_limit, max(1, int(job["expires_at"] - time.time()))))
         sandbox.commands.run(f"mkdir -p {ROOT_IN_SANDBOX}", timeout=30)
