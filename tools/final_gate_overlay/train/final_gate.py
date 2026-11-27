@@ -37,10 +37,13 @@ def build_model(args):
     specs = []
     if args.combat is not None:
         specs.append((args.combat, args.combat_temperature))
-    specs.extend(((args.keycard, args.keycard_temperature), (args.sanskar, args.sanskar_temperature)))
+    rgb_expert = args.real_expert is None
+    real_path, real_temperature = ((args.sanskar, args.sanskar_temperature) if rgb_expert else
+                                   (args.real_expert, args.real_expert_temperature))
+    specs.extend(((args.keycard, args.keycard_temperature), (real_path, real_temperature)))
     experts, temperatures = zip(*(load_expert(path, temp) for path, temp in specs))
     model = FinalGate((observation_space(), action_space()), experts, temperatures,
-                      args.gate_mode, args.gate_tau, args.gate_architecture)
+                      args.gate_mode, args.gate_tau, args.gate_architecture, rgb_expert=rgb_expert)
     return model.to(torch.device(args.device)), experts
 
 
@@ -66,13 +69,14 @@ def collectors(args, model):
                                     autoreset_mode=gym.vector.AutoresetMode.SAME_STEP)
 
 
-def route_targets(packed, domains, home_count):
+def route_targets(packed, domains, home_count, rgb_expert=True):
     """Derive auxiliary labels from training domains and legal telemetry only."""
     hits = packed[..., RAYS:2 * RAYS]
     keys = packed[..., TELEMETRY_SIZE - 9:TELEMETRY_SIZE - 3].bool().any(-1)
     keycard = (domains == 2) | (domains == 4) | keys | (hits == LOCK_HIT).any(-1)
     labels = torch.full_like(domains, -1)
-    if home_count == 2:
+    real_index = home_count - int(not rgb_expert)
+    if real_index == 2:
         classes = packed[..., ENTITY_START:ENTITY_START + ENTITIES]
         mask = packed[..., ENTITY_START + ENTITIES:ENTITY_START + 2 * ENTITIES].bool()
         enemy = (hits == ENEMY_HIT).any(-1)
@@ -80,8 +84,8 @@ def route_targets(packed, domains, home_count):
             enemy |= ((classes == kind) & mask).any(-1)
         combat = ((domains == 0) | (domains == 3) | (domains == 6)) & enemy
         labels.masked_fill_(combat, 0)
-    labels.masked_fill_((domains == 1) | (domains == 5), home_count)
-    return labels.masked_fill_(keycard, home_count - 1)
+    labels.masked_fill_((domains == 1) | (domains == 5), real_index)
+    return labels.masked_fill_(keycard, real_index - 1)
 
 
 def distributions(model, packed, expert_probs, scores, option=None):
@@ -105,7 +109,7 @@ def collect(env, model, state, length):
     for _ in range(length):
         packed = torch.as_tensor(observation, device=device)
         domains = torch.as_tensor(info["teacher_domain"], device=device)
-        labels = route_targets(packed, domains, model.home_count)
+        labels = route_targets(packed, domains, model.home_count, model.rgb_expert)
         context = (packed.new_zeros((len(packed), model.context_width)) if context is None
                    else context.masked_fill(starts[:, None], 0))
         before = context
@@ -234,8 +238,10 @@ def train(args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for role in ("sanskar", "keycard", "combat"):
-        parser.add_argument(f"--{role}", type=Path, required=role != "combat")
+        parser.add_argument(f"--{role}", type=Path, required=role == "keycard")
         parser.add_argument(f"--{role}-temperature", type=float)
+    parser.add_argument("--real-expert", type=Path)
+    parser.add_argument("--real-expert-temperature", type=float)
     parser.add_argument("--out-dir", type=Path, required=True)
     parser.add_argument("--gate-mode", choices=("soft", "hard"), default="soft")
     parser.add_argument("--gate-tau", type=float, choices=(.20, .35), default=.20)
@@ -258,6 +264,8 @@ def main():
     parser.add_argument("--rollout-steps", type=int, default=64)
     parser.add_argument("--max-steps", type=int)
     args = parser.parse_args()
+    if (args.sanskar is None) == (args.real_expert is None):
+        parser.error("Specify exactly one real-map expert: --sanskar or --real-expert")
     if not args.init_only and (args.maps is None or args.obsidian_train is None or not 0 <= args.save_reserve < args.seconds
                                or min(args.workers, args.rollout_steps, args.episode_ticks // 4, args.obsidian_count) < 1):
         parser.error("Training requires both WAD pools, positive dimensions, and time above the save reserve")

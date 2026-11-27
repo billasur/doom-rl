@@ -19,31 +19,34 @@ FEATURE_WIDTH = 17 + 6 + 8 + 12 + 8 + len(UNION)
 
 
 class FinalGate(nn.Module):
-    def __init__(self, spaces, weights, temperatures, mode="soft", tau=.20, architecture="gru"):
+    def __init__(self, spaces, weights, temperatures, mode="soft", tau=.20, architecture="gru", *, rgb_expert=True):
         super().__init__()
         if len(weights) not in (2, 3) or len(weights) != len(temperatures):
-            raise ValueError("Expected B08 plus Sanskar, optionally preceded by L4 Student 2")
+            raise ValueError("Expected two or three frozen experts and their temperatures")
         if any(not math.isfinite(value) or value <= 0 for value in temperatures):
             raise ValueError("Frozen expert temperatures must be positive and finite")
         if mode not in ("soft", "hard") or tau not in (.20, .35) or architecture not in ("gru", "mlp"):
             raise ValueError("Unknown router mode, temperature or architecture")
         self.mode, self.tau, self.architecture = mode, tau, architecture
         self.temperatures = tuple(temperatures)
-        self.home_count = len(weights) - 1
+        self.rgb_expert = rgb_expert
+        self.home_count = len(weights) - int(rgb_expert)
         homes = []
-        for state in weights[:-1]:
+        for state in weights[:self.home_count]:
             features = checkpoint_features(state)
             if not features["categorical"]:
                 raise ValueError("Home experts must use the native categorical actions")
             model = SpatialActorCritic(*spaces, **features)
             model.load_state_dict(state)
             homes.append(model)
-        sanskar = Policy(use_rgb=True, critic=False)
-        sanskar.load_state_dict(weights[-1])
-        sanskar.action_mask.zero_()
-        self.experts = nn.ModuleList([*homes, sanskar]).eval().requires_grad_(False)
+        if self.rgb_expert:
+            sanskar = Policy(use_rgb=True, critic=False)
+            sanskar.load_state_dict(weights[-1])
+            sanskar.action_mask.zero_()
+            homes.append(sanskar)
+        self.experts = nn.ModuleList(homes).eval().requires_grad_(False)
         self.depth = True
-        self.visits = any(expert.visit_bias is not None for expert in homes)
+        self.visits = any(expert.visit_bias is not None for expert in homes[:self.home_count])
         self.previous_column = GATE_WIDTH + int(self.visits) + DEPTH_SIZE
         self.context_width = 64 if architecture == "gru" else len(weights)
         self.router = (nn.GRUCell(FEATURE_WIDTH, 64) if architecture == "gru"
@@ -52,7 +55,7 @@ class FinalGate(nn.Module):
         nn.init.zeros_(self.head.weight)
         nn.init.zeros_(self.head.bias)
         with torch.no_grad():
-            self.head.bias[self.home_count] = 1.2
+            self.head.bias[len(weights) - 1] = 1.2
         for name, array in (
             ("home_columns", native_indices(ACTION_TABLE, UNION)),
             ("away_columns", native_indices(ACTIONS, UNION)),
@@ -105,7 +108,7 @@ class FinalGate(nn.Module):
         probs=[]
         next_state=[]
         previous=packed[:,self.previous_column].long()
-        for i,expert in enumerate(self.experts[:-1]):
+        for i,expert in enumerate(self.experts[:self.home_count]):
             hidden=memory[i]
             if hidden is not None and starts is not None:
                 hidden=hidden.reset_where(starts)
@@ -117,6 +120,8 @@ class FinalGate(nn.Module):
             p=(logits/t).softmax(-1) if t else F.one_hot(logits.argmax(-1),len(ACTION_TABLE)).float()
             probs.append(self.project(p,self.home_columns))
             next_state.append(hidden)
+        if not self.rgb_expert:
+            return torch.stack(probs, dim=-2), tuple(next_state)
         batch=len(packed)
         distances=packed[:,:RAYS].unsqueeze(1)
         ray_types=F.one_hot(packed[:,RAYS:2*RAYS].long(),6).transpose(1,2)
@@ -145,7 +150,7 @@ class FinalGate(nn.Module):
 
     def checkpoint(self, temperature=1.0):
         weights = {key: value.detach().cpu() for key, value in self.state_dict().items()}
-        weights[MOE_KEY] = torch.tensor(3)
+        weights[MOE_KEY] = torch.tensor(3 if self.rgb_expert else 4)
         weights[EXPERT_TEMPERATURES] = torch.tensor(self.temperatures, dtype=torch.float64)
         weights[TEMPERATURE_KEY] = torch.tensor(temperature, dtype=torch.float64)
         weights[META] = torch.tensor([self.mode == "hard", self.tau, self.architecture == "mlp"], dtype=torch.float64)
@@ -153,7 +158,8 @@ class FinalGate(nn.Module):
 
     @classmethod
     def from_checkpoint(cls, spaces, weights):
-        if weights[MOE_KEY].item() != 3:
+        version = weights[MOE_KEY].item()
+        if version not in (3, 4):
             raise ValueError("Unsupported final router checkpoint version")
         hard, tau, mlp = weights[META].tolist()
         temperatures = weights[EXPERT_TEMPERATURES].tolist()
@@ -161,7 +167,8 @@ class FinalGate(nn.Module):
         for i in range(len(temperatures)):
             prefix = f"experts.{i}."
             experts.append({key[len(prefix):]: value for key, value in weights.items() if key.startswith(prefix)})
-        model = cls(spaces, experts, temperatures, "hard" if hard else "soft", tau, "mlp" if mlp else "gru")
+        model = cls(spaces, experts, temperatures, "hard" if hard else "soft", tau, "mlp" if mlp else "gru",
+                    rgb_expert=version == 3)
         metadata = (MOE_KEY, EXPERT_TEMPERATURES, TEMPERATURE_KEY, META)
         model.load_state_dict({key: value for key, value in weights.items() if key not in metadata})
         return model
