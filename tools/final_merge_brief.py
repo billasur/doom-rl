@@ -86,7 +86,7 @@ def create(results, stage):
         lines.extend([f"The championship recorded **{count:,} / 3,885 episodes** across four gates and three reference agents.", ""])
     if not decision.get("complete"):
         lines.extend(["**Evaluation incomplete.** Only verified complete map/seed panels appear below.", ""])
-    lines.extend(["## Championship", "", "Each repeat covers 13 real maps, three maps at each tier, and 12 OBSIDIAN maps. "
+    lines.extend(["## Championship", "", "Each repeat of the frozen competition-proxy suite covers 13 real maps, three maps at each tier, and 12 OBSIDIAN maps. "
                   "Composite = real + 0.5 × T1 + T2 + 2 × T3 + 2.5 × T4 + OBSIDIAN. "
                   "Map scores are averaged across repeats. Unlock and exit columns count episodes with events in that order.", "",
                   "| Agent | Matched composite | Δ vs B04 [95% CI] | T3 unlocks / 30 | T3 exits after unlock | Fresh composite | Δ vs B04 [95% CI] | T3 unlocks / 15 | T3 exits after unlock |",
