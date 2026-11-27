@@ -1,0 +1,32 @@
+seed: 41003
+workers: 32
+stages:
+  - {start: 0.0, weights: [0, 0, 1, 0], reverse_stage: lock}
+  - {start: 0.22, weights: [0, 0, 1, 0], reverse_stage: branch}
+  - {start: 0.52, weights: [0, 0, 1, 0]}
+rollout_steps: 128
+sequence_steps: 64
+minibatch_sequences: 16
+epochs: 2
+learning_rate: 0.00015
+clip_range: 0.15
+entropy_weight: 0.009
+episodes_per_wad: 4
+pose_aux: true
+yaw_loss_weight: 0.30
+lock_loss_weight: 0.15
+checkpoint_tier_weights: [0, 0, 1, 0]
+checkpoint_eval_ticks: 1400
+mix_freedoom: false
+reward:
+  door_cross: 0.55
+  key_pickup: 2.8
+  key_progress: 1.0
+  locked_open: 2.5
+  locked_progress: 1.25
+  exit_progress: 0.4
+  exit: 7.0
+  backtrack_cross: 1.3
+  backtrack_progress: 0.85
+gamma: 0.997
+gae_lambda: 0.99

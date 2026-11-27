@@ -1,0 +1,28 @@
+seed: 2103
+workers: 32
+stages:
+- start: 0
+  weights:
+  - 0
+  - 0
+  - 1
+  - 0
+rollout_steps: 128
+minibatch_sequences: 32
+learning_rate: 0.00015
+clip_range: 0.15
+entropy_weight: 0.009
+episodes_per_wad: 6
+epochs: 2
+sequence_steps: 32
+min_steps_before_early_stop: 350000
+reward:
+  door_cross: 0.5
+  key_pickup: 2.5
+  key_progress: 0.9
+  locked_open: 1.5
+  locked_progress: 0.8
+  exit_progress: 0.5
+  exit: 7.0
+gamma: 0.995
+gae_lambda: 0.98

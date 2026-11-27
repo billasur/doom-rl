@@ -1,0 +1,16 @@
+{
+  "gen_id": "phase1_survival_compact",
+  "verify_obsidian_pool": "obsidian_v20_compact",
+  "jobs": [
+    {
+      "run_id": "phase1_t4_survival_compact",
+      "kind": "cpu",
+      "wall_budget_sec": 195,
+      "early_stop_patience": 0,
+      "init_from": "runs/gen03_t4_mixed_recovery/artifacts/best_weights.pt",
+      "tier4_baseline": "runs/gen03_t4_mixed_recovery/artifacts/best_weights.pt",
+      "config_file": "configs/phase1_t4_survival.yaml",
+      "obsidian_pool": "obsidian_v20_compact"
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "seed": 41004,
+  "workers": 7,
+  "stages": [
+    {
+      "start": 0.0,
+      "weights": [
+        3,
+        0,
+        0,
+        7
+      ],
+      "tier4_warmup": true
+    },
+    {
+      "start": 0.18,
+      "weights": [
+        3,
+        0,
+        0,
+        7
+      ],
+      "tier4_combat_drill": true
+    },
+    {
+      "start": 0.47,
+      "weights": [
+        3,
+        1,
+        1,
+        9
+      ]
+    }
+  ],
+  "rollout_steps": 128,
+  "sequence_steps": 32,
+  "minibatch_sequences": 14,
+  "epochs": 2,
+  "learning_rate": 0.00012,
+  "clip_range": 0.15,
+  "entropy_weight": 0.009,
+  "episodes_per_wad": 4,
+  "checkpoint_tier_weights": [
+    2,
+    0,
+    0,
+    3
+  ],
+  "checkpoint_eval_ticks": 1120,
+  "mix_freedoom": false,
+  "reward": {
+    "door_cross": 0.4,
+    "key_pickup": 2.0,
+    "locked_open": 1.1,
+    "kill": 1.0,
+    "damage": 0.022
+  },
+  "tier4_reward": {
+    "damage": 0.013,
+    "kill": 1.5,
+    "death": 2.0,
+    "exploration": 0.03,
+    "damage_dealt": 0.008,
+    "opening_kill": 1.6,
+    "combat_strafe": 0.0025
+  },
+  "gamma": 0.997,
+  "gae_lambda": 0.99,
+  "depth": true,
+  "visits": true,
+  "action_history": true,
+  "checkpoint_role": "combat",
+  "checkpoint_eval_every_seconds": 120
+}

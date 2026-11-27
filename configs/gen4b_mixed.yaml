@@ -1,0 +1,53 @@
+seed: 48714
+workers: 32
+stages:
+- start: 0.0
+  weights:
+  - 3
+  - 2
+  - 1
+  - 4
+  tier4_warmup: true
+- start: 0.15
+  weights:
+  - 2
+  - 3
+  - 2
+  - 5
+  tier4_combat_drill: true
+- start: 0.4
+  weights:
+  - 2
+  - 3
+  - 2
+  - 8
+rollout_steps: 128
+sequence_steps: 64
+minibatch_sequences: 16
+epochs: 2
+learning_rate: 0.00012
+clip_range: 0.15
+entropy_weight: 0.009
+episodes_per_wad: 4
+checkpoint_eval_ticks: 1400
+mix_freedoom: true
+reward:
+  door_cross: 0.4
+  key_pickup: 2.0
+  locked_open: 1.1
+  kill: 1.0
+  damage: 0.022
+tier4_reward:
+  damage: 0.013
+  kill: 1.5
+  death: 2.0
+  exploration: 0.03
+  damage_dealt: 0.008
+  opening_kill: 1.6
+  combat_strafe: 0.0025
+gamma: 0.997
+gae_lambda: 0.99
+depth: true
+visits: true
+action_history: true
+checkpoint_role: mixed

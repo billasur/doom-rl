@@ -1,0 +1,29 @@
+{
+  "gen_id": "v2_gen01_capacity",
+  "jobs": [
+    {
+      "run_id": "v2_kite_capacity",
+      "kind": "train",
+      "wall_budget_sec": 10917,
+      "early_stop_patience": 0,
+      "config_file": "configs/v2_generalist.yaml",
+      "obsidian_pool": "obsidian_v20_compact",
+      "config": {
+        "seed": 42004,
+        "movement_penalty": true,
+        "snapshot_every_steps": 250000,
+        "reward": {
+          "kill": 1.5
+        },
+        "workers": 64,
+        "collector_groups": 8,
+        "env_start_method": "forkserver",
+        "minibatch_sequences": 128,
+        "epochs": 3,
+        "cuda_memory_fraction": 0.94
+      },
+      "continuation_of": "v2_kite_stuck",
+      "init_from": "runs/v2_kite_stuck/artifacts/state.pt"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "seed": 48108,
+  "workers": 7,
+  "rollout_steps": 96,
+  "sequence_steps": 24,
+  "epochs": 2,
+  "minibatch_sequences": 14,
+  "learning_rate": 0.00025,
+  "clip_range": 0.17,
+  "entropy_weight": 0.015,
+  "episodes_per_wad": 4,
+  "pose_aux": true,
+  "yaw_loss_weight": 0.3,
+  "lock_loss_weight": 0.15,
+  "fresh_actor": true,
+  "mix_freedoom": false,
+  "checkpoint_role": "micro_keycard",
+  "checkpoint_eval_ticks": 1120,
+  "checkpoint_eval_every_seconds": 150,
+  "checkpoint_every_seconds": 120,
+  "stages": [
+    {
+      "start": 0.0,
+      "weights": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "reverse_stage": "micro_lock"
+    },
+    {
+      "start": 0.32,
+      "weights": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "reverse_stage": "branch"
+    }
+  ],
+  "reward": {
+    "key_pickup": 4.76,
+    "backtrack_cross": 5.1,
+    "backtrack_progress": 3.4,
+    "key_progress": 2.55,
+    "locked_progress": 3.4,
+    "door_open": 0.425,
+    "locked_open": 8.5,
+    "exit": 10.2,
+    "lock_opening_progress": 3.06,
+    "lock_reverse_penalty": 0.765
+  },
+  "gamma": 0.997,
+  "gae_lambda": 0.99
+}

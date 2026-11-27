@@ -1,0 +1,29 @@
+{
+  "gen_id": "v2_gen01_bptt_recover",
+  "jobs": [
+    {
+      "run_id": "v2_bptt64_batch_recover",
+      "kind": "train",
+      "wall_budget_sec": 8096,
+      "early_stop_patience": 0,
+      "config_file": "configs/v2_generalist.yaml",
+      "obsidian_pool": "obsidian_v20_compact",
+      "config": {
+        "seed": 42003,
+        "sequence_steps": 64,
+        "snapshot_every_steps": 250000,
+        "workers": 64,
+        "collector_groups": 8,
+        "env_start_method": "forkserver",
+        "minibatch_sequences": 64,
+        "epochs": 3,
+        "cuda_memory_fraction": 0.94,
+        "checkpoint_eval_every_seconds": 240,
+        "parallel_cuda_rollout": false,
+        "batch_rollout_inference": true
+      },
+      "continuation_of": "v2_bptt64",
+      "init_from": "runs/v2_bptt64_batch/artifacts/state.pt"
+    }
+  ]
+}

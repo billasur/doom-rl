@@ -1,0 +1,40 @@
+{
+  "gen_id": "v2_generalist",
+  "jobs": [
+    {
+      "run_id": "v2_core_generalist",
+      "kind": "train",
+      "wall_budget_sec": 12600,
+      "early_stop_patience": 0,
+      "config_file": "configs/v2_generalist.yaml",
+      "obsidian_pool": "obsidian_v20_compact"
+    },
+    {
+      "run_id": "v2_keycard_inject",
+      "kind": "train",
+      "wall_budget_sec": 12600,
+      "early_stop_patience": 0,
+      "config_file": "configs/v2_generalist.yaml",
+      "obsidian_pool": "obsidian_v20_compact",
+      "config": {"seed": 42002, "keycard_drill_prob": 0.15, "reward": {"key_pickup": 8.0, "locked_open": 8.0}}
+    },
+    {
+      "run_id": "v2_spatial_aux64",
+      "kind": "train",
+      "wall_budget_sec": 12600,
+      "early_stop_patience": 0,
+      "config_file": "configs/v2_generalist.yaml",
+      "obsidian_pool": "obsidian_v20_compact",
+      "config": {"seed": 42003, "sequence_steps": 64, "pose_aux": true, "yaw_loss_weight": 0.10, "lock_loss_weight": 0.10}
+    },
+    {
+      "run_id": "v2_combat_kite",
+      "kind": "train",
+      "wall_budget_sec": 12600,
+      "early_stop_patience": 0,
+      "config_file": "configs/v2_generalist.yaml",
+      "obsidian_pool": "obsidian_v20_compact",
+      "config": {"seed": 42004, "movement_penalty": true}
+    }
+  ]
+}

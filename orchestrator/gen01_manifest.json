@@ -1,0 +1,33 @@
+{
+  "gen_id": "gen01",
+  "jobs": [
+    {
+      "run_id": "t1_combat",
+      "kind": "train",
+      "wall_budget_sec": 720,
+      "init_from": "repo:v1",
+      "config_file": "configs/gen01_t1_combat.yaml"
+    },
+    {
+      "run_id": "t2_explore",
+      "kind": "train",
+      "wall_budget_sec": 720,
+      "init_from": "repo:v1",
+      "config_file": "configs/gen01_t2_explore.yaml"
+    },
+    {
+      "run_id": "t3_keycard",
+      "kind": "train",
+      "wall_budget_sec": 720,
+      "init_from": "repo:v1",
+      "config_file": "configs/gen01_t3_keycard.yaml"
+    },
+    {
+      "run_id": "t4_mixed",
+      "kind": "train",
+      "wall_budget_sec": 720,
+      "init_from": "repo:v1",
+      "config_file": "configs/gen01_t4_mixed.yaml"
+    }
+  ]
+}

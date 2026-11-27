@@ -1,0 +1,62 @@
+{
+  "gen_id": "v2_gen01",
+  "jobs": [
+    {
+      "run_id": "v2_core",
+      "kind": "train",
+      "wall_budget_sec": 12600,
+      "early_stop_patience": 0,
+      "config_file": "configs/v2_generalist.yaml",
+      "obsidian_pool": "obsidian_v20_compact",
+      "config": {
+        "snapshot_every_steps": 250000
+      }
+    },
+    {
+      "run_id": "v2_keycard",
+      "kind": "train",
+      "wall_budget_sec": 12600,
+      "early_stop_patience": 0,
+      "config_file": "configs/v2_generalist.yaml",
+      "obsidian_pool": "obsidian_v20_compact",
+      "config": {
+        "seed": 42002,
+        "keycard_drill_prob": 0.15,
+        "reward": {
+          "key_pickup": 8.0,
+          "locked_open": 8.0
+        },
+        "snapshot_every_steps": 250000
+      }
+    },
+    {
+      "run_id": "v2_bptt64",
+      "kind": "train",
+      "wall_budget_sec": 12600,
+      "early_stop_patience": 0,
+      "config_file": "configs/v2_generalist.yaml",
+      "obsidian_pool": "obsidian_v20_compact",
+      "config": {
+        "seed": 42003,
+        "sequence_steps": 64,
+        "snapshot_every_steps": 250000
+      }
+    },
+    {
+      "run_id": "v2_kite_stuck",
+      "kind": "train",
+      "wall_budget_sec": 12600,
+      "early_stop_patience": 0,
+      "config_file": "configs/v2_generalist.yaml",
+      "obsidian_pool": "obsidian_v20_compact",
+      "config": {
+        "seed": 42004,
+        "movement_penalty": true,
+        "snapshot_every_steps": 250000,
+        "reward": {
+          "kill": 1.5
+        }
+      }
+    }
+  ]
+}

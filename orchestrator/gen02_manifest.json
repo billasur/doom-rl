@@ -1,0 +1,37 @@
+{
+  "gen_id": "gen02",
+  "jobs": [
+    {
+      "run_id": "gen02_t1_combat",
+      "kind": "train",
+      "wall_budget_sec": 840,
+      "early_stop_patience": 0,
+      "init_from": "runs/t4_mixed/artifacts/best_weights.pt",
+      "config_file": "configs/gen02_t1_combat.yaml"
+    },
+    {
+      "run_id": "gen02_t2_explore",
+      "kind": "train",
+      "wall_budget_sec": 840,
+      "early_stop_patience": 0,
+      "init_from": "runs/t2_explore/artifacts/best_weights.pt",
+      "config_file": "configs/gen02_t2_explore.yaml"
+    },
+    {
+      "run_id": "gen02_t3_keycard",
+      "kind": "train",
+      "wall_budget_sec": 840,
+      "early_stop_patience": 0,
+      "init_from": "runs/t3_keycard/artifacts/best_weights.pt",
+      "config_file": "configs/gen02_t3_keycard.yaml"
+    },
+    {
+      "run_id": "gen02_t4_mixed",
+      "kind": "train",
+      "wall_budget_sec": 840,
+      "early_stop_patience": 0,
+      "init_from": "runs/t1_combat/artifacts/best_weights.pt",
+      "config_file": "configs/gen02_t4_mixed.yaml"
+    }
+  ]
+}

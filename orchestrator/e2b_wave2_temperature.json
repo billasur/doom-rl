@@ -1,0 +1,146 @@
+{
+  "gen_id": "gen4b_wave2_temperature",
+  "concurrency": 7,
+  "jobs": [
+    {
+      "id": "keycard_01",
+      "argv": [
+        "python",
+        "tools/wave2_train.py",
+        "keycard_01",
+        "--evaluation-temperature",
+        "0.35"
+      ],
+      "inputs": {
+        "runs/gen4b_wave2/keycard_01/training/best_weights.pt": "runtime/best_weights.pt",
+        "runs/gen4b_wave2/keycard_01/training/final_weights.pt": "runtime/final_weights.pt"
+      }
+    },
+    {
+      "id": "keycard_02",
+      "argv": [
+        "python",
+        "tools/wave2_train.py",
+        "keycard_02",
+        "--evaluation-temperature",
+        "0.35"
+      ],
+      "inputs": {
+        "runs/gen4b_wave2/keycard_02/training/best_weights.pt": "runtime/best_weights.pt",
+        "runs/gen4b_wave2/keycard_02/training/final_weights.pt": "runtime/final_weights.pt"
+      }
+    },
+    {
+      "id": "keycard_03",
+      "argv": [
+        "python",
+        "tools/wave2_train.py",
+        "keycard_03",
+        "--evaluation-temperature",
+        "0.35"
+      ],
+      "inputs": {
+        "runs/gen4b_wave2/keycard_03/training/best_weights.pt": "runtime/best_weights.pt",
+        "runs/gen4b_wave2/keycard_03/training/final_weights.pt": "runtime/final_weights.pt"
+      }
+    },
+    {
+      "id": "keycard_04",
+      "argv": [
+        "python",
+        "tools/wave2_train.py",
+        "keycard_04",
+        "--evaluation-temperature",
+        "0.35"
+      ],
+      "inputs": {
+        "runs/gen4b_wave2/keycard_04/training/best_weights.pt": "runtime/best_weights.pt",
+        "runs/gen4b_wave2/keycard_04/training/final_weights.pt": "runtime/final_weights.pt"
+      }
+    },
+    {
+      "id": "keycard_05",
+      "argv": [
+        "python",
+        "tools/wave2_train.py",
+        "keycard_05",
+        "--evaluation-temperature",
+        "0.35"
+      ],
+      "inputs": {
+        "runs/gen4b_wave2/keycard_05/training/best_weights.pt": "runtime/best_weights.pt",
+        "runs/gen4b_wave2/keycard_05/training/final_weights.pt": "runtime/final_weights.pt"
+      }
+    },
+    {
+      "id": "keycard_06",
+      "argv": [
+        "python",
+        "tools/wave2_train.py",
+        "keycard_06",
+        "--evaluation-temperature",
+        "0.35"
+      ],
+      "inputs": {
+        "runs/gen4b_wave2/keycard_06/training/best_weights.pt": "runtime/best_weights.pt",
+        "runs/gen4b_wave2/keycard_06/training/final_weights.pt": "runtime/final_weights.pt"
+      }
+    },
+    {
+      "id": "keycard_07",
+      "argv": [
+        "python",
+        "tools/wave2_train.py",
+        "keycard_07",
+        "--evaluation-temperature",
+        "0.35"
+      ],
+      "inputs": {
+        "runs/gen4b_wave2/keycard_07/training/best_weights.pt": "runtime/best_weights.pt",
+        "runs/gen4b_wave2/keycard_07/training/final_weights.pt": "runtime/final_weights.pt"
+      }
+    },
+    {
+      "id": "keycard_08",
+      "argv": [
+        "python",
+        "tools/wave2_train.py",
+        "keycard_08",
+        "--evaluation-temperature",
+        "0.35"
+      ],
+      "inputs": {
+        "runs/gen4b_wave2/keycard_08/training/best_weights.pt": "runtime/best_weights.pt",
+        "runs/gen4b_wave2/keycard_08/training/final_weights.pt": "runtime/final_weights.pt"
+      }
+    },
+    {
+      "id": "keycard_09",
+      "argv": [
+        "python",
+        "tools/wave2_train.py",
+        "keycard_09",
+        "--evaluation-temperature",
+        "0.35"
+      ],
+      "inputs": {
+        "runs/gen4b_wave2/keycard_09/training/best_weights.pt": "runtime/best_weights.pt",
+        "runs/gen4b_wave2/keycard_09/training/final_weights.pt": "runtime/final_weights.pt"
+      }
+    },
+    {
+      "id": "keycard_10",
+      "argv": [
+        "python",
+        "tools/wave2_train.py",
+        "keycard_10",
+        "--evaluation-temperature",
+        "0.35"
+      ],
+      "inputs": {
+        "runs/gen4b_wave2/keycard_10/training/best_weights.pt": "runtime/best_weights.pt",
+        "runs/gen4b_wave2/keycard_10/training/final_weights.pt": "runtime/final_weights.pt"
+      }
+    }
+  ]
+}

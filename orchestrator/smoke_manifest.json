@@ -1,0 +1,27 @@
+{
+  "gen_id": "smoke",
+  "jobs": [
+    {
+      "run_id": "smoke_t4",
+      "kind": "train",
+      "wall_budget_sec": 105,
+      "init_from": "repo:v1",
+      "config": {
+        "workers": 32,
+        "stages": [
+          {
+            "start": 0,
+            "weights": [
+              1,
+              1,
+              1,
+              1
+            ]
+          }
+        ],
+        "rollout_steps": 32,
+        "minibatch_sequences": 32
+      }
+    }
+  ]
+}

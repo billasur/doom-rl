@@ -1,0 +1,14 @@
+seed: 1103
+workers: 32
+stages:
+- start: 0
+  weights:
+  - 0
+  - 0
+  - 1
+  - 0
+rollout_steps: 32
+minibatch_sequences: 32
+learning_rate: 0.00015
+clip_range: 0.15
+entropy_weight: 0.009

@@ -1,0 +1,72 @@
+gen_id	run_id	status	steps	fps	avg_score	exit_rate	weights_path
+smoke	smoke_t4	failed					
+smoke_retry1	smoke_t4_retry1	ok	12800	171.7437879060014	1.8757	0.1429	runs/smoke_t4_retry1/artifacts/best_weights.pt
+smoke_fast1	smoke_t4_fast1	ok	32768	547.375598468042	1.4093	0.1429	runs/smoke_t4_fast1/artifacts/best_weights.pt
+gen01	t1_combat	ok	38912	318.46408702132584	2.6236	0.2143	runs/t1_combat/artifacts/best_weights.pt
+gen01	t2_explore	ok	31744	483.2833118533806	1.7157	0.1429	runs/t2_explore/artifacts/best_weights.pt
+gen01	t3_keycard	ok	77824	739.0607647242051	1.365	0.1429	runs/t3_keycard/artifacts/best_weights.pt
+gen01	t4_mixed	ok	34816	537.3489882291607	2.1186	0.2143	runs/t4_mixed/artifacts/best_weights.pt
+gen02	gen02_t1_combat	ok	647168	818.0561616537182	1.4714	0.1429	runs/gen02_t1_combat/artifacts/best_weights.pt
+gen02	gen02_t2_explore	ok	798720	1004.798599259611	2.5686	0.2143	runs/gen02_t2_explore/artifacts/best_weights.pt
+gen02	gen02_t3_keycard	ok	802816	1013.2053398856661	1.7864	0.1429	runs/gen02_t3_keycard/artifacts/best_weights.pt
+gen02	gen02_t4_mixed	ok	770048	969.6477492283605	2.7207	0.2143	runs/gen02_t4_mixed/artifacts/best_weights.pt
+gen03	gen03_t1_combat	failed					
+gen03	gen03_t2_explore	failed					
+gen03	gen03_t3_keycard	failed					
+gen03	gen03_t4_mixed	failed					
+gen03_recovery	gen03_t1_combat_recovery	ok	843776	1354.747181069675	0.7414	0.0714	runs/gen03_t1_combat_recovery/artifacts/best_weights.pt
+gen03_recovery	gen03_t2_explore_recovery	ok	794624	1280.9272477533389	2.3793	0.2143	runs/gen03_t2_explore_recovery/artifacts/best_weights.pt
+gen03_recovery	gen03_t3_keycard_recovery	ok	823296	1325.504215204649	2.5243	0.2143	runs/gen03_t3_keycard_recovery/artifacts/best_weights.pt
+gen03_recovery	gen03_t4_mixed_recovery	ok	540672	874.1130956517436	2.5843	0.2143	runs/gen03_t4_mixed_recovery/artifacts/best_weights.pt
+phase1_survival	phase1_t4_survival	ok	25600	168.3624150717006	1.11	0.0	runs/phase1_t4_survival/artifacts/best_weights.pt
+phase1_survival_compact	phase1_t4_survival_compact	ok	30208	197.19824620529442	0.3781	0.0	runs/phase1_t4_survival_compact/artifacts/best_weights.pt
+gen04	gen04_keycard_reverse	ok	798720	930.7356446193842	0.3688	0.0	runs/gen04_keycard_reverse/artifacts/best_weights.pt
+gen04	gen04_keycard_branch	ok	868352	1011.8230765040051	0.3688	0.0	runs/gen04_keycard_branch/artifacts/best_weights.pt
+gen04	gen04_explore_doors	ok	671744	781.801115944145	0.3556	0.0	runs/gen04_explore_doors/artifacts/best_weights.pt
+gen04	gen04_combat_survival	ok	942080	1094.7977782363446	0.3119	0.0	runs/gen04_combat_survival/artifacts/best_weights.pt
+v2_gen01	v2_core	ok	671744	362.522901472467	-0.4931	0.0	runs/v2_core/artifacts/best_weights.pt
+v2_gen01	v2_keycard	ok	671744	363.42231402239446	-0.5863	0.0	runs/v2_keycard/artifacts/best_weights.pt
+v2_gen01	v2_bptt64	ok	688128	373.5806568924959	-0.2575	0.0	runs/v2_bptt64/artifacts/best_weights.pt
+v2_gen01	v2_kite_stuck	ok	614400	368.5554413574102	0.3331	0.0	runs/v2_kite_stuck/artifacts/best_weights.pt
+v2_gen01_capacity_rollout	v2_core_capacity	ok	720896	627.7367269039028	-0.615	0.0	runs/v2_core_capacity/artifacts/best_weights.pt
+v2_gen01_capacity_rollout	v2_keycard_capacity	ok	1015808	739.6702682712867	-0.5863	0.0	runs/v2_keycard_capacity/artifacts/best_weights.pt
+v2_gen01_capacity_rollout	v2_bptt64_capacity	ok	868352	631.5142095794914	-0.2525	0.0	runs/v2_bptt64_capacity/artifacts/best_weights.pt
+v2_gen01_capacity	v2_kite_capacity	ok	1064960	660.4969953571537	0.3331	0.0	runs/v2_kite_capacity/artifacts/best_weights.pt
+v2_gen01_batch_rollout	v2_bptt64_batch	failed					
+v2_gen01_batch_rollout	v2_keycard_batch	ok	1064960	813.4252450259	-0.5863	0.0	runs/v2_keycard_batch/artifacts/best_weights.pt
+v2_gen01_batch_rollout	v2_kite_batch	ok	1064960	850.8048339185408	0.3331	0.0	runs/v2_kite_batch/artifacts/best_weights.pt
+v2_gen01_bptt_recover	v2_bptt64_batch_recover	ok	180224	756.5646085703506	-0.2525	0.0	runs/v2_bptt64_batch_recover/artifacts/best_weights.pt
+v2_gen01_core_batch	v2_core_batch	ok	1425408	874.8927786883357	-0.615	0.0	runs/v2_core_batch/artifacts/best_weights.pt
+v2_gen01_sprint	v2_sprint_core32	ok	409600	769.6819326779989	-0.615	0.0	runs/v2_sprint_core32/artifacts/best_weights.pt
+v2_gen01_sprint	v2_sprint_core64	ok	311296	595.2661286795053	-0.615	0.0	runs/v2_sprint_core64/artifacts/best_weights.pt
+v2_gen01_sprint	v2_sprint_keycard15	ok	327680	622.5137471010304	-0.5863	0.0	runs/v2_sprint_keycard15/artifacts/best_weights.pt
+v2_gen01_sprint	v2_sprint_keycard30	ok	180224	510.3581592721406	-0.5863	0.0	runs/v2_sprint_keycard30/artifacts/best_weights.pt
+v2_gen01_sprint	v2_sprint_kite35	ok	409600	783.1148757149571	0.3331	0.0	runs/v2_sprint_kite35/artifacts/best_weights.pt
+v2_gen01_sprint	v2_sprint_kite50	ok	458752	841.4377969533748	0.3331	0.0	runs/v2_sprint_kite50/artifacts/best_weights.pt
+v2_gen01_cpu_dense	v2_core_cpu_dense	ok	81920	397.2241326053466	-0.615	0.0	runs/v2_core_cpu_dense/artifacts/best_weights.pt
+v2_gen01_cpu_modal	v2_core_cpu	ok	135168	419.3599957958431	-0.615	0.0	runs/v2_core_cpu/artifacts/best_weights.pt
+v2_gen01_cpu_modal	v2_keycard_cpu	ok	356352	647.8523313310161	-0.5863	0.0	runs/v2_keycard_cpu/artifacts/best_weights.pt
+v2_gen01_cpu_modal	v2_kite_stuck_cpu	ok	368640	668.3092042103646	0.3331	0.0	runs/v2_kite_stuck_cpu/artifacts/best_weights.pt
+v2_gen01_cpu_modal	v2_bptt64_cpu	ok	221184	396.00482230702204	-0.1219	0.0	runs/v2_bptt64_cpu/artifacts/best_weights.pt
+v2_gen01_cpu_modal	v2_sprint_core32_cpu	ok	344064	615.0088723148851	-0.615	0.0	runs/v2_sprint_core32_cpu/artifacts/best_weights.pt
+v2_gen01_cpu_modal	v2_sprint_core64_cpu	ok	331776	558.2713680396799	-0.615	0.0	runs/v2_sprint_core64_cpu/artifacts/best_weights.pt
+v2_gen01_cpu_modal	v2_sprint_keycard15_cpu	ok	282624	468.47999086660064	-0.5863	0.0	runs/v2_sprint_keycard15_cpu/artifacts/best_weights.pt
+v2_gen01_cpu_modal	v2_sprint_keycard30_cpu	ok	380928	486.2139500074498	-0.5863	0.0	runs/v2_sprint_keycard30_cpu/artifacts/best_weights.pt
+v2_gen01_cpu_modal	v2_sprint_kite35_cpu	ok	319488	525.2076456981209	0.3331	0.0	runs/v2_sprint_kite35_cpu/artifacts/best_weights.pt
+v2_gen01_cpu_modal	v2_sprint_kite50_cpu	ok	294912	656.2350565033892	0.3331	0.0	runs/v2_sprint_kite50_cpu/artifacts/best_weights.pt
+v2_gen01_cpu_expand	v2_core_x_lr1	ok	651264	550.0121244276463	-0.615	0.0	runs/v2_core_x_lr1/artifacts/best_weights.pt
+v2_gen01_cpu_expand	v2_core_x_lr15	ok	651264	693.5795660860792	-0.615	0.0	runs/v2_core_x_lr15/artifacts/best_weights.pt
+v2_gen01_cpu_expand	v2_core_x_long_bptt	ok	503808	466.20997566766084	-0.615	0.0	runs/v2_core_x_long_bptt/artifacts/best_weights.pt
+v2_gen01_cpu_expand	v2_keycard_x_drill15	ok	454656	433.5651966910959	-0.5863	0.0	runs/v2_keycard_x_drill15/artifacts/best_weights.pt
+v2_gen01_cpu_expand	v2_keycard_x_drill25	ok	577536	495.8734578357074	-0.5863	0.0	runs/v2_keycard_x_drill25/artifacts/best_weights.pt
+v2_gen01_cpu_expand	v2_keycard_x_drill35	ok	651264	581.9829638410874	0.4031	0.0	runs/v2_keycard_x_drill35/artifacts/best_weights.pt
+v2_gen01_cpu_expand	v2_bptt64_x_lr1	ok	602112	524.2151204165756	0.0081	0.0	runs/v2_bptt64_x_lr1/artifacts/best_weights.pt
+v2_gen01_cpu_expand	v2_bptt64_x_lr15	ok	454656	392.9032444707674	-0.1219	0.0	runs/v2_bptt64_x_lr15/artifacts/best_weights.pt
+v2_gen01_cpu_expand	v2_bptt64_x_drill15	ok	503808	437.8742753910901	0.1225	0.0	runs/v2_bptt64_x_drill15/artifacts/best_weights.pt
+v2_gen01_cpu_expand	v2_kite_stuck_x_normal	ok	577536	496.41014476960567	0.9744	0.0	runs/v2_kite_stuck_x_normal/artifacts/best_weights.pt
+v2_gen01_cpu_expand	v2_kite_stuck_x_more_kills	ok	651264	569.7661441357774	0.3331	0.0	runs/v2_kite_stuck_x_more_kills/artifacts/best_weights.pt
+v2_gen01_cpu_expand	v2_kite_stuck_x_more_monsters	ok	405504	355.78731579022434	0.3331	0.0	runs/v2_kite_stuck_x_more_monsters/artifacts/best_weights.pt
+v2_gen01_cpu_balanced	v2_core_cpu_balanced	ok	1425408	595.7143607101501	-0.615	0.0	runs/v2_core_cpu_balanced/artifacts/best_weights.pt
+v2_gen01_cpu_balanced	v2_bptt64_cpu_balanced	failed					
+v2_gen01_cpu_balanced	v2_keycard_cpu_balanced	failed					
+v2_gen01_cpu_balanced	v2_kite_stuck_cpu_balanced	ok	1105920	491.6725912073553	0.7944	0.0	runs/v2_kite_stuck_cpu_balanced/artifacts/best_weights.pt

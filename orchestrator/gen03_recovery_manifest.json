@@ -1,0 +1,115 @@
+{
+  "gen_id": "gen03_recovery",
+  "jobs": [
+    {
+      "run_id": "gen03_t1_combat_recovery",
+      "kind": "train",
+      "wall_budget_sec": 669,
+      "early_stop_patience": 0,
+      "init_from": "runs/gen03_t1_combat/artifacts/state.pt",
+      "resume_best": false,
+      "config_file": "configs/gen03_t1_combat.yaml",
+      "config": {
+        "seed": 13101,
+        "stages": [
+          {
+            "start": 0.0,
+            "weights": [
+              1,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "run_id": "gen03_t2_explore_recovery",
+      "kind": "train",
+      "wall_budget_sec": 665,
+      "early_stop_patience": 0,
+      "init_from": "runs/gen03_t2_explore/artifacts/state.pt",
+      "resume_best": false,
+      "config_file": "configs/gen03_t2_explore.yaml",
+      "config": {
+        "seed": 13102,
+        "stages": [
+          {
+            "start": 0.0,
+            "weights": [
+              0,
+              1,
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "run_id": "gen03_t3_keycard_recovery",
+      "kind": "train",
+      "wall_budget_sec": 667,
+      "early_stop_patience": 0,
+      "init_from": "runs/gen03_t3_keycard/artifacts/state.pt",
+      "resume_best": false,
+      "config_file": "configs/gen03_t3_keycard.yaml",
+      "config": {
+        "seed": 13103,
+        "stages": [
+          {
+            "start": 0.0,
+            "weights": [
+              0,
+              0,
+              1,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "run_id": "gen03_t4_mixed_recovery",
+      "kind": "train",
+      "wall_budget_sec": 664,
+      "early_stop_patience": 0,
+      "init_from": "runs/gen03_t4_mixed/artifacts/state.pt",
+      "resume_best": false,
+      "config_file": "configs/gen03_t4_mixed.yaml",
+      "config": {
+        "seed": 13104,
+        "stages": [
+          {
+            "start": 0.0,
+            "weights": [
+              4,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "start": 0.033118,
+            "weights": [
+              2,
+              1,
+              2,
+              5
+            ]
+          },
+          {
+            "start": 0.516559,
+            "weights": [
+              1,
+              1,
+              2,
+              7
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+seed: 3104
+workers: 32
+stages:
+- start: 0
+  weights:
+  - 4
+  - 1
+  - 2
+  - 3
+- start: 0.3
+  weights:
+  - 2
+  - 1
+  - 2
+  - 5
+- start: 0.65
+  weights:
+  - 1
+  - 1
+  - 2
+  - 7
+rollout_steps: 128
+minibatch_sequences: 16
+learning_rate: 0.00015
+clip_range: 0.15
+entropy_weight: 0.009
+episodes_per_wad: 6
+epochs: 2
+sequence_steps: 64
+min_steps_before_early_stop: 350000
+reward:
+  door_cross: 0.4
+  key_pickup: 2.0
+  key_progress: 0.65
+  locked_open: 1.1
+  locked_progress: 0.55
+  exit_progress: 0.3
+  exit: 7.0
+  kill: 0.85
+  damage: 0.022
+  backtrack_cross: 0.75
+  backtrack_progress: 0.5
+gamma: 0.997
+gae_lambda: 0.99

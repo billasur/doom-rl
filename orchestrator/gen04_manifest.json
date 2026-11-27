@@ -1,0 +1,60 @@
+{
+  "gen_id": "gen04",
+  "jobs": [
+    {
+      "run_id": "gen04_keycard_reverse",
+      "kind": "train",
+      "wall_budget_sec": 900,
+      "early_stop_patience": 0,
+      "init_from": "runs/gen03_t3_keycard_recovery/artifacts/state.pt",
+      "resume_best": true,
+      "config_file": "configs/gen04_keycard.yaml",
+      "obsidian_pool": "obsidian_v20_compact",
+      "train_obsidian": false,
+      "gen4_gate": true
+    },
+    {
+      "run_id": "gen04_keycard_branch",
+      "kind": "train",
+      "wall_budget_sec": 900,
+      "early_stop_patience": 0,
+      "init_from": "runs/gen03_t3_keycard_recovery/artifacts/state.pt",
+      "resume_best": true,
+      "config_file": "configs/gen04_keycard.yaml",
+      "config": {
+        "seed": 41203,
+        "stages": [
+          {"start": 0.0, "weights": [0, 0, 1, 0], "reverse_stage": "lock"},
+          {"start": 0.12, "weights": [0, 0, 1, 0], "reverse_stage": "branch"},
+          {"start": 0.51, "weights": [0, 0, 1, 0]}
+        ]
+      },
+      "obsidian_pool": "obsidian_v20_compact",
+      "train_obsidian": false,
+      "gen4_gate": true
+    },
+    {
+      "run_id": "gen04_explore_doors",
+      "kind": "train",
+      "wall_budget_sec": 900,
+      "early_stop_patience": 0,
+      "init_from": "runs/gen03_t4_mixed_recovery/artifacts/state.pt",
+      "resume_best": true,
+      "config_file": "configs/gen04_explore.yaml",
+      "obsidian_pool": "obsidian_v20_compact",
+      "gen4_gate": true
+    },
+    {
+      "run_id": "gen04_combat_survival",
+      "kind": "train",
+      "wall_budget_sec": 900,
+      "early_stop_patience": 0,
+      "init_from": "runs/gen02_t4_mixed/artifacts/state.pt",
+      "resume_best": true,
+      "config_file": "configs/gen04_combat.yaml",
+      "obsidian_pool": "obsidian_v20_compact",
+      "train_obsidian": false,
+      "gen4_gate": true
+    }
+  ]
+}

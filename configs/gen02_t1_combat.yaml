@@ -1,0 +1,21 @@
+seed: 2101
+workers: 32
+stages:
+- start: 0
+  weights:
+  - 1
+  - 0
+  - 0
+  - 0
+rollout_steps: 128
+minibatch_sequences: 64
+learning_rate: 0.0002
+clip_range: 0.15
+entropy_weight: 0.008
+episodes_per_wad: 6
+epochs: 2
+sequence_steps: 16
+min_steps_before_early_stop: 350000
+reward:
+  kill: 0.55
+  exit: 6.0

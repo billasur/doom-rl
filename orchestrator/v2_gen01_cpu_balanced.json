@@ -1,0 +1,118 @@
+{
+  "gen_id": "v2_gen01_cpu_balanced",
+  "jobs": [
+    {
+      "run_id": "v2_core_cpu_balanced",
+      "kind": "cpu",
+      "wall_budget_sec": 7233,
+      "early_stop_patience": 0,
+      "config_file": "configs/v2_generalist.yaml",
+      "obsidian_pool": "obsidian_v20_compact",
+      "config": {
+        "snapshot_every_steps": 250000,
+        "workers": 48,
+        "collector_groups": 6,
+        "env_start_method": "forkserver",
+        "minibatch_sequences": 96,
+        "epochs": 3,
+        "cuda_memory_fraction": 0.94,
+        "checkpoint_eval_every_seconds": 240,
+        "parallel_cuda_rollout": false,
+        "batch_rollout_inference": false
+      },
+      "continuation_of": "v2_core",
+      "init_from": "runs/v2_core_cpu_dense/artifacts/state.pt",
+      "cpu": 12,
+      "memory": 11264,
+      "learner_threads": 16
+    },
+    {
+      "run_id": "v2_bptt64_cpu_balanced",
+      "kind": "cpu",
+      "wall_budget_sec": 7221,
+      "early_stop_patience": 0,
+      "config_file": "configs/v2_generalist.yaml",
+      "obsidian_pool": "obsidian_v20_compact",
+      "config": {
+        "seed": 42003,
+        "sequence_steps": 64,
+        "snapshot_every_steps": 250000,
+        "workers": 48,
+        "collector_groups": 6,
+        "env_start_method": "forkserver",
+        "minibatch_sequences": 48,
+        "epochs": 3,
+        "cuda_memory_fraction": 0.94,
+        "checkpoint_eval_every_seconds": 240,
+        "parallel_cuda_rollout": false,
+        "batch_rollout_inference": false
+      },
+      "continuation_of": "v2_bptt64",
+      "init_from": "runs/v2_bptt64_cpu/artifacts/state.pt",
+      "cpu": 12,
+      "memory": 11264,
+      "learner_threads": 16
+    },
+    {
+      "run_id": "v2_keycard_cpu_balanced",
+      "kind": "cpu",
+      "wall_budget_sec": 7237,
+      "early_stop_patience": 0,
+      "config_file": "configs/v2_generalist.yaml",
+      "obsidian_pool": "obsidian_v20_compact",
+      "config": {
+        "seed": 42002,
+        "keycard_drill_prob": 0.15,
+        "reward": {
+          "key_pickup": 8.0,
+          "locked_open": 8.0
+        },
+        "snapshot_every_steps": 250000,
+        "workers": 48,
+        "collector_groups": 6,
+        "env_start_method": "forkserver",
+        "minibatch_sequences": 96,
+        "epochs": 3,
+        "cuda_memory_fraction": 0.94,
+        "checkpoint_eval_every_seconds": 240,
+        "parallel_cuda_rollout": false,
+        "batch_rollout_inference": false
+      },
+      "continuation_of": "v2_keycard",
+      "init_from": "runs/v2_keycard_cpu/artifacts/state.pt",
+      "cpu": 12,
+      "memory": 11264,
+      "learner_threads": 16
+    },
+    {
+      "run_id": "v2_kite_stuck_cpu_balanced",
+      "kind": "cpu",
+      "wall_budget_sec": 7238,
+      "early_stop_patience": 0,
+      "config_file": "configs/v2_generalist.yaml",
+      "obsidian_pool": "obsidian_v20_compact",
+      "config": {
+        "seed": 42004,
+        "movement_penalty": true,
+        "snapshot_every_steps": 250000,
+        "reward": {
+          "kill": 1.5
+        },
+        "workers": 48,
+        "collector_groups": 6,
+        "env_start_method": "forkserver",
+        "minibatch_sequences": 96,
+        "epochs": 3,
+        "cuda_memory_fraction": 0.94,
+        "batch_rollout_inference": false,
+        "parallel_cuda_rollout": false,
+        "checkpoint_eval_every_seconds": 240
+      },
+      "continuation_of": "v2_kite_stuck",
+      "init_from": "runs/v2_kite_stuck_cpu/artifacts/state.pt",
+      "cpu": 12,
+      "memory": 11264,
+      "learner_threads": 16
+    }
+  ]
+}

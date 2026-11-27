@@ -1,0 +1,25 @@
+seed: 41002
+workers: 32
+stages:
+  - {start: 0.0, weights: [1, 10, 1, 0]}
+rollout_steps: 128
+sequence_steps: 64
+minibatch_sequences: 16
+epochs: 2
+learning_rate: 0.00012
+clip_range: 0.15
+entropy_weight: 0.008
+episodes_per_wad: 4
+action_history: true
+obsidian_role: explore
+mix_freedoom: false
+checkpoint_tier_weights: [1, 6, 1, 0]
+checkpoint_eval_ticks: 1400
+reward:
+  door_open: 0.7
+  door_cross: 1.2
+  exit_progress: 0.75
+  exit: 8.0
+  exploration: 0.045
+gamma: 0.997
+gae_lambda: 0.99

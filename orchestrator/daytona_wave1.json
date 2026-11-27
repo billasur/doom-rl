@@ -1,0 +1,9 @@
+{
+  "gen_id": "gen4b_wave1",
+  "stages": [
+    {
+      "runner": "e2b",
+      "manifest": "orchestrator/e2b_wave1.json"
+    }
+  ]
+}

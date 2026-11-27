@@ -1,0 +1,188 @@
+{
+  "gen_id": "gen4b_wave2",
+  "concurrency": 10,
+  "jobs": [
+    {
+      "id": "use_audit",
+      "argv": [
+        "python",
+        "tools/wave2_train.py",
+        "use_audit",
+        "--audit-only"
+      ],
+      "inputs": {
+        "runs/gen03_t3_keycard_recovery/artifacts/best_weights.pt": "runtime/best_weights.pt"
+      }
+    },
+    {
+      "id": "keycard_01",
+      "argv": [
+        "python",
+        "tools/wave2_train.py",
+        "keycard_01",
+        "--config",
+        "configs/gen4b_micro_01.yaml",
+        "--seconds",
+        "1880"
+      ],
+      "timeout_seconds": 2150,
+      "inputs": {
+        "runs/gen4b_inputs/keycard_train_maps.tar.gz": "runtime/train_maps.tar.gz",
+        "runs/gen04_keycard_branch/artifacts/state.pt": "runtime/state.pt"
+      }
+    },
+    {
+      "id": "keycard_02",
+      "argv": [
+        "python",
+        "tools/wave2_train.py",
+        "keycard_02",
+        "--config",
+        "configs/gen4b_micro_02.yaml",
+        "--seconds",
+        "1880"
+      ],
+      "timeout_seconds": 2150,
+      "inputs": {
+        "runs/gen4b_inputs/keycard_train_maps.tar.gz": "runtime/train_maps.tar.gz",
+        "runs/gen04_keycard_branch/artifacts/state.pt": "runtime/state.pt"
+      }
+    },
+    {
+      "id": "keycard_03",
+      "argv": [
+        "python",
+        "tools/wave2_train.py",
+        "keycard_03",
+        "--config",
+        "configs/gen4b_micro_03.yaml",
+        "--seconds",
+        "1880"
+      ],
+      "timeout_seconds": 2150,
+      "inputs": {
+        "runs/gen4b_inputs/keycard_train_maps.tar.gz": "runtime/train_maps.tar.gz",
+        "runs/gen04_keycard_branch/artifacts/state.pt": "runtime/state.pt"
+      }
+    },
+    {
+      "id": "keycard_04",
+      "argv": [
+        "python",
+        "tools/wave2_train.py",
+        "keycard_04",
+        "--config",
+        "configs/gen4b_micro_04.yaml",
+        "--seconds",
+        "1880"
+      ],
+      "timeout_seconds": 2150,
+      "inputs": {
+        "runs/gen4b_inputs/keycard_train_maps.tar.gz": "runtime/train_maps.tar.gz",
+        "runs/gen04_keycard_branch/artifacts/state.pt": "runtime/state.pt"
+      }
+    },
+    {
+      "id": "keycard_05",
+      "argv": [
+        "python",
+        "tools/wave2_train.py",
+        "keycard_05",
+        "--config",
+        "configs/gen4b_micro_05.yaml",
+        "--seconds",
+        "1880"
+      ],
+      "timeout_seconds": 2150,
+      "inputs": {
+        "runs/gen4b_inputs/keycard_train_maps.tar.gz": "runtime/train_maps.tar.gz",
+        "runs/gen04_keycard_branch/artifacts/state.pt": "runtime/state.pt"
+      }
+    },
+    {
+      "id": "keycard_06",
+      "argv": [
+        "python",
+        "tools/wave2_train.py",
+        "keycard_06",
+        "--config",
+        "configs/gen4b_micro_06.yaml",
+        "--seconds",
+        "1880"
+      ],
+      "timeout_seconds": 2150,
+      "inputs": {
+        "runs/gen4b_inputs/keycard_train_maps.tar.gz": "runtime/train_maps.tar.gz",
+        "runs/gen04_keycard_branch/artifacts/state.pt": "runtime/state.pt"
+      }
+    },
+    {
+      "id": "keycard_07",
+      "argv": [
+        "python",
+        "tools/wave2_train.py",
+        "keycard_07",
+        "--config",
+        "configs/gen4b_micro_07.yaml",
+        "--seconds",
+        "1880"
+      ],
+      "timeout_seconds": 2150,
+      "inputs": {
+        "runs/gen4b_inputs/keycard_train_maps.tar.gz": "runtime/train_maps.tar.gz",
+        "runs/gen04_keycard_branch/artifacts/state.pt": "runtime/state.pt"
+      }
+    },
+    {
+      "id": "keycard_08",
+      "argv": [
+        "python",
+        "tools/wave2_train.py",
+        "keycard_08",
+        "--config",
+        "configs/gen4b_micro_08.yaml",
+        "--seconds",
+        "1880"
+      ],
+      "timeout_seconds": 2150,
+      "inputs": {
+        "runs/gen4b_inputs/keycard_train_maps.tar.gz": "runtime/train_maps.tar.gz",
+        "runs/gen04_keycard_branch/artifacts/state.pt": "runtime/state.pt"
+      }
+    },
+    {
+      "id": "keycard_09",
+      "argv": [
+        "python",
+        "tools/wave2_train.py",
+        "keycard_09",
+        "--config",
+        "configs/gen4b_micro_09.yaml",
+        "--seconds",
+        "1880"
+      ],
+      "timeout_seconds": 2150,
+      "inputs": {
+        "runs/gen4b_inputs/keycard_train_maps.tar.gz": "runtime/train_maps.tar.gz",
+        "runs/gen04_keycard_branch/artifacts/state.pt": "runtime/state.pt"
+      }
+    },
+    {
+      "id": "keycard_10",
+      "argv": [
+        "python",
+        "tools/wave2_train.py",
+        "keycard_10",
+        "--config",
+        "configs/gen4b_micro_10.yaml",
+        "--seconds",
+        "1880"
+      ],
+      "timeout_seconds": 2150,
+      "inputs": {
+        "runs/gen4b_inputs/keycard_train_maps.tar.gz": "runtime/train_maps.tar.gz",
+        "runs/gen04_keycard_branch/artifacts/state.pt": "runtime/state.pt"
+      }
+    }
+  ]
+}

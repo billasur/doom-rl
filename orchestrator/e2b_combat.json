@@ -1,0 +1,54 @@
+{
+  "gen_id": "gen4b_combat_ablation",
+  "concurrency": 3,
+  "jobs": [
+    {
+      "id": "control",
+      "argv": [
+        "python",
+        "tools/combat_ablation.py",
+        "control"
+      ],
+      "inputs": {
+        "runs/gen4b_inputs/combat_train_maps.tar.gz": "runtime/train_maps.tar.gz",
+        "runs/gen02_t4_mixed/artifacts/state.pt": "runtime/state.pt",
+        "runs/gen02_t4_mixed/artifacts/best_weights.pt": "runtime/best_weights.pt",
+        "maps/eval/tier4_gauntlet/seed_90301.wad": "maps/eval/tier4_gauntlet/seed_90301.wad",
+        "maps/eval/tier4_gauntlet/seed_90302.wad": "maps/eval/tier4_gauntlet/seed_90302.wad"
+      },
+      "timeout_seconds": 620
+    },
+    {
+      "id": "offense",
+      "argv": [
+        "python",
+        "tools/combat_ablation.py",
+        "offense"
+      ],
+      "inputs": {
+        "runs/gen4b_inputs/combat_train_maps.tar.gz": "runtime/train_maps.tar.gz",
+        "runs/gen02_t4_mixed/artifacts/state.pt": "runtime/state.pt",
+        "runs/gen02_t4_mixed/artifacts/best_weights.pt": "runtime/best_weights.pt",
+        "maps/eval/tier4_gauntlet/seed_90301.wad": "maps/eval/tier4_gauntlet/seed_90301.wad",
+        "maps/eval/tier4_gauntlet/seed_90302.wad": "maps/eval/tier4_gauntlet/seed_90302.wad"
+      },
+      "timeout_seconds": 620
+    },
+    {
+      "id": "offense_depth",
+      "argv": [
+        "python",
+        "tools/combat_ablation.py",
+        "offense_depth"
+      ],
+      "inputs": {
+        "runs/gen4b_inputs/combat_train_maps.tar.gz": "runtime/train_maps.tar.gz",
+        "runs/gen02_t4_mixed/artifacts/state.pt": "runtime/state.pt",
+        "runs/gen02_t4_mixed/artifacts/best_weights.pt": "runtime/best_weights.pt",
+        "maps/eval/tier4_gauntlet/seed_90301.wad": "maps/eval/tier4_gauntlet/seed_90301.wad",
+        "maps/eval/tier4_gauntlet/seed_90302.wad": "maps/eval/tier4_gauntlet/seed_90302.wad"
+      },
+      "timeout_seconds": 620
+    }
+  ]
+}

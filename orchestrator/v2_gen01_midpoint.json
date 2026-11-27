@@ -1,0 +1,21 @@
+{
+  "gen_id": "v2_gen01_midpoint",
+  "jobs": [
+    {
+      "run_id": "v2_core",
+      "score_snapshot": "runs/v2_core/artifacts/snapshots/003000000"
+    },
+    {
+      "run_id": "v2_keycard",
+      "score_snapshot": "runs/v2_keycard/artifacts/snapshots/003000000"
+    },
+    {
+      "run_id": "v2_bptt64",
+      "score_snapshot": "runs/v2_bptt64/artifacts/snapshots/002000000"
+    },
+    {
+      "run_id": "v2_kite_stuck",
+      "score_snapshot": "runs/v2_kite_stuck/artifacts/snapshots/003000000"
+    }
+  ]
+}
