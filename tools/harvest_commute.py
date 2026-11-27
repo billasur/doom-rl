@@ -83,8 +83,13 @@ def main():
     screens=[json.loads(p.read_text()) for p in reports if str(p.relative_to(VENUE)) in sums]
     finished=sum(bool(s.get('complete') and s.get('scores')) for s in screens)
     count=sum(all(f'runs/{n}/artifacts/{f}.pt' in sums for f in (('state','final_weights') if n=='commute_moe_3' else ('state','final_weights','best_weights'))) for n in jobs)
-    e2b_count=sum(all(str((p.parent/'training'/(f+'.pt')).relative_to(VENUE)) in sums
-                      for f in ('state','final_weights','best_weights')) for p in reports)
+    # Gate PPO exports a last checkpoint and its optimizer state, like the Modal gate.
+    def cpu_checkpoint_set(report):
+        summary=report.parent/"training/train_summary.json"
+        gate=summary.is_file() and json.loads(summary.read_text()).get("frozen_experts_equal") is True
+        fields=('state','final_weights') if gate else ('state','final_weights','best_weights')
+        return all(str((report.parent/'training'/(f+'.pt')).relative_to(VENUE)) in sums for f in fields)
+    e2b_count=sum(cpu_checkpoint_set(p) for p in reports)
     print(f'Modal checkpoint sets {count}/{len(jobs)}. E2B checkpoint sets {e2b_count}/30. E2B two-seed screens {finished}/30. Ten-seed finalists {len(finale.get("ranking",[]))}/8.')
     idle=not active['modal_containers'] and not active['e2b_sandboxes'] and not any(x['backlog'] or x['runners'] or x['active'] for x in active['modal_functions'].values())
     return 0 if idle and finale.get('complete') and finished==30 and count==len(jobs) and e2b_count==30 else 1

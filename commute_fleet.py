@@ -241,12 +241,13 @@ async def coordinator(jobs,gpu_deadline,deadline,screen_temps):
         if len(screened_e2b)<5:raise ValueError("Fewer than five complete E2B screens")
         if missing:failures.append(dict(missing_screen=missing))
         finals=screened_gpu+screened_e2b[:5]
+        best_cpu_gate=next((row for row in screened_e2b if row.get("family")=="moe"),None)
         for row in finals:
             with (DATA/row["weights_path"]).open("rb") as frozen:
                 if hashlib.file_digest(frozen,"sha256").hexdigest()!=row["weights_sha256"]:
                     raise ValueError("Finalist weights differ from the screened checkpoint")
         await record("commute_screen.json",dict(complete=not missing,missing=missing,temperatures=screen_temps,
-                    repeats=SCREEN_REPEATS,gpu=screened_gpu,e2b=screened_e2b,finalists=finals,
+                    repeats=SCREEN_REPEATS,gpu=screened_gpu,e2b=screened_e2b,finalists=finals,best_cpu_gate=best_cpu_gate,
                     metric="real 13-map sum + 2 x Tier 3 3-map sum, per-map means over two screen seeds"))
         await evaluate([(i,c,[c["temperature"]],FINAL_REPEATS) for i,c in enumerate(finals)],rows,False,deadline-30)
     except Exception as error:
