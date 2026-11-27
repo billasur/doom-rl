@@ -73,7 +73,10 @@ def create(results, stage):
              f"**{validation['daytona_p99_ms']:.1f} ms p99**, exit 0, {validation['daytona_peak_ram_mb']} MB peak RAM.",
              "", decision["reason"], ""]
     if freeze:
-        lines.extend([f"{len(freeze['runs'])} sharp gates trained for **{freeze['total_steps']:,} aggregate environment steps**.", ""])
+        run_steps = [row["global_step"] for row in freeze["runs"].values()]
+        lines.extend([f"{len(run_steps)} sharp gates trained for **{freeze['total_steps']:,} aggregate environment steps** "
+                      f"({min(run_steps):,}–{max(run_steps):,} per candidate). The routing supervision coefficient decreased "
+                      "from 0.50 to zero over the first 60% of the scheduled training time.", ""])
     if selected:
         names = ", ".join(c["run_id"] for c in selected["selected"])
         lines.extend([f"The two-seed screen compared {len(selected['all_candidates'])} gates on 13 real maps and 3 Tier 3 maps. "
