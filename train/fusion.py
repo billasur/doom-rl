@@ -8,7 +8,8 @@ class EpisodeMix:
     def __init__(self, weights, source_names, balanced=False):
         self.names = tuple(weights)
         self.weights = tuple(float(weights[name]) for name in self.names)
-        supported = {"procedural", "obsidian", "freedoom", "keycard", "combat", "tier3", "tier4"}
+        supported = {"procedural", "obsidian", "freedoom", "keycard", "keycard_lock", "keycard_room", "keycard_junction", "keycard_dead_end",
+                     "combat", "tier3", "tier4"}
         if not set(self.names) <= supported or not all(math.isfinite(w) and w > 0 for w in self.weights):
             raise ValueError("Unknown fusion episode bucket or nonpositive weight")
         if not math.isclose(sum(self.weights), 1.0, abs_tol=1e-9):

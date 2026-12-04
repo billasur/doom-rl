@@ -82,7 +82,8 @@ class CurriculumEnv(gym.Env):
                  explore_maps=(), action_history=False, pose_aux=False, depth=False, visits=False,
                  reward_mode=None, movement_penalty=False, categorical=False,
                  generalist_sources=None, keycard_drill_prob=0.0, branch_drills_only=False, freedoom_random_start=False,
-                 label_teacher_domains=False, fusion_episode_mix=None, source_names=(), balanced_episode_mix=False):
+                 label_teacher_domains=False, fusion_episode_mix=None, source_names=(), balanced_episode_mix=False,
+                 tier3_reward=None, procedural_tier4_reward=None):
         width = policy_width(action_history=action_history, depth=depth, visits=visits, categorical=categorical)
         self.observation_space = gym.spaces.Box(-np.inf, np.inf, (width,), np.float32)
         self.action_space = action_space()
@@ -93,6 +94,8 @@ class CurriculumEnv(gym.Env):
         self.reward_mode = reward_mode
         self.movement_penalty = movement_penalty
         self.tier4_reward = {**(reward_settings or {}), **(tier4_reward or {})}
+        self.tier3_reward = {**(reward_settings or {}), **(tier3_reward or {})}
+        self.procedural_tier4_reward = {**self.tier4_reward, **(procedural_tier4_reward or {})}
         self.warmup_maps = warmup_maps
         self.reverse_maps = reverse_maps or {}
         self.fusion_mix = EpisodeMix(fusion_episode_mix, source_names, balanced_episode_mix) if fusion_episode_mix is not None else None
@@ -136,6 +139,18 @@ class CurriculumEnv(gym.Env):
                 if bucket == "keycard":
                     self.tier, self.drill, reverse = 2, 1, "branch"
                     maps = self.reverse_maps[reverse]
+                elif bucket == "keycard_lock":
+                    self.tier, self.drill, reverse = 2, 0, "lock"
+                    maps = self.reverse_maps[reverse]
+                elif bucket == "keycard_room":
+                    self.tier, self.drill, reverse = 2, 1, "room"
+                    maps = self.reverse_maps[reverse]
+                elif bucket == "keycard_junction":
+                    self.tier, self.drill, reverse = 2, 1, "junction"
+                    maps = self.reverse_maps[reverse]
+                elif bucket == "keycard_dead_end":
+                    self.tier, self.drill, reverse = 2, 1, "dead_end"
+                    maps = self.reverse_maps[reverse]
                 elif bucket in ("combat", "tier3", "tier4"):
                     self.tier = {"combat":0,"tier3":2,"tier4":3}[bucket]
                     maps = self.map_groups[self.tier]
@@ -175,10 +190,16 @@ class CurriculumEnv(gym.Env):
             if self.map_path != path:
                 self.close()
                 wad, map_name = path if isinstance(path, tuple) else (path, "MAP01")
-                ticks = min(self.episode_ticks, {"lock": 560, "micro_lock": 80, "branch": 1120}.get(reverse, self.episode_ticks))
+                short_windows = {"lock": 560, "micro_lock": 80, "branch": 1120, "junction": 1120, "dead_end": 1400}
+                ticks = min(self.episode_ticks, short_windows.get(reverse, self.episode_ticks))
+                rewards = self.reward_settings
+                if self.tier == 2:
+                    rewards = self.tier3_reward
+                elif self.tier == 3:
+                    rewards = self.procedural_tier4_reward if self.tier4_source in (None, 0) else self.tier4_reward
                 self.env = CompactTelemetry(UniversalReward(
                     make_env(wad, map_name, episode_ticks=ticks, render_buffers=self.depth),
-                    self.tier4_reward if self.tier == 3 else self.reward_settings,
+                    rewards,
                     reverse_stage=reverse, auxiliary=self.pose_aux, reward_mode=self.reward_mode,
                     movement_penalty=self.movement_penalty,
                     freedoom_random_start=self.freedoom_random_start and Path(wad).name == "freedoom2.wad",
@@ -262,6 +283,9 @@ def collect(envs, model, obs, info, state, starts, config, device, stats):
     guided = "teacher_domain_weights" in config
     if guided:
         batch.update(teacher_domain=[], teacher_bad_transition=[], teacher_key_held=[])
+    imitate_success = config.get("junction_success_imitation", 0) > 0
+    if imitate_success:
+        batch["junction_success"] = []
     states = []
     for _ in range(config["rollout_steps"]):
         telemetry, privileged = policy_inputs(obs, info["privileged"], device)
@@ -273,7 +297,8 @@ def collect(envs, model, obs, info, state, starts, config, device, stats):
             first, last = USE_ACTIONS
             prev_used = telemetry[:, TELEMETRY_SIZE + first:TELEMETRY_SIZE + last + 1].bool().any(-1)
             batch["prev_used"].append(prev_used)
-            policy = torch.distributions.Categorical(logits=mask_use(logits, prev_used), validate_args=False)
+            scaled_logits = logits / config.get("rollout_policy_temperature", 1.0)
+            policy = torch.distributions.Categorical(logits=mask_use(scaled_logits, prev_used), validate_args=False)
             action = policy.sample()
             buttons = model.action_table[action]
             log_prob = policy.log_prob(action)
@@ -283,6 +308,8 @@ def collect(envs, model, obs, info, state, starts, config, device, stats):
             buttons = action.to(torch.int8)
             log_prob = policy.log_prob(action).sum(-1)
         tiers = info["tier"]
+        if imitate_success:
+            old_keys, old_locks = info["keys_picked"], info["locked_opened"]
         if guided:
             before = info
             batch["teacher_domain"].append(torch.from_numpy(info["teacher_domain"]))
@@ -293,6 +320,17 @@ def collect(envs, model, obs, info, state, starts, config, device, stats):
         envs.step_async(buttons.cpu().numpy())
         obs, rewards, terminated, truncated, info = envs.step_wait()
         done = terminated | truncated
+        if imitate_success:
+            keys, locks = info["keys_picked"], info["locked_opened"]
+            cleared = np.zeros(len(done), dtype=bool)
+            if done.any():
+                final = info["final_info"]
+                keys = np.where(done, final["keys_picked"], keys)
+                locks = np.where(done, final["locked_opened"], locks)
+                cleared = done & final["exit_reached"] & (locks > 0) & (keys > 0)
+            milestones = np.maximum(.25 * (keys > old_keys), .60 * (locks > old_locks))
+            milestones = np.where(cleared, 1.0, milestones)
+            batch["junction_success"].append(tensor(milestones * (tiers == 2), device).float())
         if guided:
             batch["teacher_bad_transition"].append(torch.from_numpy(adverse_transition(before, info, done)))
         next_starts = tensor(done, device)
@@ -314,9 +352,16 @@ def collect(envs, model, obs, info, state, starts, config, device, stats):
         stats["returns"] += rewards
         if done.any():
             stats["recent"].extend(stats["returns"][done].tolist())
-            stats["exits"].extend(info["final_info"]["exit_reached"][done].tolist())
+            final_info = info["final_info"]
+            stats["exits"].extend(final_info["exit_reached"][done].tolist())
+            if config.get("junction_privileged_teacher"):
+                stats.setdefault("junction_episodes", deque(maxlen=32)).extend(zip(
+                    final_info["junction_start"][done].tolist(),
+                    (final_info["keys_picked"][done] > 0).tolist(),
+                    (final_info["locked_opened"][done] > 0).tolist(),
+                    final_info["exit_reached"][done].tolist(), strict=True))
             if "cells" in stats:
-                stats["cells"].extend(info["final_info"]["cells_visited"][done].tolist())
+                stats["cells"].extend(final_info["cells_visited"][done].tolist())
             stats["returns"][done] = 0
         starts = next_starts
         state = state.reset_where(starts)
@@ -336,6 +381,8 @@ def collect(envs, model, obs, info, state, starts, config, device, stats):
             batch["auxiliary_targets"] = tensor(batch["auxiliary_targets"], device)
     batch["states"] = SpatialState(*(torch.stack(field) for field in zip(*states)))
     gae = torch.zeros_like(next_value)
+    if imitate_success:
+        success = torch.zeros_like(next_value)
     advantages = torch.empty_like(batch["values"])
     gamma = config["gamma"]
     for step in reversed(range(config["rollout_steps"])):
@@ -343,6 +390,9 @@ def collect(envs, model, obs, info, state, starts, config, device, stats):
         delta = (batch["rewards"][step] + gamma * (next_value * continues + batch["timeouts"][step])
                  - batch["values"][step])
         gae = delta + gamma * config["gae_lambda"] * continues * gae
+        if imitate_success:
+            success = torch.maximum(batch["junction_success"][step], .97 * continues * success)
+            batch["junction_success"][step] = success
         advantages[step] = gae
         next_value = batch["values"][step]
     batch["returns"] = advantages + batch["values"]
@@ -371,7 +421,7 @@ def ppo_update(model, optimizer, batch, config, device, *, scaler=None, kl_weigh
                                    forward_logits_dtype=str(logits.dtype), grad_scaler=scaler is not None)
             actions = batch["actions"][index]
             if model.categorical:
-                masked = mask_use(logits, batch["prev_used"][index])
+                masked = mask_use(logits.float() / config.get("rollout_policy_temperature", 1.0), batch["prev_used"][index])
                 policy = torch.distributions.Categorical(logits=masked, validate_args=False)
                 log_prob = policy.log_prob(actions)
                 entropy = policy.entropy().mean()
@@ -389,6 +439,18 @@ def ppo_update(model, optimizer, batch, config, device, *, scaler=None, kl_weigh
             auxiliary_loss = (ray_error * valid).sum() / valid.sum().clamp_min(1)
             loss = actor_loss + 0.5 * critic_loss - config["entropy_weight"] * entropy
             loss = loss + config["ray_loss_weight"] * auxiliary_loss
+            if config.get("junction_hint_loss"):
+                # Teach the recurrent representation to predict the training
+                # waypoint using the same observations it sees at inference.
+                target = (privileged[..., -4:].clamp(-1, 1) + 1) * .5
+                hint_error = (predictions[..., :4].float() - target).square().mean(-1)
+                keycard = valid & (batch["tier"][index] == TIERS.index("tier3_keycard")) & (privileged[..., -2] > 0)
+                if "junction_observable_hint" in batch:
+                    keycard &= batch["junction_observable_hint"][index]
+                loss = loss + config["junction_hint_loss"] * (hint_error * keycard).sum() / keycard.sum().clamp_min(1)
+            if "junction_success" in batch:
+                credit = batch["junction_success"][index]
+                loss = loss - config["junction_success_imitation"] * (credit * log_prob).sum() / credit.sum().clamp_min(1)
             if "auxiliary_targets" in batch:
                 yaw, lock = outputs[3:]
                 expected_yaw, sighted, forward, right = batch["auxiliary_targets"][index].unbind(-1)

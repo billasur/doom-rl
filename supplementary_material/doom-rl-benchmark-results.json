@@ -1,0 +1,297 @@
+{
+  "schema_version": 1,
+  "title": "DOOM RL keycard recovery pilot",
+  "checkpoint": {
+    "id": "s18_g025",
+    "sha256": "609e1eb0cc83c613344ad4b3032df9ebd582aa5f9333d3760e90db641634f7c3",
+    "size_bytes": 5581387,
+    "base_release": "Extra 13",
+    "training_run_seed": 1009343,
+    "last_training_segment_environment_steps": 285376
+  },
+  "evaluation": {
+    "engine": "ViZDoom",
+    "scope": "Procedural keycard benchmark",
+    "primary_panel": "held_out_2",
+    "ticks_per_second": 35,
+    "ticks_per_decision": 4,
+    "variants": [
+      "open",
+      "mirror_open"
+    ],
+    "dead_end_available_in_both_variants": true,
+    "repeats_per_layout_and_variant": 5,
+    "standard_episode_ticks": 2100,
+    "clear_definition": "Key pickup followed by a locked-door unlock and a successful exit."
+  },
+  "panels": {
+    "development": {
+      "role": "development",
+      "episode_ticks": 2100,
+      "episode_seconds": 60.0,
+      "layouts": [
+        982102,
+        982105,
+        982106,
+        982107,
+        982112
+      ],
+      "metrics": {
+        "trials": 50,
+        "key_pickups": 31,
+        "returns_from_key_branch": 31,
+        "lock_approaches_with_key": 15,
+        "dead_end_entries_with_key": 13,
+        "unlocks": 13,
+        "completed_exits": 9,
+        "ordered_clears": 9,
+        "clear_rate": 0.18,
+        "median_clear_decisions": 265
+      },
+      "by_variant": {
+        "open": {
+          "trials": 25,
+          "key_pickups": 15,
+          "returns_from_key_branch": 15,
+          "lock_approaches_with_key": 8,
+          "dead_end_entries_with_key": 4,
+          "unlocks": 7,
+          "completed_exits": 5,
+          "ordered_clears": 5,
+          "clear_rate": 0.2,
+          "median_clear_decisions": 263
+        },
+        "mirror_open": {
+          "trials": 25,
+          "key_pickups": 16,
+          "returns_from_key_branch": 16,
+          "lock_approaches_with_key": 7,
+          "dead_end_entries_with_key": 9,
+          "unlocks": 6,
+          "completed_exits": 4,
+          "ordered_clears": 4,
+          "clear_rate": 0.16,
+          "median_clear_decisions": 401.0
+        }
+      },
+      "source_file": "orchestrator/results/keycard_fleet/junction_fleet_20261201/s18_g025/fused_development.json",
+      "source_sha256": "7e5ba9ecc301a801d1b65d37c88c278929bcb6304796fd76d5d454d68785b44f"
+    },
+    "held_out_1": {
+      "role": "held_out",
+      "episode_ticks": 2100,
+      "episode_seconds": 60.0,
+      "layouts": [
+        998100,
+        998101,
+        998104,
+        998107,
+        998109
+      ],
+      "metrics": {
+        "trials": 50,
+        "key_pickups": 24,
+        "returns_from_key_branch": 23,
+        "lock_approaches_with_key": 14,
+        "dead_end_entries_with_key": 8,
+        "unlocks": 13,
+        "completed_exits": 12,
+        "ordered_clears": 12,
+        "clear_rate": 0.24,
+        "median_clear_decisions": 336.0
+      },
+      "by_variant": {
+        "open": {
+          "trials": 25,
+          "key_pickups": 10,
+          "returns_from_key_branch": 9,
+          "lock_approaches_with_key": 7,
+          "dead_end_entries_with_key": 2,
+          "unlocks": 6,
+          "completed_exits": 5,
+          "ordered_clears": 5,
+          "clear_rate": 0.2,
+          "median_clear_decisions": 288
+        },
+        "mirror_open": {
+          "trials": 25,
+          "key_pickups": 14,
+          "returns_from_key_branch": 14,
+          "lock_approaches_with_key": 7,
+          "dead_end_entries_with_key": 6,
+          "unlocks": 7,
+          "completed_exits": 7,
+          "ordered_clears": 7,
+          "clear_rate": 0.28,
+          "median_clear_decisions": 417
+        }
+      },
+      "source_file": "orchestrator/results/keycard_fleet/junction_fleet_20261201/s18_g025/fused_diagnostic.json",
+      "source_sha256": "679d9a6325631a07e5b3fb7ec8d20d07f54db49b385cdaa0484a0d103cfe459d"
+    },
+    "held_out_2": {
+      "role": "held_out",
+      "episode_ticks": 2100,
+      "episode_seconds": 60.0,
+      "layouts": [
+        1007000,
+        1007001,
+        1007003,
+        1007004,
+        1007005
+      ],
+      "metrics": {
+        "trials": 50,
+        "key_pickups": 40,
+        "returns_from_key_branch": 40,
+        "lock_approaches_with_key": 22,
+        "dead_end_entries_with_key": 14,
+        "unlocks": 21,
+        "completed_exits": 21,
+        "ordered_clears": 21,
+        "clear_rate": 0.42,
+        "median_clear_decisions": 277
+      },
+      "by_variant": {
+        "open": {
+          "trials": 25,
+          "key_pickups": 21,
+          "returns_from_key_branch": 21,
+          "lock_approaches_with_key": 12,
+          "dead_end_entries_with_key": 8,
+          "unlocks": 12,
+          "completed_exits": 12,
+          "ordered_clears": 12,
+          "clear_rate": 0.48,
+          "median_clear_decisions": 254.5
+        },
+        "mirror_open": {
+          "trials": 25,
+          "key_pickups": 19,
+          "returns_from_key_branch": 19,
+          "lock_approaches_with_key": 10,
+          "dead_end_entries_with_key": 6,
+          "unlocks": 9,
+          "completed_exits": 9,
+          "ordered_clears": 9,
+          "clear_rate": 0.36,
+          "median_clear_decisions": 416
+        }
+      },
+      "source_file": "orchestrator/results/keycard_fleet/junction_fleet_20261201/s18_g025/extra_unseen.json",
+      "source_sha256": "ba62e11f3ba53c7bbd4d802fc046982988d10d98cb7344c7efae0041372a1f85"
+    },
+    "held_out_2_extended": {
+      "role": "time_limit_diagnostic",
+      "episode_ticks": 4200,
+      "episode_seconds": 120.0,
+      "layouts": [
+        1007000,
+        1007001,
+        1007003,
+        1007004,
+        1007005
+      ],
+      "metrics": {
+        "trials": 50,
+        "key_pickups": 45,
+        "returns_from_key_branch": 44,
+        "lock_approaches_with_key": 38,
+        "dead_end_entries_with_key": 20,
+        "unlocks": 38,
+        "completed_exits": 38,
+        "ordered_clears": 38,
+        "clear_rate": 0.76,
+        "median_clear_decisions": 507.0
+      },
+      "by_variant": {
+        "open": {
+          "trials": 25,
+          "key_pickups": 23,
+          "returns_from_key_branch": 22,
+          "lock_approaches_with_key": 19,
+          "dead_end_entries_with_key": 9,
+          "unlocks": 19,
+          "completed_exits": 19,
+          "ordered_clears": 19,
+          "clear_rate": 0.76,
+          "median_clear_decisions": 307
+        },
+        "mirror_open": {
+          "trials": 25,
+          "key_pickups": 22,
+          "returns_from_key_branch": 22,
+          "lock_approaches_with_key": 19,
+          "dead_end_entries_with_key": 11,
+          "unlocks": 19,
+          "completed_exits": 19,
+          "ordered_clears": 19,
+          "clear_rate": 0.76,
+          "median_clear_decisions": 561
+        }
+      },
+      "source_file": "orchestrator/results/keycard_fleet/junction_fleet_20261201/s18_g025/extra_unseen_extended.json",
+      "source_sha256": "faad5da04f9073a9d00f00feac3760119c0f715060387dcb4099c03b994c89d6"
+    }
+  },
+  "paired_time_limit_diagnostic": {
+    "standard_panel": "held_out_2",
+    "extended_panel": "held_out_2_extended",
+    "matched_trials": 50,
+    "clear_at_both_limits": 21,
+    "clear_only_at_extended_limit": 17,
+    "clear_only_at_standard_limit": 0,
+    "clear_at_neither_limit": 12
+  },
+  "post_pickup_diagnostic": {
+    "panel": "held_out_2",
+    "post_pickup_timeouts": 19,
+    "timeouts_with_lock_visible_after_pickup": 15,
+    "timeouts_with_lock_within_96_map_units_after_pickup": 1,
+    "source_file": "orchestrator/results/keycard_fleet/junction_fleet_20261201/incumbent_lock_visibility.json",
+    "source_sha256": "cd779bc2eb4dc3fb5b82889f2cb9789e7689051f57cf9580508de88f89672b43"
+  },
+  "demo": {
+    "file": "doom-rl-gameplay-demo.mp4",
+    "panel": "held_out_2",
+    "selected_success": true,
+    "layout": 1007000,
+    "variant": "open",
+    "seed": 1918768503,
+    "completed_at_decision": 389,
+    "game_time_seconds": 44.457142857142856,
+    "replay_position_checks": 389,
+    "milestone_decisions": {
+      "key_pickup": 76,
+      "dead_end_with_key": 120,
+      "dead_end_departure": 200,
+      "unlock": 375
+    }
+  },
+  "episode_data": {
+    "file": "doom-rl-evaluation-episodes.jsonl",
+    "sha256": "398daa33ee5f15470daf79dcde930ace0a17f36d75cc5d0f39471dca95335a8c",
+    "rows": 200,
+    "standard_limit_rows": 150,
+    "extended_limit_rows": 50,
+    "unique_layout_variant_seed_trials": 150,
+    "trial_key_fields": [
+      "checkpoint",
+      "panel",
+      "layout",
+      "variant",
+      "seed"
+    ],
+    "fields": {
+      "steps": "Number of policy decisions before the episode ended.",
+      "event_fields": "First 1-based decision for an observed event. Absent fields indicate the event was not observed.",
+      "routing": "Matching instrumentation for held_out_2, grouped by episode phase.",
+      "demo_episode": "True for the one successful held_out_2 trial shown in the gameplay recording."
+    }
+  },
+  "interpretation": {
+    "held_out_panels": "The two held-out panels use different layouts. Their clear rates describe those panels.",
+    "extended_panel": "Pairs the same 50 layout, variant, and seed combinations at twice the standard time limit.",
+    "competition_context": "The published project brief and code archive cover the original Extra 13 competition release."
+  }
+}

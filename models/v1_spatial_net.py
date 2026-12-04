@@ -29,7 +29,9 @@ USE_ACTIONS = (11, 12)
 CATEGORICAL_HISTORY_SIZE = ACTION_COUNT + 1
 DEPTH_ROWS, DEPTH_COLUMNS = 8, 32
 DEPTH_SIZE = DEPTH_ROWS * DEPTH_COLUMNS
-OPTIONAL_MODULES = ("yaw_correction", "lock_head", "actor_history", "depth_encoder", "depth_projection", "visit_bias")
+LOCKED_RAY_TYPE = 3
+OPTIONAL_MODULES = ("yaw_correction", "lock_head", "actor_history", "depth_encoder", "depth_projection", "visit_bias",
+                    "lock_adapter")
 _SCAN_SHIFTS = (np.arange(RAYS)[None, :] + np.arange(-8, 9)[:, None]) % RAYS
 
 
@@ -130,6 +132,7 @@ def checkpoint_features(weights):
         "categorical": weights["actor.weight"].shape[0] == ACTION_COUNT,
         "depth": "depth_projection.weight" in weights,
         "visits": "visit_bias.weight" in weights,
+        "lock_adapter": "lock_adapter.0.weight" in weights,
     }
 
 
@@ -160,7 +163,7 @@ class SpatialActorCritic(nn.Module):
     privileged_size = 18
 
     def __init__(self, observation_space, action_space, *, pose_aux=False, action_history=False,
-                 depth=False, visits=False, categorical=False, reset_visit_on_key=False):
+                 depth=False, visits=False, categorical=False, reset_visit_on_key=False, lock_adapter=False):
         super().__init__()
         self.reset_visit_on_key = reset_visit_on_key
         if reset_visit_on_key:
@@ -225,6 +228,11 @@ class SpatialActorCritic(nn.Module):
         if visits:
             self.visit_bias = nn.Linear(1, actions, bias=False)
             nn.init.zeros_(self.visit_bias.weight)
+        self.lock_adapter = None
+        if lock_adapter:
+            self.lock_adapter = nn.Sequential(nn.Linear(RAYS + 2, 64), nn.SiLU(), nn.Linear(64, actions))
+            nn.init.zeros_(self.lock_adapter[-1].weight)
+            nn.init.zeros_(self.lock_adapter[-1].bias)
 
     def initial_state(self, reference):
         batch = reference.shape[0]
@@ -308,6 +316,16 @@ class SpatialActorCritic(nn.Module):
             logits = logits + self.visit_bias(history[..., offset:offset + 1])
         return logits
 
+    def apply_lock_adapter(self, logits, telemetry):
+        if self.lock_adapter is None:
+            return logits
+        visible = telemetry[..., RAYS:2 * RAYS] == LOCKED_RAY_TYPE
+        key_held = telemetry[..., TELEMETRY_SIZE - 9:TELEMETRY_SIZE - 3].bool().any(-1)
+        velocity = (telemetry[..., TELEMETRY_SIZE - 3:TELEMETRY_SIZE - 1] / 32).clamp(-1, 1)
+        closeness = (1 - telemetry[..., :RAYS].clamp(0, 1)) * visible
+        correction = self.lock_adapter(torch.cat((closeness, velocity), dim=-1))
+        return logits + correction * (key_held & visible.any(-1))[..., None]
+
     def recurrent(self, encoded, state, privileged=None, predict_rays=False, history=None):
         fused, context, scan, projected, velocity = encoded
         grid = self.advance_grid(state, self.estimate_yaw(state.scan, scan), projected, velocity, scan)
@@ -352,12 +370,14 @@ class SpatialActorCritic(nn.Module):
             hiddens.append(hidden)
         hidden = torch.stack(hiddens)
         values = self.critic(torch.cat((hidden, privileged), dim=-1)).squeeze(-1)
-        outputs = self.actor_logits(hidden, telemetry[..., TELEMETRY_SIZE:]), values, self.next_ray(hidden)
+        logits = self.apply_lock_adapter(self.actor_logits(hidden, telemetry[..., TELEMETRY_SIZE:]), telemetry)
+        outputs = logits, values, self.next_ray(hidden)
         if predict_pose:
             return (*outputs, torch.stack(yaws), self.lock_head(hidden))
         return outputs
 
     def forward(self, telemetry, state=None, privileged=None, predict_rays=False):
         state = self.initial_state(telemetry) if state is None else state
-        return self.recurrent(self.encode(telemetry), state, privileged, predict_rays,
-                              telemetry[..., TELEMETRY_SIZE:])
+        logits, value, rays, following = self.recurrent(self.encode(telemetry), state, privileged, predict_rays,
+                                                         telemetry[..., TELEMETRY_SIZE:])
+        return self.apply_lock_adapter(logits, telemetry), value, rays, following

@@ -3,7 +3,7 @@
 ## Environment
 - OS: macOS Apple Silicon (M3). Homebrew is NOT installed. Do not run `brew`.
 - Always execute Python with `.venv/bin/python`. Do not create new virtualenvs.
-- Never use `mps` for training or inference. Always default to `cpu` locally; `DoomAgent` must still respect the `device` argument passed to `__init__`.
+- Never use `mps`. Use `cpu` for local inference, replays, and validation. `DoomAgent` must still respect the `device` argument passed to `__init__`.
 - Guard all multiprocessing / `AsyncVectorEnv` code with `if __name__ == "__main__":` (macOS uses `spawn`).
 
 ## Competition Hard Constraints
@@ -17,7 +17,8 @@
 - After any change to `submission/` or `models/`, run `.venv/bin/python validate.py` and confirm exit code 0.
 
 ## Cloud routing
-- Modal runs T4/L4 GPU RL and gated L4 distillation. `doom-rl-vol-v2` is the source of truth for maps, checkpoint exports, and job status.
-- E2B runs multi-seed evaluation, temperature sweeps, and CPU ablations below 45 minutes. `tools/e2b_fanout.py` runs at most ten sandbox jobs at once and reserves time for artifact upload by minute 52.
-- Daytona hosts the persistent coordinator and the Linux one-thread validator. A coordinator must confirm Modal connectivity before a gated GPU generation starts.
+- Run all training on E2B, including PPO, fine-tuning, distillation, and training smoke tests. Never train on the MacBook. If E2B is unavailable, report the blocker and keep training paused.
+- E2B also runs multi-seed evaluation, temperature sweeps, and CPU ablations below 45 minutes. `tools/e2b_fanout.py` runs at most ten sandbox jobs at once and reserves time for artifact upload by minute 52.
+- Modal's `doom-rl-vol-v2` is the source of truth for maps, checkpoint exports, and job status.
+- Daytona hosts the persistent coordinator and the Linux one-thread validator.
 - Use runtime credentials from the local environment or active Modal profile. Keep dotenv files and credentials out of Git, archives, and template images.

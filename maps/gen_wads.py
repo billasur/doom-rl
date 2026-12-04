@@ -55,13 +55,16 @@ def layout(tier, rng):
     return rooms, edges, 0, 4, 2, None
 
 
-def textmap(tier, seed, *, combat_warmup=False, reverse_stage=None, combat_drill=None, monster_density=1.0):
+def textmap(tier, seed, *, combat_warmup=False, reverse_stage=None, combat_drill=None, monster_density=1.0,
+            key_room_door=None):
     if (combat_warmup or combat_drill) and tier != 3:
         raise ValueError("Combat drills are defined for Tier 4")
-    if reverse_stage is not None and (tier != 2 or reverse_stage not in ("lock", "branch")):
+    if reverse_stage is not None and (tier != 2 or reverse_stage not in ("lock", "branch", "room", "junction", "dead_end")):
         raise ValueError("Reverse starts are defined for Tier 3")
     rng = random.Random(seed)
     rooms, edges, spawn_room, exit_room, key_room, junction = layout(tier, rng)
+    if reverse_stage == "dead_end" and len(rooms) != 6:
+        raise ValueError("A dead-end start requires a keycard layout with an extra branch")
     rotation = rng.randrange(4)
     centers = []
     for x, y in rooms:
@@ -107,6 +110,8 @@ def textmap(tier, seed, *, combat_warmup=False, reverse_stage=None, combat_drill
         passage = [(ax + dx * i, ay + dy * i) for i in range(1, 6) if (ax + dx * i, ay + dy * i) not in tiles]
         locked = key_room is not None and end == exit_room
         planned_door = locked or tier == 1 or rng.random() < 0.65
+        if end == key_room and key_room_door is not None:
+            planned_door = key_room_door
         needs_regular_door = tier == 3 and end == len(rooms) - 1 and 0 not in doors.values()
         if (planned_door or needs_regular_door
                 or ((combat_warmup or combat_drill) and start == spawn_room)
@@ -146,7 +151,21 @@ def textmap(tier, seed, *, combat_warmup=False, reverse_stage=None, combat_drill
         dx, dy = rng.choice(DIRECTIONS)
         nearby_key = (spawn[0] + dx, spawn[1] + dy)
         spawn_angle = DIRECTIONS.index((dx, dy)) * 90
-    place(1, spawn, spawn_angle)
+    elif reverse_stage == "junction":
+        approach_room = next(start for start, end in edges if end == key_room)
+        ax, ay = centers[approach_room]
+        bx, by = centers[key_room]
+        dx, dy = (bx - ax) // 6, (by - ay) // 6
+        spawn = next((ax + dx * step, ay + dy * step) for step in range(2, -1, -1)
+                     if (ax + dx * step, ay + dy * step) in room_tiles[approach_room])
+        practice_rng = random.Random(seed + 1297)
+        spawn_angle = (DIRECTIONS.index((-dx, -dy)) * 90 + practice_rng.choice((-24, 0, 24))) % 360
+    elif reverse_stage == "dead_end":
+        practice_rng = random.Random(seed + 8377)
+        spawn = practice_rng.choice(room_tiles[5])
+        spawn_angle = practice_rng.randrange(8) * 45
+    if reverse_stage != "room":
+        place(1, spawn, spawn_angle)
     # A corner tile stays clear of corridor connections and is reachable on two sides.
     exit_cell = rng.choice([cell for cell in room_tiles[exit_room]
                             if cell[0] != centers[exit_room][0] and cell[1] != centers[exit_room][1]])
@@ -154,8 +173,17 @@ def textmap(tier, seed, *, combat_warmup=False, reverse_stage=None, combat_drill
     tiles[exit_cell] = exit_sector
     used.add(exit_cell)
     if key_room is not None:
-        key_cell = spawn if reverse_stage == "lock" else nearby_key if reverse_stage == "branch" else rng.choice(room_tiles[key_room])
+        if reverse_stage in ("lock", "junction", "dead_end"):
+            key_cell = spawn
+        elif reverse_stage == "branch":
+            key_cell = nearby_key
+        else:
+            key_cell = rng.choice(room_tiles[key_room])
         place(key_type, key_cell, 0, key_offset if reverse_stage == "lock" else (0, 0))
+    if reverse_stage == "room":
+        starts = [cell for cell in room_tiles[key_room] if cell != key_cell]
+        practice_rng = random.Random(seed + 7921)
+        place(1, practice_rng.choice(starts), spawn_angle)
 
     outside_spawn = [cell for index, cells in enumerate(room_tiles) if index != spawn_room for cell in cells]
     all_cells = [cell for cells in room_tiles for cell in cells]

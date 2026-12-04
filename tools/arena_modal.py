@@ -5,6 +5,7 @@ import subprocess
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import nullcontext
 
 import modal
 from arena_referee import ARENA,write_json
@@ -109,9 +110,10 @@ def verify_backup(report):
     verify_certified_role(roles["overall"], backup)
 
 
-def launch_slot2(report,ranking,fork):
+def launch_slot2(report,ranking,fork,*,reservation=None):
     ARENA.mkdir(parents=True,exist_ok=True)
-    with (ARENA/".slot2.lock").open("w") as lock:
+    guard=(ARENA/".slot2.lock").open("a") if reservation is None else nullcontext(reservation)
+    with guard as lock:
         fcntl.flock(lock,fcntl.LOCK_EX)
         existing=read("runs/championship/slot2_call.json")
         if existing and existing.get("id"):
@@ -133,9 +135,14 @@ def launch_slot2(report,ranking,fork):
         if not budget["funded"]:
             write_json(record,authorization)
             raise ValueError("Commute worst-case compute exceeds available credit or the $5.25 cap")
-        sandbox=provision()
-        execute(sandbox,"modal volume ls doom-rl-vol-v2 >/dev/null",timeout=45)
-        authorization.update(authorized=True,daytona_modal_connected=True)
+        if fork.get("cross_team") and fork.get("connectivity_owner")=="modal_coordinator":
+            authorization.update(authorized=True,daytona_modal_connected=False,connectivity_owner="modal_coordinator",
+                                 before_gpu="read volume and SHA-256 verify all three expert exports",
+                                 daytona_gate_p99_ms=fork["certificate"]["daytona_p99_ms"])
+        else:
+            sandbox=provision()
+            execute(sandbox,"modal volume ls doom-rl-vol-v2 >/dev/null",timeout=45)
+            authorization.update(authorized=True,daytona_modal_connected=True)
         write_json(record,authorization)
         publish(record,"arena/slot2_authorization.json")
         return slot2(ranking, fusion=report['fusion'], fork=fork)

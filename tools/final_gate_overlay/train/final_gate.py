@@ -67,10 +67,23 @@ def collectors(args, model):
         mix.update(freedoom=.65 * args.real_share, obsidian=.35 * args.real_share,
                    combat=rest, procedural=rest, tier4=rest, tier3=args.keycard_share)
     rewards = dict(key_pickup=10., locked_open=args.lock_reward, exit=20., damage_dealt=.03, kill=2.5)
+    reverse_maps = None
+    if args.branch_drills is not None:
+        branch = tuple(sorted(args.branch_drills.resolve().glob("*.wad")))
+        if not branch:
+            raise ValueError("Expected branch drill WADs in --branch-drills")
+        reverse_maps = {"branch": branch}
+        mix["keycard"] = mix["tier3"] * args.branch_drill_fraction
+        mix["tier3"] -= mix["keycard"]
     worker = partial(CrossCurriculum, maps, (0, 1, 0, 0), args.episode_ticks, reward_settings=rewards,
                      tier4_sources=sources, generalist_sources=sources, reward_mode="v2_generalist",
                      source_names=("procedural", "freedoom", "obsidian"), fusion_episode_mix=mix,
-                     balanced_episode_mix=args.keycard_share is None, freedoom_random_start=True, categorical=True,
+                     balanced_episode_mix=args.keycard_share is None and reverse_maps is None,
+                     freedoom_random_start=True, categorical=True, reverse_maps=reverse_maps,
+                     tier3_reward=dict(locked_progress=args.lock_approach_reward, exit_progress=args.post_lock_exit_reward),
+                     procedural_tier4_reward=(
+                         dict(damage=.05, death=8., opening_kill=1.5) if args.tier4_survival else None
+                     ),
                      depth=True, visits=model.visits, label_teacher_domains=True)
     return gym.vector.AsyncVectorEnv([worker] * args.workers, context="spawn", worker=isolated_vizdoom_worker,
                                     autoreset_mode=gym.vector.AutoresetMode.SAME_STEP)
@@ -96,7 +109,8 @@ def route_targets(packed, domains, home_count, rgb_expert=True):
 
 
 def distributions(model, packed, expert_probs, scores, option=None):
-    routes = Categorical(logits=scores / model.routing_temperature)
+    route_temperature = getattr(model, "training_route_temperature", model.routing_temperature)
+    routes = Categorical(logits=scores / route_temperature)
     if model.mode == "hard":
         option = routes.sample() if option is None else option
         action_probs = expert_probs[torch.arange(len(option), device=option.device), option]
@@ -105,7 +119,8 @@ def distributions(model, packed, expert_probs, scores, option=None):
         action_probs = (routes.probs[..., None] * expert_probs).sum(-2)
         option = torch.zeros(len(scores), dtype=torch.long, device=scores.device)
         option_log_prob = torch.zeros_like(scores[..., 0])
-    return Categorical(logits=model.action_logits(action_probs, packed)), routes, option, option_log_prob
+    action_temperature = getattr(model, "training_action_temperature", 1.0)
+    return Categorical(logits=model.action_logits(action_probs, packed) / action_temperature), routes, option, option_log_prob
 
 
 @torch.no_grad()
@@ -158,7 +173,8 @@ def update(model, optimizer, batch, aux_weight, anchor=None, anchor_weight=0.):
     if anchor is not None:
         with torch.no_grad():
             anchor_scores = anchor.gate_outputs(batch["packed"], batch["context"])[0]
-            anchor_probs = (anchor_scores / anchor.routing_temperature).softmax(-1)
+            route_temperature = getattr(anchor, "training_route_temperature", anchor.routing_temperature)
+            anchor_probs = (anchor_scores / route_temperature).softmax(-1)
     for _ in range(3):
         for indices in torch.randperm(size, device=device).split(128):
             row = {key: value[indices] for key, value in batch.items()}
@@ -279,6 +295,11 @@ def main():
     parser.add_argument("--keycard-share", type=float)
     parser.add_argument("--real-share", type=float)
     parser.add_argument("--lock-reward", type=float, default=15.)
+    parser.add_argument("--branch-drills", type=Path, help="Training-only post-pickup branch drills")
+    parser.add_argument("--branch-drill-fraction", type=float, default=.4, help="Share of Tier 3 episodes using drills")
+    parser.add_argument("--lock-approach-reward", type=float, default=0.)
+    parser.add_argument("--post-lock-exit-reward", type=float, default=0.)
+    parser.add_argument("--tier4-survival", action="store_true", help="Penalize damage and reward opening kills on procedural Tier 4")
     parser.add_argument("--maps", type=Path)
     parser.add_argument("--obsidian-train", type=Path)
     parser.add_argument("--obsidian-count", type=int, default=100)
@@ -306,6 +327,9 @@ def main():
         parser.error("Invalid polish mix or anchor coefficients")
     if args.real_share is not None and (args.keycard_share is None or not 0 < args.real_share < 1 - args.keycard_share):
         parser.error("--real-share requires a positive keycard share and room for other domains")
+    if (not 0 < args.branch_drill_fraction < 1
+            or not all(0 <= reward < float("inf") for reward in (args.lock_approach_reward, args.post_lock_exit_reward))):
+        parser.error("Invalid branch drill share or progression reward")
     train(args)
 
 

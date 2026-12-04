@@ -27,12 +27,17 @@ ROOT = Path(__file__).resolve().parents[1]
 if __name__ == "__main__":
     sys.path.insert(0, str(ROOT))
 
-from models.v1_spatial_net import SpatialActorCritic, SpatialState, checkpoint_features, load_spatial_weights, mask_use
+from models.v1_spatial_net import (
+    TELEMETRY_SIZE, SpatialActorCritic, SpatialState, checkpoint_features, load_spatial_weights, mask_use,
+)
 from maps.gen_wads import textmap, write_udmf_pack
 from maps.micro_drills import lock_drill
 from maps.pool import FREEDOOM_TRAIN, V2_FREEDOOM_TRAIN, freedoom_wad, obsidian_corridors, obsidian_maps
 from train.batched_rollout import BatchedRolloutPolicy
 from train.fusion import guided_kl_weight
+from train.keycard_junction import (
+    JUNCTION_STARTS, InferredJunctionPolicy, JunctionCurriculum, PrivilegedJunctionPolicy, observable_coach_steps,
+)
 from train.checkpoint_eval import SPECIALIST_TIERS, CheckpointEval
 from train.train_v1 import TIERS, CurriculumEnv, collect, isolated_vizdoom_worker, ppo_update, precision, tensor
 
@@ -97,17 +102,19 @@ def restore_adam(optimizer, snapshot, learning_rate, *, added_features=False):
     return True
 
 
-def load_initial(path, model, optimizer, moments, learning_rate, *, select_best=False, scaler=None):
+def load_initial(path, model, optimizer, moments, learning_rate, *, select_best=False, scaler=None, restore_rng=True):
     payload = torch.load(path, map_location="cpu", weights_only=True)
+    additional = ({name: value for name, value in model.state_dict().items() if name.startswith("waypoint_policy.")}
+                  if isinstance(model, InferredJunctionPolicy) else {})
     if "model" not in payload:
         if select_best:
             raise ValueError("--resume-best expects a full state.pt checkpoint")
-        load_spatial_weights(model, payload, allow_new=True)
+        load_spatial_weights(model, {**additional, **payload}, allow_new=True)
         return {}, dict(mode="weights_only", optimizer_restored=False, normalizer_count=0)
     selected = payload.get("best_model") if select_best else None
     weights = selected if selected is not None else payload["model"]
     added_features = set(model.state_dict()) > set(weights)
-    load_spatial_weights(model, weights, allow_new=True)
+    load_spatial_weights(model, {**additional, **weights}, allow_new=True)
     saved_moments = payload["obs_normalizer"]
     if saved_moments["count"] < 0:
         raise ValueError("Checkpoint observation count must be nonnegative")
@@ -126,7 +133,7 @@ def load_initial(path, model, optimizer, moments, learning_rate, *, select_best=
     restored = restore_adam(optimizer, optimizer_state, learning_rate, added_features=added_features)
     if restored and selected is None and scaler is not None and payload.get("scaler") is not None:
         scaler.load_state_dict(payload["scaler"])
-    if not select_best and "rng" in payload:
+    if restore_rng and not select_best and "rng" in payload:
         torch.set_rng_state(payload["rng"])
     return payload, dict(mode="best_model_with_state" if selected is not None else "full_state",
                          optimizer_restored=restored, expanded_policy=added_features,
@@ -181,7 +188,8 @@ def distill(teachers, states, priors, batch, device, config):
         for tick, (observation, privileged, starts) in enumerate(zip(batch["obs"], batch["privileged"], batch["starts"])):
             state = teacher.initial_state(observation) if state is None else state.reset_where(starts)
             with precision(device, config):
-                logits, value, _, state = teacher(observation, state, None if guided else privileged)
+                hint = privileged if isinstance(teacher, PrivilegedJunctionPolicy) or not guided else None
+                logits, value, _, state = teacher(observation, state, hint)
             probs.append(mask_use(logits.float() / temperatures[index], batch["prev_used"][tick]).softmax(-1) if teacher.categorical
                          else logits.float().sigmoid())
             if not guided:
@@ -198,6 +206,11 @@ def distill(teachers, states, priors, batch, device, config):
         weights = priors[:, domains]
         postkey = torch.as_tensor(config["teacher_postkey_evidence"], dtype=torch.bool, device=device)
         qualified = ~batch["teacher_key_held"] | postkey[:, domains]
+        if config.get("junction_visible_coaching"):
+            visible = observable_coach_steps(batch["obs"], batch["privileged"], batch["teacher_key_held"])
+            for index, teacher in enumerate(teachers):
+                if isinstance(teacher, PrivilegedJunctionPolicy):
+                    qualified[index] &= visible
         repeated_mistake = (predictions.argmax(-1) == batch["actions"]) & batch["teacher_bad_transition"]
         eligible_before_action = (weights > 0) & qualified
         weights = weights.masked_fill(~qualified | repeated_mistake, 0)
@@ -274,17 +287,57 @@ def train(args, config, started):
         combat_maps = tuple((pack, f"MAP{index:02}") for index in range(1, 25))
     reverse_maps = {}
     for stage, offset in (("lock", 21000), ("branch", 22000), ("micro_lock", 35000)):
-        if any(item.get("reverse_stage") == stage for item in stages) or (drill_prob and stage in ("micro_lock", "branch")):
+        at_lock = stage == "lock" and (episode_mix or {}).get("keycard_lock")
+        if (any(item.get("reverse_stage") == stage for item in stages) or
+                (drill_prob and stage in ("micro_lock", "branch")) or at_lock):
             pack = args.out_dir / f"tier3_{stage}.wad"
             maps_for_stage = (lock_drill(seed) if stage == "micro_lock" else textmap(2, seed, reverse_stage=stage)
                               for seed in range(offset, offset + 24))
             write_udmf_pack(pack, maps_for_stage)
             reverse_maps[stage] = tuple((pack, f"MAP{index:02}") for index in range(1, 25))
+    if config.get("junction_drills"):
+        pattern = "*_dead_end_*.wad" if config.get("junction_open_pickup_only") else "*.wad"
+        drills = tuple(sorted(Path(config["junction_drills"]).glob(pattern)))
+        if not drills:
+            raise ValueError("No WADs supplied in junction_drills")
+        reverse_maps["branch"] = drills
+    if (episode_mix or {}).get("keycard_room"):
+        rooms = tuple(sorted(Path(config["key_room_drills"]).glob("*.wad")))
+        if not rooms:
+            raise ValueError("No WADs supplied in key_room_drills")
+        reverse_maps["room"] = rooms
+    if (episode_mix or {}).get("keycard_junction"):
+        junctions = tuple(sorted(Path(config["junction_start_drills"]).glob("*.wad")))
+        if not junctions:
+            raise ValueError("No WADs supplied in junction_start_drills")
+        reverse_maps["junction"] = junctions
+    if (episode_mix or {}).get("keycard_dead_end"):
+        dead_ends = tuple(sorted(Path(config["dead_end_drills"]).glob("*.wad")))
+        if not dead_ends:
+            raise ValueError("No WADs supplied in dead_end_drills")
+        reverse_maps["dead_end"] = dead_ends
     if config.get("fresh_keycard_layouts"):
         pack = args.out_dir / "tier3_full.wad"
         write_udmf_pack(pack, (textmap(2, seed) for seed in range(45000, 45048)))
         maps[2] = tuple((pack, f"MAP{index:02}") for index in range(1, 49))
-    worker = partial(CurriculumEnv, maps, stages[0]["weights"], config["episode_ticks"],
+    if config.get("key_room_passage_maps"):
+        passages = tuple(sorted(Path(config["key_room_passage_maps"]).glob("*.wad")))
+        if not passages:
+            raise ValueError("No WADs supplied in key_room_passage_maps")
+        maps[2] = (*maps[2], *passages)
+    junction_scale = config.get("junction_scale", 0.0)
+    curriculum = JunctionCurriculum if junction_scale else CurriculumEnv
+    junction_options = dict(
+        junction_scale=junction_scale, junction_reverse_penalty=config.get("junction_reverse_penalty", 0.0),
+        junction_alignment=config.get("junction_alignment", 0.0),
+        junction_wrong_branch_penalty=config.get("junction_wrong_branch_penalty", 0.0),
+        junction_timing_bonus=config.get("junction_timing_bonus", 0.0),
+        junction_exit_timing_bonus=config.get("junction_exit_timing_bonus", 0.0),
+        junction_post_pickup_bonus=config.get("junction_post_pickup_bonus", 0.0),
+        junction_return_step_cost=config.get("junction_return_step_cost", 0.0),
+        junction_visible_lock_progress=config.get("junction_visible_lock_progress", 0.0),
+    ) if junction_scale else {}
+    worker = partial(curriculum, maps, stages[0]["weights"], config["episode_ticks"],
                      1 if generalist else config.get("episodes_per_wad", 1), config.get("reward"),
                      warmup_maps=warmup_maps, warmup=stages[0].get("tier4_warmup", False),
                      tier4_sources=tier4_sources, tier4_reward=config.get("tier4_reward"),
@@ -296,7 +349,7 @@ def train(args, config, started):
                      branch_drills_only=config.get("branch_drills_only", False),
                      fusion_episode_mix=episode_mix, source_names=tier4_names,
                      freedoom_random_start=config.get("freedoom_random_start", False),
-                     label_teacher_domains="teacher_domain_weights" in config, **features)
+                     label_teacher_domains="teacher_domain_weights" in config, **features, **junction_options)
     features["reset_visit_on_key"] = config.get("reset_visit_on_key", False)
     envs = []
     cancelled = False
@@ -324,12 +377,22 @@ def train(args, config, started):
                 worker=isolated_vizdoom_worker,
             ))
         spec = observation_space(), envs[0].single_action_space
-        model = SpatialActorCritic(*spec, **features).to(device)
+        model_type = PrivilegedJunctionPolicy if config.get("junction_privileged_teacher") else SpatialActorCritic
+        if config.get("junction_inferred_student"):
+            model_type = InferredJunctionPolicy
+        model = model_type(*spec, **features).to(device)
+        if config.get("junction_heads_only"):
+            model.requires_grad_(False)
+            model.actor.requires_grad_(True)
+            model.critic.requires_grad_(True)
         optimizer = torch.optim.Adam(model.parameters(), lr=config["learning_rate"], eps=1e-5)
         steps, best_score, best_weights, best_optimizer, best_step = 0, None, None, None, None
-        evaluator = CheckpointEval(spec, args.out_dir / "checkpoint_eval", config.get("checkpoint_eval_ticks", 840),
-                                   features=features, tier_weights=config.get("checkpoint_tier_weights"),
-                                   role=config.get("checkpoint_role", "mixed"))
+        evaluator = None
+        if model_type is SpatialActorCritic:
+            evaluator = CheckpointEval(spec, args.out_dir / "checkpoint_eval", config.get("checkpoint_eval_ticks", 840),
+                                       features=features, tier_weights=config.get("checkpoint_tier_weights"),
+                                       role=config.get("checkpoint_role", "mixed"))
+        eval_protocol = evaluator.protocol if evaluator else None
         groups = [reset_group(env, model, device, config["seed"] + i * count) for i, env in enumerate(envs)]
         width = groups[0][0].shape[-1]
         moments = {"count": 0, "mean": torch.zeros(width, dtype=torch.float64),
@@ -337,10 +400,11 @@ def train(args, config, started):
         initialization = dict(mode="fresh", optimizer_restored=False, normalizer_count=0)
         if args.init_from:
             checkpoint, initialization = load_initial(args.init_from, model, optimizer, moments,
-                config["learning_rate"], select_best=args.resume_best, scaler=scaler)
+                config["learning_rate"], select_best=args.resume_best, scaler=scaler,
+                restore_rng=config.get("restore_rng", True))
             if checkpoint:
                 steps = checkpoint["best_eval_step"] if args.resume_best and checkpoint.get("best_model") else checkpoint["global_step"]
-                if (not args.resume_best and checkpoint.get("best_eval_protocol") == evaluator.protocol
+                if (not args.resume_best and checkpoint.get("best_eval_protocol") == eval_protocol
                         and checkpoint.get("best_model") and set(checkpoint["best_model"]) == set(model.state_dict())):
                     best_score, best_weights = checkpoint["best_eval_score"], checkpoint["best_model"]
                     best_optimizer = checkpoint.get("best_optimizer")
@@ -361,7 +425,12 @@ def train(args, config, started):
             weights = weights.get("model", weights)
             # Submission exports may carry their sampled temperature as metadata.
             weights = {k: v for k, v in weights.items() if k != "_policy_temperature"}
-            teacher = SpatialActorCritic(*spec, **checkpoint_features(weights)).to(device)
+            teacher_options = checkpoint_features(weights)
+            if "waypoint_policy.0.weight" in weights:
+                teacher = PrivilegedJunctionPolicy(*spec, **teacher_options,
+                                                   hint_size=weights["waypoint_policy.0.weight"].shape[1]).to(device)
+            else:
+                teacher = SpatialActorCritic(*spec, **teacher_options).to(device)
             if teacher.categorical != model.categorical:
                 raise ValueError("Teacher and student action spaces must match")
             teacher.load_state_dict(weights)
@@ -396,6 +465,10 @@ def train(args, config, started):
                 return
             checking = time.monotonic()
             weights = cpu_tree(model.state_dict())
+            if evaluator is None:
+                best_weights, best_optimizer, best_step = weights, cpu_tree(optimizer.state_dict()), steps
+                evaluated_step = steps
+                return
             score, scores = evaluator.evaluate(weights)
             timings["checkpoint_eval"] += time.monotonic() - checking
             evaluated_step = steps
@@ -413,7 +486,7 @@ def train(args, config, started):
                 "model": current, "optimizer": cpu_tree(optimizer.state_dict()), "obs_normalizer": moments,
                 "global_step": steps, "run_initial_step": run_origin,
                 "best_eval_score": best_score, "best_model": best_weights,
-                "best_optimizer": best_optimizer, "best_eval_step": best_step, "best_eval_protocol": evaluator.protocol,
+                "best_optimizer": best_optimizer, "best_eval_step": best_step, "best_eval_protocol": eval_protocol,
                 "rng": torch.get_rng_state(), "scaler": scaler.state_dict() if scaler is not None else None,
             }
             atomic_save(args.out_dir / "state.pt", payload)
@@ -444,6 +517,10 @@ def train(args, config, started):
         next_snapshot = (steps // snapshot_interval + 1) * snapshot_interval if snapshot_interval else None
         initial_entropy = config["entropy_weight"]
         final_entropy = config.get("final_entropy_weight", initial_entropy)
+        initial_temperature = config.get("initial_policy_temperature", 1.0)
+        final_temperature = config.get("final_policy_temperature", initial_temperature)
+        if not all(0 < value < float("inf") for value in (initial_temperature, final_temperature)):
+            raise ValueError("Policy temperatures must be positive and finite")
         initial_lr = config["learning_rate"]
         final_lr = config.get("final_learning_rate", initial_lr)
         ppo_precision = {}
@@ -470,6 +547,7 @@ def train(args, config, started):
                 progress = (done_steps / target_steps if target_steps
                             else (now - budget_start) / max(deadline - budget_start, 1e-6))
                 config["entropy_weight"] = initial_entropy + min(progress, 1.0) * (final_entropy - initial_entropy)
+                config["rollout_policy_temperature"] = initial_temperature + min(progress, 1.0) * (final_temperature - initial_temperature)
                 if final_lr != initial_lr:
                     for param_group in optimizer.param_groups:
                         param_group["lr"] = initial_lr + min(progress, 1.0) * (final_lr - initial_lr)
@@ -498,6 +576,11 @@ def train(args, config, started):
                 collected = time.monotonic()
                 timings["rollout"] += collected - collection_started
                 batch = combine(parts)
+                if config.get("junction_observable_hint"):
+                    key_held = batch["obs"][..., TELEMETRY_SIZE - 9:TELEMETRY_SIZE - 3].bool().any(-1)
+                    batch["junction_observable_hint"] = observable_coach_steps(
+                        batch["obs"], batch["privileged"], key_held,
+                    )
                 update_moments(moments, batch["obs"])
                 if teachers:
                     # With no explicit step target, forecast the remaining steps from observed throughput.
@@ -518,6 +601,7 @@ def train(args, config, started):
                                                      config.get("kl_decay_fraction", 1.0))
                     else:
                         kl_weight = config.get("kl_start", 0.15) * min(1.0, (1 - step_fraction) / 0.3)
+                    kl_weight = max(kl_weight, config.get("kl_floor", 0.0))
                     if not final_ppo:
                         counts = distill(teachers, teacher_states, priors, batch, device, config)
                         if teacher_counts is not None:
@@ -603,8 +687,10 @@ def train(args, config, started):
                    "wall_sec": elapsed, "early_stopped": early_stopped, "final_reward": reward,
                    "explored_cells": cells, "teachers": len(teachers), "last_kl": kl,
                    "last_kl_weight": kl_weight, "best_eval_score": best_score,
-                   "best_eval_step": best_step, "best_eval_protocol": evaluator.protocol,
+                   "best_eval_step": best_step, "best_eval_protocol": eval_protocol,
                    "checkpoint_evaluations": eval_count, "last_checkpoint_eval": last_eval,
+                   "recent_episode_wins": sum(sum(group[4]["exits"]) for group in groups),
+                   "recent_episodes": sum(len(group[4]["exits"]) for group in groups),
                    "timing_sec": timings, "updates": updates,
                    "rollout_steps_per_env": config["rollout_steps"],
                    "sequence_steps": config["sequence_steps"],
@@ -623,6 +709,14 @@ def train(args, config, started):
                    "obsidian_corridor_maps": len(explore_maps), "policy_features": features,
                    "best_weights_path": str(args.out_dir / "best_weights.pt"),
                    "final_weights_path": str(args.out_dir / "final_weights.pt")}
+        if config.get("junction_privileged_teacher"):
+            episodes = [row for group in groups for row in group[4].get("junction_episodes", ())]
+            outcomes = {}
+            for name, start in JUNCTION_STARTS.items():
+                rows = [row[1:] for row in episodes if row[0] == start]
+                pickups, unlocks, exits = map(sum, zip(*rows)) if rows else (0, 0, 0)
+                outcomes[name or "normal"] = dict(trials=len(rows), pickups=pickups, unlocks=unlocks, exits=exits)
+            summary["junction_outcomes"] = outcomes
         if episode_mix is not None:
             bucket_counts = [c for env in envs for c in env.call("fusion_counts")]
             summary["fusion_episode_counts"] = {name: sum(c[name] for c in bucket_counts) for name in episode_mix}

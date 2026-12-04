@@ -124,6 +124,7 @@ def preliminary(choices,group,folder):
     scores=score_panels(choices,raw,repeats,temperatures)
     del raw
     finalists,admitted=select_finalists(choices,scores)
+    core_ids=[r["run_id"] for r in finalists]
     if (folder/"control3_registration.json").is_file():
         # Retain every requested GPU comparator for the paired ten-seed control table.
         for row in choices:
@@ -135,7 +136,9 @@ def preliminary(choices,group,folder):
     result=dict(repeats=repeats,repeat_start=start,temperatures=temperatures,entrants=len(choices),group=group,
                 profile=profile,scored_at=time.time(),
                 episodes_path=str(episodes),candidate_order=str(stage/"scored_candidates.json"),
-                counts=counts,finalists=admitted,full_panel_path=str(stage/"composite_panel.json"))
+                counts=counts,finalists=admitted,selected_finalists=core_ids,
+                supplemental_control3_comparators=[r["run_id"] for r in finalists if r["run_id"] not in core_ids],
+                full_panel_path=str(stage/"composite_panel.json"))
     write_json(stage/"selection.json",result)
     write_json(folder/"scored_candidates.json",finalists)
     return finalists,result
@@ -457,7 +460,13 @@ def run(args):
     if "preliminary" in registration:
         report["preliminary"]=registration["preliminary"]
         report["field_count"]=registration["preliminary"]["entrants"]
-        report["finalist_count"]=len(choices)
+        reasons=registration["preliminary"]["finalists"]
+        extra=[name for name,items in reasons.items() if all(r["reason"]=="Control 3 paired GPU comparison" for r in items)]
+        report["selected_finalists"]=[name for name in reasons if name not in extra]
+        report["supplemental_control3_comparators"]=extra
+        report["finalist_count"]=len(report["selected_finalists"])
+        report["paired_comparator_count"]=len(extra)
+        report["ten_seed_panel_count"]=len(choices)
     now=time.time()
     report["timing"]=dict(open_at=marker(OPEN[n]),cutoff=marker(CUTOFF[n]),started_at=registration["started_at"],
                           scored_at=registration.get("scored_at"),certified_at=now,certified_by_cutoff=now<=marker(CUTOFF[n]))
@@ -473,7 +482,10 @@ def run(args):
     report_path = folder/"decision.pending.json"
     board = scoreboard(n,nominees,winner,wildcard,telemetry,report["standings"],fusion,ranking)
     if "preliminary" in registration:
-        board=board.replace("Arena round 3 |",f"Arena round 3 | {report['field_count']} screened, {len(choices)} ten-seed finalists |",1)
+        classes=f"{report['finalist_count']} selected finalists"
+        if report["paired_comparator_count"]:
+            classes+=f" + {report['paired_comparator_count']} paired comparators"
+        board=board.replace("Arena round 3 |",f"Arena round 3 | {report['field_count']} screened, {classes} on ten seeds |",1)
     report["scoreboard"]=board.splitlines()
     write_json(report_path,report)
     (folder/"scoreboard.txt").write_text(board)

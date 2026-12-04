@@ -170,6 +170,27 @@ async def coordinator(jobs,gpu_deadline,deadline,screen_temps):
                     else:
                         running.pop(name,None)
 
+    approved=[j for j in jobs if j.get("cross_team")]
+    if approved:
+        if len(approved)!=1 or len(approved[0].get("experts",[]))!=3:
+            raise ValueError("Expected exactly one three-expert GPU allocation")
+        await vol.reload.aio()
+        certificate=json.loads((DATA/"arena/round_3/control3/fork.json").read_text())
+        authorized=certificate.get("certificate",{})
+        expected=authorized.get("experts",[])
+        if not (certificate.get("authorized") and authorized.get("passed") and authorized["daytona_p99_ms"]<10 and len(expected)==3):
+            raise ValueError("Missing single-CPU cross-team certificate")
+        verified=[]
+        for row,proof in zip(approved[0]["experts"],expected,strict=True):
+            if any(row[k]!=proof[k] for k in ("run_id","temperature","weights_sha256")):
+                raise ValueError("Approved expert identity mismatch")
+            with checkpoint(row["weights_path"]).open("rb") as stream:
+                digest=hashlib.file_digest(stream,"sha256").hexdigest()
+            if digest!=row["weights_sha256"]:
+                raise ValueError("Expert bytes changed on the Modal volume")
+            verified.append(dict(run_id=row["run_id"],sha256=digest))
+        await record("prelaunch_connectivity.json",dict(coordinator=call_id,volume="doom-rl-vol-v2",
+                     expert_hashes=verified,checked_at=time.time(),gpu_count=0))
     tasks=[asyncio.create_task(gpu(job)) for job in jobs]
     try:
         async with asyncio.timeout(max(.1,min(40,gpu_deadline-time.time()-30))):

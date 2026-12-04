@@ -30,10 +30,18 @@ def review(report):
         comparison=json.loads((work/"final_comparison.json").read_text())
         result.update(meaningful_subsets=comparison["meaningful_subsets"],opponent=comparison["opponent"])
         if comparison["meaningful_subsets"]:
-            subprocess.run([sys.executable,str(work/"rehearse.py"),"final"],check=True,timeout=120)
-            subprocess.run([sys.executable,str(work/"validate_gate.py"),"3"],check=True,timeout=120)
-            certificate=json.loads((work/"gate-r3-certificate.json").read_text())
+            cert_path=work/"gate-r3-certificate.json"
             matching=[report["fusion"]["real_combat"],report["fusion"]["keycard"],registration]
+            expected=[{k:r[k] for k in ("run_id","temperature","weights_sha256")} for r in matching]
+            if (work/"gate-r3").exists() and not cert_path.exists():
+                until=time.monotonic()+30
+                while not cert_path.exists() and time.monotonic()<until:
+                    time.sleep(1)
+            certificate=json.loads(cert_path.read_text()) if cert_path.exists() else {}
+            if not certificate.get("passed") or certificate.get("experts")!=expected:
+                subprocess.run([sys.executable,str(work/"rehearse.py"),"final"],check=True,timeout=120)
+                subprocess.run([sys.executable,str(work/"validate_gate.py"),"3"],check=True,timeout=120)
+                certificate=json.loads(cert_path.read_text())
             if not certificate["passed"] or any(certificate["experts"][i] !=
                 {k:r[k] for k in ("run_id","temperature","weights_sha256")} for i,r in enumerate(matching)):
                 raise ValueError("Cross-team gate certificate has different experts")

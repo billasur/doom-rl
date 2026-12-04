@@ -14,7 +14,10 @@ from cloud_common import load_environment
 from daytona import Daytona
 r=int(sys.argv[1])
 work=here/f"gate-r{r}"
-fusion=json.loads((root/f"orchestrator/results/arena/round_{r}/decision.json").read_text())["fusion"]
+decision=root/f"orchestrator/results/arena/round_{r}/decision.json"
+if not decision.exists():
+    decision=decision.with_name("decision.pending.json")
+fusion=json.loads(decision.read_text())["fusion"]
 load_environment()
 box=next(b for b in Daytona().v0.list() if b.name=="doom-rl-coordinator")
 remote="/tmp/doom-cross3-"+uuid.uuid4().hex

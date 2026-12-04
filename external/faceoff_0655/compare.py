@@ -2,6 +2,7 @@
 from collections import defaultdict
 from pathlib import Path
 import json
+import re
 import sys
 import numpy as np
 
@@ -51,6 +52,13 @@ def summarize(stage):
         for c in scored:
             if (row["run_id"], row["temperature"])==(c["run_id"],c["temperature"]):
                 c["daytona_p99_ms"] = row.get("daytona_p99_ms")
+    failure_file=ROUND/"validation_failures.json"
+    for failed in read(failure_file) if failure_file.exists() else []:
+        timing=re.match(r"Daytona p99 ([0-9.]+) ms exceeds gate",failed["error"])
+        if timing:
+            for c in scored:
+                if (c["run_id"],c["temperature"])==(failed["run_id"],failed["temperature"]) and not c.get("daytona_p99_ms"):
+                    c["daytona_p99_ms"]=float(timing.group(1))
     winner=certified.get("winner",scored[0]) if not preliminary else scored[0]
     idx=next(str(i) for i,c in enumerate(contenders) if c["run_id"]==winner["run_id"])
     opp={identity(r):r for r in rows if r["checkpoint"]==idx and r["temperature"]==winner["temperature"]}

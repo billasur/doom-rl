@@ -65,7 +65,7 @@ class UniversalReward(gym.Wrapper):
         self.reward_settings = {
             "door_open": 0.40, "locked_open": 0.35, "key_pickup": 1.0, "kill": 0.35,
             "exit": 5.0, "damage": 0.01, "door_cross": 0.0, "key_progress": 0.0,
-            "exploration": 0.05,
+            "exploration": 0.05, "post_key_exploration_scale": 1.0,
             "damage_dealt": 0.0, "opening_kill": 0.0, "combat_strafe": 0.0, "death": 0.5,
             "lock_opening_progress": 0.0, "lock_reverse_penalty": 0.0,
             "locked_progress": 0.0, "exit_progress": 0.0,
@@ -222,7 +222,7 @@ class UniversalReward(gym.Wrapper):
                 else:
                     obs, info = self.env._observe(state, first=True), self.env._info()
         self.decisions = 0
-        if self.reverse_stage in ("lock", "micro_lock"):
+        if self.reverse_stage in ("lock", "micro_lock", "junction", "dead_end"):
             approach = np.zeros(self.action_space.shape, dtype=np.int8)
             approach[0] = 1
             for _ in range(3):
@@ -232,7 +232,7 @@ class UniversalReward(gym.Wrapper):
                 if terminated or truncated:
                     break
             if not obs["vitals"][8:14].any() or self.env.privileged_state()["finished"]:
-                raise RuntimeError("Reverse lock start failed to grant the real engine key")
+                raise RuntimeError(f"{self.reverse_stage} start failed to pick up the real engine key")
         state = self.previous = self.env.privileged_state()
         if self.reward_settings["damage_dealt"]:
             self.damage_dealt = self.env._game.get_game_variable(GameVariable.DAMAGECOUNT)
@@ -284,7 +284,12 @@ class UniversalReward(gym.Wrapper):
         cell = self._cell(state)
         generalist = self.reward_mode == "v2_generalist"
         novelty = self.novelty_cells if generalist else self.cells
-        reward = (-0.001 if generalist else -0.002) + self.reward_settings["exploration"] * (cell not in novelty)
+        settings = self.reward_settings
+        exploration_scale = settings["post_key_exploration_scale"]
+        if exploration_scale != 1.0 and not state["keys"].any():
+            exploration_scale = 1.0
+        reward = (-0.001 if generalist else -0.002)
+        reward += exploration_scale * settings["exploration"] * (cell not in novelty)
         novelty.add(cell)
         self.cells.add(cell)
         if generalist:
@@ -297,7 +302,6 @@ class UniversalReward(gym.Wrapper):
 
         new_doors = (self._open_doors(state) & self.eligible_doors) - self.opened
         self.opened.update(new_doors)
-        settings = self.reward_settings
         reward += settings["door_open"] * len(new_doors) + settings["locked_open"] * len(new_doors & self.locked)
         if settings["lock_opening_progress"] or settings["lock_reverse_penalty"]:
             for door in (self.eligible_doors & self.locked) - (self.opened - new_doors):
@@ -344,7 +348,7 @@ class UniversalReward(gym.Wrapper):
             self.last_objects = self._objects()
             keys, _, sector = self.last_objects
             if generalist and sector is not None and sector not in self.novelty_sectors:
-                reward += 1.0
+                reward += exploration_scale
                 self.novelty_sectors.add(sector)
             if settings["door_cross"] or settings["backtrack_cross"] or settings["backtrack_progress"]:
                 reward += self._crossing_reward(sector)

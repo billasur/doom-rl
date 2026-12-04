@@ -2,6 +2,8 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import shutil
+import tempfile
 import sys
 
 here=Path(__file__).resolve().parent
@@ -9,7 +11,10 @@ root=here.parents[1]
 sys.path.insert(0,str(root/"tools"))
 from commute_runtime import gate_runtime
 r=3 if len(sys.argv)>1 else 2
-fusion=json.loads((root/f"orchestrator/results/arena/round_{r}/decision.json").read_text())["fusion"]
+decision=root/f"orchestrator/results/arena/round_{r}/decision.json"
+if not decision.exists():
+    decision=decision.with_name("decision.pending.json")
+fusion=json.loads(decision.read_text())["fusion"]
 dest=gate_runtime(root,here/f"gate-r{r}",cross_team=True)
 for f in ("models","submission"):
     for p in (Path(fusion["real_combat"]["artifacts_path"])/f).glob("*.py"):
@@ -26,5 +31,12 @@ env=dict(os.environ,PYTHONPATH=str(dest))
 with (here/f"ppo_r{r}.log").open("w") as log:
     subprocess.run(args,cwd=dest,env=env,check=True,stdout=log,stderr=subprocess.STDOUT)
 (dest/"submission/v2_weights.pt").write_bytes((dest/"out/final_weights.pt").read_bytes())
-with (here/f"validate_gate_r{r}_local.log").open("w") as log:
-    subprocess.run([sys.executable,"validate.py","--device","cpu"],cwd=dest,check=True,stdout=log,stderr=subprocess.STDOUT)
+with tempfile.TemporaryDirectory(prefix="doom-cross-runtime-") as td:
+    clean=Path(td)
+    for part in ("models","submission","docker","maps"):
+        (clean/part).mkdir()
+    for file in [*dest.glob("models/*.py"),*dest.glob("submission/*.py"),dest/"submission/v2_weights.pt",dest/"submission/requirements.txt",
+                 dest/"docker/requirements.lock",dest/"validate.py",dest/"maps/two_rooms.wad"]:
+        shutil.copy2(file,clean/file.relative_to(dest))
+    with (here/f"validate_gate_r{r}_local.log").open("w") as log:
+        subprocess.run([sys.executable,"validate.py","--device","cpu"],cwd=clean,check=True,stdout=log,stderr=subprocess.STDOUT)
